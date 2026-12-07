@@ -866,6 +866,19 @@ MspHelper.prototype.process_data = function(dataHandler) {
                     PID_ADVANCED_CONFIG.motorPoleCount = data.readU8();
                 }
                 //End MSP 1.54
+                // EmuFlight appends motor PWM inversion and the gyro block (gyro_to_use ...).
+                // Detected by payload length, since the API version does not tell.
+                PID_ADVANCED_CONFIG.gyroToUseSupported = false;
+                if (semver.gte(CONFIG.apiVersion, "1.54.0") && data.byteLength - data.offset >= 9) {
+                    PID_ADVANCED_CONFIG.motorPwmInversion = data.readU8();
+                    PID_ADVANCED_CONFIG.gyroToUse = data.readU8();
+                    PID_ADVANCED_CONFIG.gyroHighFsr = data.readU8();
+                    PID_ADVANCED_CONFIG.gyroMovementCalibThreshold = data.readU8();
+                    PID_ADVANCED_CONFIG.gyroCalibDuration = data.readU16();
+                    PID_ADVANCED_CONFIG.gyroOffsetYaw = data.readU16();
+                    PID_ADVANCED_CONFIG.gyroCheckOverflow = data.readU8();
+                    PID_ADVANCED_CONFIG.gyroToUseSupported = true;
+                }
                 break;
             }
 
@@ -1733,6 +1746,16 @@ MspHelper.prototype.crunch = function(code) {
                 buffer.push8(PID_ADVANCED_CONFIG.motorPoleCount);
             }
             //End MSP 1.54
+            // Sent back only if the FC sent it: the other fields of the block are echoed unchanged
+            if (semver.gte(CONFIG.apiVersion, "1.54.0") && PID_ADVANCED_CONFIG.gyroToUseSupported) {
+                buffer.push8(PID_ADVANCED_CONFIG.motorPwmInversion)
+                      .push8(PID_ADVANCED_CONFIG.gyroToUse)
+                      .push8(PID_ADVANCED_CONFIG.gyroHighFsr)
+                      .push8(PID_ADVANCED_CONFIG.gyroMovementCalibThreshold)
+                      .push16(PID_ADVANCED_CONFIG.gyroCalibDuration)
+                      .push16(PID_ADVANCED_CONFIG.gyroOffsetYaw)
+                      .push8(PID_ADVANCED_CONFIG.gyroCheckOverflow);
+            }
             break;
         }
 

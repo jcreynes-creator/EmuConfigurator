@@ -168,6 +168,10 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
         }
 
         orientation_gyro_e.val(SENSOR_ALIGNMENT.align_gyro);
+
+        // Gyro selection (gyro_to_use): FIRST, SECOND or BOTH, used by dual-gyro targets only
+        $('.tab-configuration .gyroSelection').toggle(PID_ADVANCED_CONFIG.gyroToUseSupported === true);
+        $('select.gyroSelectionToUse').val(PID_ADVANCED_CONFIG.gyroToUse);
         orientation_acc_e.val(SENSOR_ALIGNMENT.align_acc);
         orientation_mag_e.val(SENSOR_ALIGNMENT.align_mag);
 
@@ -560,6 +564,9 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
             PID_ADVANCED_CONFIG.gyro_sync_denom = parseInt(gyro_select_e.val());
             PID_ADVANCED_CONFIG.pid_process_denom = parseInt(pid_select_e.val());
             PID_ADVANCED_CONFIG.gyroUse32kHz = $('input[id="gyroUse32kHz"]').is(':checked') ? 1 : 0;
+            if (PID_ADVANCED_CONFIG.gyroToUseSupported) {
+                PID_ADVANCED_CONFIG.gyroToUse = parseInt($('select.gyroSelectionToUse').val());
+            }
 
             RX_CONFIG.fpvCamAngleDegrees = parseInt($('input[name="fpvCamAngleDegrees"]').val());
 

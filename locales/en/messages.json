@@ -5610,5 +5610,29 @@
     },
     "motorsRpmTelemetryMotor": {
         "message": "M$1: $2 rpm ($3 % errors)"
+    },
+    "configurationGyroSelectionTitle": {
+        "message": "Gyro"
+    },
+    "configurationGyroSelectionNote": {
+        "message": "For flight controllers with two gyros. On a board with one gyro, this setting has no effect."
+    },
+    "configurationGyroSelectionLabel": {
+        "message": "Gyro to use"
+    },
+    "configurationGyroSelectionFirst": {
+        "message": "First gyro"
+    },
+    "configurationGyroSelectionSecond": {
+        "message": "Second gyro"
+    },
+    "configurationGyroSelectionBoth": {
+        "message": "Both gyros"
+    },
+    "configurationGyroSelectionHelp": {
+        "message": "Takes effect after the reboot. Both gyros needs two gyros of the same model; otherwise the flight controller uses the first one. If the chosen gyro is missing, the flight controller has no gyro and cannot arm: select another one."
+    },
+    "firmwareFlasherOptionLabelBuildTypeCustom": {
+        "message": "Personal builds (bidirectional DShot)"
     }
 }

@@ -400,6 +400,7 @@ var FC = {
             gyroCalibDuration:          0,
             gyroOffsetYaw:              0,
             gyroCheckOverflow:          0,
+            gyroToUseSupported:         false,
             debugMode:                  0,
             debugModeCount:             0,
         };

@@ -3385,5 +3385,29 @@
     },
     "initialSetupArmingDisableFlagsTooltipRPMFILTER": {
         "message": "Le DShot bidirectionnel est activé, mais la télémétrie RPM des ESC manque ou est invalide"
+    },
+    "configurationGyroSelectionTitle": {
+        "message": "Gyro"
+    },
+    "configurationGyroSelectionNote": {
+        "message": "Pour les contrôleurs de vol à deux gyros. Sur une carte à un seul gyro, ce réglage n'a aucun effet."
+    },
+    "configurationGyroSelectionLabel": {
+        "message": "Gyro utilisé"
+    },
+    "configurationGyroSelectionFirst": {
+        "message": "Premier gyro"
+    },
+    "configurationGyroSelectionSecond": {
+        "message": "Deuxième gyro"
+    },
+    "configurationGyroSelectionBoth": {
+        "message": "Les deux gyros"
+    },
+    "configurationGyroSelectionHelp": {
+        "message": "Pris en compte après le redémarrage. « Les deux gyros » demande deux gyros du même modèle, sinon le contrôleur de vol utilise le premier. Si le gyro choisi est absent, le contrôleur de vol n'a plus de gyro et ne peut pas armer : choisis-en un autre."
+    },
+    "firmwareFlasherOptionLabelBuildTypeCustom": {
+        "message": "Versions perso (DShot bidirectionnel)"
     }
 }
