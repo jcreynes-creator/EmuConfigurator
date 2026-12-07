@@ -1547,7 +1547,7 @@
         "message": "<strong>Mode test moteurs / Attention armement:</strong><br />Bouger les curseurs ou armer l'appareil avec la télécommande fait <<strong>tourner les moteurs</strong>.<br />Afin d'éviter de graves blessures <strong class=\"message-negative\">retirer TOUTES les hélices</strong> avant d'activer cette fonction.<br />Le mode test moteurs désactive temporairement la prévention de décollage intempestif, afin d’empêcher le désarmement pendant les essais sans hélices.<br />"
     },
     "motorConfigNotice": {
-        "message": "Note de configuration moteur"
+        "message": "Le mixer, les fonctions ESC/moteurs et la 3D se règlent dans cet onglet. Enregistre-les avec le bouton en bas."
     },
     "motorPoleCount": {
         "message": "Nombre de pôles moteur"
@@ -3166,5 +3166,101 @@
     },
     "vtxButtonSave": {
         "message": "Sauvegarder VTX"
+    },
+    "motorsButtonSave": {
+        "message": "Enregistrer et redémarrer"
+    },
+    "motorsAssistantsNote": {
+        "message": "Assistants pour faire correspondre l'ordre et le sens des moteurs au mixer, sans passer par le CLI."
+    },
+    "motorsAssistantsSaveFirst": {
+        "message": "Enregistre d'abord le changement de mixer, puis utilise les assistants."
+    },
+    "motorsAssistantsUnsupportedMixer": {
+        "message": "Les assistants demandent un mixer multirotor avec une disposition de moteurs fixe."
+    },
+    "motorsAssistantsDirectionNeedsDshot": {
+        "message": "L'assistant de sens de rotation demande un protocole ESC DShot."
+    },
+    "motorsOrderAssistantButton": {
+        "message": "Ordre des moteurs"
+    },
+    "motorsDirectionAssistantButton": {
+        "message": "Sens des moteurs"
+    },
+    "motorsOrderAssistantTitle": {
+        "message": "Assistant d'ordre des moteurs"
+    },
+    "motorsDirectionAssistantTitle": {
+        "message": "Assistant de sens de rotation"
+    },
+    "motorsAssistantSafety": {
+        "message": "<strong>Retire toutes les hélices</strong> et branche la batterie. Les moteurs tourneront un par un, lentement, pendant deux secondes."
+    },
+    "motorsAssistantPropsRemoved": {
+        "message": "Les hélices sont retirées"
+    },
+    "motorsAssistantConfirmProps": {
+        "message": "Confirme d'abord que les hélices sont retirées."
+    },
+    "motorsAssistantFront": {
+        "message": "AVANT"
+    },
+    "motorsAssistantStart": {
+        "message": "Démarrer"
+    },
+    "motorsAssistantSpinAgain": {
+        "message": "Refaire tourner"
+    },
+    "motorsAssistantRestart": {
+        "message": "Recommencer"
+    },
+    "motorsAssistantCancel": {
+        "message": "Annuler"
+    },
+    "motorsOrderAssistantApply": {
+        "message": "Appliquer et redémarrer"
+    },
+    "motorsOrderAssistantHelp": {
+        "message": "Clique sur Démarrer. Chaque sortie tourne à son tour : clique sur le moteur qui tourne dans le schéma."
+    },
+    "motorsOrderAssistantStep": {
+        "message": "La sortie $1 sur $2 tourne : clique sur le moteur qui tourne."
+    },
+    "motorsOrderAssistantDone": {
+        "message": "Tous les moteurs sont placés. Applique pour enregistrer le nouvel ordre."
+    },
+    "motorsDirectionAssistantHelp": {
+        "message": "Clique sur un moteur ou sur Tester pour le faire tourner. Coche les moteurs qui tournent dans le mauvais sens, puis applique."
+    },
+    "motorsDirectionAssistantSpinning": {
+        "message": "Le moteur $1 tourne : compare avec la flèche."
+    },
+    "motorsDirectionAssistantMotor": {
+        "message": "Moteur $1"
+    },
+    "motorsDirectionAssistantSpin": {
+        "message": "Tester"
+    },
+    "motorsDirectionAssistantWrong": {
+        "message": "Mauvais sens"
+    },
+    "motorsDirectionAssistantApply": {
+        "message": "Inverser et redémarrer"
+    },
+    "motorsAssistantCw": {
+        "message": "horaire"
+    },
+    "motorsAssistantCcw": {
+        "message": "anti-horaire"
+    },
+    "motorsAssistantApplying": {
+        "message": "Application en cours, le contrôleur de vol va redémarrer..."
+    },
+    "motorsAssistantApplied": {
+        "message": "Assistant moteurs : la modification a été envoyée au contrôleur de vol."
+    },
+    "motorsAssistantCliFailed": {
+        "message": "Assistant moteurs : le contrôleur de vol a refusé la modification. Rien n'a été enregistré."
     }
 }

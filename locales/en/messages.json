@@ -2160,7 +2160,7 @@
         "message": "<strong>I understand the risks</strong>, the propellers are removed - enable motor control and arming, and disable Runaway Takeoff Prevention."
     },
     "motorConfigNotice": {
-        "message": "ESC/Motor Features are on the Configuration tab."
+        "message": "Mixer, ESC/Motor Features and 3D are set on this tab. Save them with the button at the bottom."
     },
     "motorPoleCount": {
         "message": "Motor Poles"
@@ -5394,5 +5394,101 @@
     },
     "vtxTableBandCol": {
         "message": "Bands"
+    },
+    "motorsButtonSave": {
+        "message": "Save and Reboot"
+    },
+    "motorsAssistantsNote": {
+        "message": "Assistants to match the motor order and spin direction to the mixer, without the CLI."
+    },
+    "motorsAssistantsSaveFirst": {
+        "message": "Save the mixer change first, then use the assistants."
+    },
+    "motorsAssistantsUnsupportedMixer": {
+        "message": "The assistants need a multirotor mixer with a fixed motor layout."
+    },
+    "motorsAssistantsDirectionNeedsDshot": {
+        "message": "The motor direction assistant needs a DShot ESC protocol."
+    },
+    "motorsOrderAssistantButton": {
+        "message": "Motor order"
+    },
+    "motorsDirectionAssistantButton": {
+        "message": "Motor direction"
+    },
+    "motorsOrderAssistantTitle": {
+        "message": "Motor order assistant"
+    },
+    "motorsDirectionAssistantTitle": {
+        "message": "Motor direction assistant"
+    },
+    "motorsAssistantSafety": {
+        "message": "<strong>Remove all propellers</strong> and connect the battery. The motors will spin one at a time, slowly, for two seconds."
+    },
+    "motorsAssistantPropsRemoved": {
+        "message": "The propellers are removed"
+    },
+    "motorsAssistantConfirmProps": {
+        "message": "Confirm first that the propellers are removed."
+    },
+    "motorsAssistantFront": {
+        "message": "FRONT"
+    },
+    "motorsAssistantStart": {
+        "message": "Start"
+    },
+    "motorsAssistantSpinAgain": {
+        "message": "Spin again"
+    },
+    "motorsAssistantRestart": {
+        "message": "Restart"
+    },
+    "motorsAssistantCancel": {
+        "message": "Cancel"
+    },
+    "motorsOrderAssistantApply": {
+        "message": "Apply and reboot"
+    },
+    "motorsOrderAssistantHelp": {
+        "message": "Press Start. Each output spins in turn: click the motor that spins on the drawing."
+    },
+    "motorsOrderAssistantStep": {
+        "message": "Output $1 of $2 is spinning: click the motor that spins."
+    },
+    "motorsOrderAssistantDone": {
+        "message": "All motors are placed. Apply to save the new motor order."
+    },
+    "motorsDirectionAssistantHelp": {
+        "message": "Click a motor or Spin to test it. Tick the motors that spin the wrong way, then apply."
+    },
+    "motorsDirectionAssistantSpinning": {
+        "message": "Motor $1 is spinning: compare with the arrow."
+    },
+    "motorsDirectionAssistantMotor": {
+        "message": "Motor $1"
+    },
+    "motorsDirectionAssistantSpin": {
+        "message": "Spin"
+    },
+    "motorsDirectionAssistantWrong": {
+        "message": "Wrong way"
+    },
+    "motorsDirectionAssistantApply": {
+        "message": "Reverse and reboot"
+    },
+    "motorsAssistantCw": {
+        "message": "clockwise"
+    },
+    "motorsAssistantCcw": {
+        "message": "counter-clockwise"
+    },
+    "motorsAssistantApplying": {
+        "message": "Applying, the flight controller will reboot..."
+    },
+    "motorsAssistantApplied": {
+        "message": "Motor assistant: the change was sent to the flight controller."
+    },
+    "motorsAssistantCliFailed": {
+        "message": "Motor assistant: the flight controller did not accept the change. Nothing was saved."
     }
 }

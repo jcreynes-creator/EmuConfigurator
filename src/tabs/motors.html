@@ -1,4 +1,4 @@
-<div class="tab-motors">
+<div class="tab-motors toolbar_fixed_bottom">
     <div class="content_wrapper">
         <div class="tab_title" i18n="tabMotorTesting">Motors</div>
         <div class="cf_doc_version_bt">
@@ -115,6 +115,206 @@
 
           </div>
         </div>
+
+        <!-- MOTOR CONFIGURATION (moved from the Configuration tab) -->
+        <div class="tab-configuration motorConfig">
+            <table style="width:calc(100%);">
+                <tr>
+                    <td style="width:calc(50%);vertical-align:top;">
+                    <!-- MIXER -->
+                    <div class="mixer">
+                        <div class="gui_box grey">
+                            <div class="gui_box_titlebar">
+                                <div class="spacer_box_title" i18n="configurationMixer"></div>
+                            </div>
+                            <div class="spacer_box">
+                                <div>
+                                    <select class="mixerList">
+                                        <!-- list generated here -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="spacer_box reverseMotor">
+                                <div class="topBorderLine">
+                                    <div style="float: left; height: 20px; margin-right: 15px; margin-left: 3px;">
+                                        <input type="checkbox" id="reverseMotorSwitch" class="toggle" />
+                                    </div>
+                                    <label for="reverseMotorSwitch">
+                                        <span class="freelabel" i18n="configurationReverseMotorSwitch"></span>
+                                        <div class="helpicon cf_tip" i18n_title="configurationReverseMotorSwitchHelp"></div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="spacer_box motorAssistants">
+                                <div class="topBorderLine">
+                                    <p class="motorAssistantsNote" i18n="motorsAssistantsNote"></p>
+                                    <div class="default_btn motorAssistantButton">
+                                        <a href="#" id="motorOrderAssistant" i18n="motorsOrderAssistantButton"></a>
+                                    </div>
+                                    <div class="default_btn motorAssistantButton">
+                                        <a href="#" id="motorDirectionAssistant" i18n="motorsDirectionAssistantButton"></a>
+                                    </div>
+                                    <div class="clear-both"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3D -->
+                    <div class="3d">
+                        <div class="gui_box grey">
+                            <div class="gui_box_titlebar">
+                                <div class="spacer_box_title" i18n="configuration3d"></div>
+                            </div>
+                            <div class="spacer_box">
+                                <table cellpadding="0" cellspacing="0">
+                                    <thead>
+                                    <tr>
+                                        <th i18n="configurationFeatureEnabled"></th>
+                                        <th i18n="configurationFeatureDescription"></th>
+                                        <th i18n="configurationFeatureName"></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody class="features 3D" style="margin-bottom:10px;">
+                                        <!-- table generated here -->
+                                    </tbody>
+                                </table>
+                                <div class="_3dSettings">
+                                    <div class="number">
+                                        <label> <input type="number" name="3ddeadbandlow" step="1" min="1250" max="1600" /> <span
+                                            i18n="configuration3dDeadbandLow"></span>
+                                        </label>
+                                    </div>
+                                    <div class="number">
+                                        <label> <input type="number" name="3ddeadbandhigh" step="1" min="1400" max="1750" /> <span
+                                            i18n="configuration3dDeadbandHigh"></span>
+                                        </label>
+                                    </div>
+                                    <div class="number">
+                                        <label> <input type="number" name="3dneutral" step="1" min="1400" max="1600" /> <span
+                                            i18n="configuration3dNeutral"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    </td>
+                    <td style="width:calc(50%);vertical-align:top;">
+                    <!-- MOTOR STOP -->
+                    <div class="motorstop">
+                        <div class="gui_box grey">
+                            <div class="gui_box_titlebar">
+                                <div class="spacer_box_title" i18n="configurationEscFeatures"></div>
+                            </div>
+                            <div class="spacer_box">
+                                <div class="selectProtocol">
+                                    <label>
+                                        <select class="escprotocol">
+                                            <!-- list generated here -->
+                                        </select>
+                                        <span i18n="configurationEscProtocol"></span>
+                                        <div class="helpicon cf_tip" i18n_title="configurationEscProtocolHelp"></div>
+                                    </label>
+                                </div>
+                                <div class="number checkboxPwm">
+                                    <div style="float: left; height: 20px; margin-right: 5px; margin-left: 3px;">
+                                        <input type="checkbox" id="unsyncedPWMSwitch" class="toggle" />
+                                    </div>
+                                    <label for="unsyncedPWMSwitch"> <span class="freelabel"
+                                        i18n="configurationunsyndePwm"></span>
+                                    </label>
+                                </div>
+                                <div class="number unsyncedpwmfreq" style="margin-top: 5px; padding-bottom: 10px;">
+                                    <label>
+                                        <div class="numberspacer">
+                                            <input type="number" name="unsyncedpwmfreq" min="200" max="32000" step="100" />
+                                        </div>
+                                        <span i18n="configurationUnsyncedPWMFreq"></span>
+                                    </label>
+                                </div>
+                                <table cellpadding="0" cellspacing="0" style="margin-bottom:10px;">
+                                    <tbody class="features esc">
+                                        <!-- table generated here -->
+                                    </tbody>
+                                </table>
+                                <!--   -->
+                                <div class="disarm">
+                                    <div class="checkbox">
+                                        <div style="float: left; height: 20px; margin-right: 15px; margin-left: 3px;">
+                                            <input type="checkbox" id="disarmkillswitch" class="toggle" />
+                                        </div>
+                                        <label for="disarmkillswitch"> <span class="freelabel"
+                                            i18n="configurationDisarmKillSwitch"></span>
+                                            <div class="helpicon cf_tip" i18n_title="configurationDisarmKillSwitchHelp"></div>
+                                        </label>
+                                    </div>
+                                    <div class="number disarmdelay" style="display: none; margin-bottom: 5px;">
+                                        <label>
+                                            <div class="numberspacer">
+                                                <input type="number" name="autodisarmdelay" min="0" max="60" />
+                                            </div>
+                                            <span i18n="configurationAutoDisarmDelay"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <!--   -->
+                                <div class="number digitalIdlePercent">
+                                    <label>
+                                        <div class="numberspacer">
+                                            <input type="number" name="digitalIdlePercent" min="0.00" max="20.00" step="0.01"/>
+                                        </div>
+                                        <span i18n="configurationDigitalIdlePercent"></span>
+                                        <div class="helpicon cf_tip" i18n_title="configurationDigitalIdlePercentHelp"></div>
+                                    </label>
+                                </div>
+                                <div class="number minthrottle">
+                                    <label>
+                                        <div class="numberspacer">
+                                            <input type="number" name="minthrottle" min="0" max="2000" />
+                                        </div>
+                                        <span i18n="configurationThrottleMinimum"></span>
+                                        <div class="helpicon cf_tip" i18n_title="configurationThrottleMinimumHelp"></div>
+                                    </label>
+                                </div>
+                                <div class="number maxthrottle">
+                                    <label>
+                                        <div class="numberspacer">
+                                            <input type="number" name="maxthrottle" min="0" max="2000" />
+                                        </div>
+                                        <span i18n="configurationThrottleMaximum"></span>
+                                    </label>
+                                </div>
+                                <div class="number mincommand">
+                                    <label>
+                                        <div class="numberspacer">
+                                            <input type="number" name="mincommand" min="0" max="2000" />
+                                        </div>
+                                        <span i18n="configurationThrottleMinimumCommand"></span>
+                                        <div class="helpicon cf_tip" i18n_title="configurationThrottleMinimumCommandHelp"></div>
+                                    </label>
+                                </div>
+                                <!-- MSP 1.54 -->
+                                <div class="number motorPoleCount" id="motorPoleCount">
+                                    <label>
+                                        <div class="numberspacer">
+                                            <input type="number" name="motorPoleCount" min="1" max="255" />
+                                        </div>
+                                        <span i18n="motorPoleCount"></span>
+                                        <div class="helpicon cf_tip" i18n_title="motorPoleCountHelp"></div>
+                                    </label>
+                                </div>
+                                <!-- End MSP 1.54 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    </td>
+                </tr>
+            </table>
+        </div>
         <div class="gui_box motorblock">
             <div class="spacer">
                 <div class="left motors">
@@ -180,6 +380,62 @@
                     </div>
                     <div class="clear-both"></div>
                 </div>
+            </div>
+        </div>
+
+        <!-- MOTOR ORDER ASSISTANT -->
+        <dialog class="motorAssistantDialog motorOrderDialog">
+            <h3 i18n="motorsOrderAssistantTitle"></h3>
+            <div class="note">
+                <div class="note_spacer"><p i18n="motorsAssistantSafety"></p></div>
+            </div>
+            <label class="motorAssistantPropsOff">
+                <input type="checkbox" class="togglesmall propsRemoved"/>
+                <span i18n="motorsAssistantPropsRemoved"></span>
+            </label>
+            <div class="motorAssistantBody">
+                <div class="motorAssistantDiagram"><div class="motorAssistantFront" i18n="motorsAssistantFront"></div></div>
+                <div class="motorAssistantSide">
+                    <p class="motorAssistantStatus"></p>
+                    <div class="default_btn"><a href="#" class="assistantStart" i18n="motorsAssistantStart"></a></div>
+                    <div class="default_btn"><a href="#" class="assistantSpinAgain" i18n="motorsAssistantSpinAgain"></a></div>
+                    <div class="default_btn"><a href="#" class="assistantRestart" i18n="motorsAssistantRestart"></a></div>
+                </div>
+            </div>
+            <div class="motorAssistantButtons">
+                <div class="default_btn"><a href="#" class="assistantCancel" i18n="motorsAssistantCancel"></a></div>
+                <div class="default_btn"><a href="#" class="assistantApply" i18n="motorsOrderAssistantApply"></a></div>
+            </div>
+        </dialog>
+
+        <!-- MOTOR DIRECTION ASSISTANT -->
+        <dialog class="motorAssistantDialog motorDirectionDialog">
+            <h3 i18n="motorsDirectionAssistantTitle"></h3>
+            <div class="note">
+                <div class="note_spacer"><p i18n="motorsAssistantSafety"></p></div>
+            </div>
+            <label class="motorAssistantPropsOff">
+                <input type="checkbox" class="togglesmall propsRemoved"/>
+                <span i18n="motorsAssistantPropsRemoved"></span>
+            </label>
+            <div class="motorAssistantBody">
+                <div class="motorAssistantDiagram"><div class="motorAssistantFront" i18n="motorsAssistantFront"></div></div>
+                <div class="motorAssistantSide">
+                    <p class="motorAssistantStatus" i18n="motorsDirectionAssistantHelp"></p>
+                    <table class="motorDirectionList">
+                        <!-- rows generated here -->
+                    </table>
+                </div>
+            </div>
+            <div class="motorAssistantButtons">
+                <div class="default_btn"><a href="#" class="assistantCancel" i18n="motorsAssistantCancel"></a></div>
+                <div class="default_btn"><a href="#" class="assistantApply" i18n="motorsDirectionAssistantApply"></a></div>
+            </div>
+        </dialog>
+
+        <div class="content_toolbar">
+            <div class="btn save_btn">
+                <a class="save" href="#" i18n="motorsButtonSave"></a>
             </div>
         </div>
     </div>

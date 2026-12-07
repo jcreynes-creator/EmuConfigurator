@@ -95,47 +95,6 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
     load_config();
 
     function process_html() {
-        var mixer_list_e = $('select.mixerList');
-        for (var selectIndex = 0; selectIndex < mixerList.length; selectIndex++) {
-            mixerList.forEach(function (mixerEntry, mixerIndex) {
-                if (mixerEntry.pos === selectIndex) {
-                    mixer_list_e.append('<option value="' + (mixerIndex + 1) + '">' + mixerEntry.name + '</option>');
-                }
-            });
-        }
-
-        function refreshMixerPreview() {
-            var mixer = MIXER_CONFIG.mixer
-            var reverse = "";
-
-            reverse = MIXER_CONFIG.reverseMotorDir ? "_reversed" : "";
-
-            $('.mixerPreview img').attr('src', '../resources/motor_order/' + mixerList[mixer - 1].image + reverse + '.svg');
-        };
-
-        var reverseMotorSwitch_e = $('#reverseMotorSwitch');
-        var reverseMotor_e = $('.reverseMotor');
-
-        reverseMotorSwitch_e.change(function() {
-            MIXER_CONFIG.reverseMotorDir = $(this).prop('checked') ? 1 : 0;
-            refreshMixerPreview();
-        });
-        reverseMotorSwitch_e.prop('checked', MIXER_CONFIG.reverseMotorDir !== 0).change();
-
-        mixer_list_e.change(function () {
-            var mixerValue = parseInt($(this).val());
-
-            var newValue;
-            if (mixerValue !== MIXER_CONFIG.mixer) {
-                newValue = $(this).find('option:selected').text();
-            }
-            MIXER_CONFIG.mixer = mixerValue;
-            refreshMixerPreview();
-        });
-
-        // select current mixer configuration
-        mixer_list_e.val(MIXER_CONFIG.mixer).change();
-
         var features_e = $('.tab-configuration .features');
 
         FEATURE_CONFIG.features.generateElements(features_e);
@@ -211,88 +170,6 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
         orientation_gyro_e.val(SENSOR_ALIGNMENT.align_gyro);
         orientation_acc_e.val(SENSOR_ALIGNMENT.align_acc);
         orientation_mag_e.val(SENSOR_ALIGNMENT.align_mag);
-
-        function setupEscProtocol() {
-            // ESC protocols
-            var escprotocols = [
-                'PWM',
-                'ONESHOT125',
-                'ONESHOT42',
-                'MULTISHOT'
-            ];
-
-            escprotocols.push('BRUSHED');
-            escprotocols.push('DSHOT150');
-            escprotocols.push('DSHOT300');
-            escprotocols.push('DSHOT600');
-            escprotocols.push('DSHOT1200');
-            if (semver.gte(CONFIG.apiVersion, "1.48.0")) {
-                escprotocols.push('DSHOT2400');
-                escprotocols.push('DSHOT4800');
-            }
-            escprotocols.push('PROSHOT1000');
-
-            var esc_protocol_e = $('select.escprotocol');
-
-            for (var i = 0; i < escprotocols.length; i++) {
-                esc_protocol_e.append('<option value="' + (i + 1) + '">'+ escprotocols[i] + '</option>');
-            }
-
-            $("input[id='unsyncedPWMSwitch']").change(function() {
-                if ($(this).is(':checked')) {
-                    $('div.unsyncedpwmfreq').show();
-                } else {
-                    $('div.unsyncedpwmfreq').hide();
-                }
-            });
-
-            $('input[id="unsyncedPWMSwitch"]').prop('checked', PID_ADVANCED_CONFIG.use_unsyncedPwm !== 0).change();
-            $('input[name="unsyncedpwmfreq"]').val(PID_ADVANCED_CONFIG.motor_pwm_rate);
-            $('input[name="digitalIdlePercent"]').val(PID_ADVANCED_CONFIG.digitalIdlePercent.toFixed(2));
-
-            //MSP 1.54
-            if (semver.gte(CONFIG.apiVersion, "1.54.0")) {
-                $('input[name="motorPoleCount"]').val(PID_ADVANCED_CONFIG.motorPoleCount);
-                $('div.motorPoleCount').show();
-            } else {
-                $('div.motorPoleCount').hide();
-            }
-            //End MSP 1.54
-
-            esc_protocol_e.val(PID_ADVANCED_CONFIG.fast_pwm_protocol + 1);
-            esc_protocol_e.change(function () {
-                var escProtocolValue = parseInt($(this).val()) - 1;
-
-                var newValue;
-                if (escProtocolValue !== PID_ADVANCED_CONFIG.fast_pwm_protocol) {
-                    newValue = $(this).find('option:selected').text();
-                }
-                //hide not used setting for DSHOT protocol
-                if (escProtocolValue >= self.DSHOT_PROTOCOL_MIN_VALUE) {
-                    $('div.minthrottle').hide();
-                    $('div.maxthrottle').hide();
-                    $('div.mincommand').hide();
-                    $('div.checkboxPwm').hide();
-                    $('div.unsyncedpwmfreq').hide();
-
-                    $('div.digitalIdlePercent').show();
-                } else {
-                    $('div.minthrottle').show();
-                    $('div.maxthrottle').show();
-                    $('div.mincommand').show();
-                    $('div.checkboxPwm').show();
-                    //trigger change unsyncedPWMSwitch to show/hide Motor PWM freq input
-                    $("input[id='unsyncedPWMSwitch']").change();
-
-                    $('div.digitalIdlePercent').hide();
-                }
-            }).change();
-
-            return esc_protocol_e;
-        }
-
-        var esc_protocol_e = setupEscProtocol();
-
 
         // Gyro and PID update
         var gyroUse32kHz_e = $('input[id="gyroUse32kHz"]');
@@ -570,17 +447,7 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
         // fill magnetometer
         $('input[name="mag_declination"]').val(COMPASS_CONFIG.mag_declination.toFixed(2));
 
-        //fill motor disarm params and FC loop time
-        $('input[name="autodisarmdelay"]').val(ARMING_CONFIG.auto_disarm_delay);
-        $('input[id="disarmkillswitch"]').prop('checked', ARMING_CONFIG.disarm_kill_switch !== 0);
-        $('div.disarm').show();
-
         $('div.cycles').show();
-
-        if(!isExpertModeEnabled()) {
-            $('input[id="disarmkillswitch"]').prop('checked', true);
-            $('div.disarm').hide();
-        }
 
         $('._smallAngle').hide();
         $('input[id="configurationSmallAngle"]').val(ARMING_CONFIG.small_angle);
@@ -588,25 +455,7 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
           $('._smallAngle').show();
         }
 
-        // fill throttle
-        $('input[name="minthrottle"]').val(MOTOR_CONFIG.minthrottle);
-        $('input[name="maxthrottle"]').val(MOTOR_CONFIG.maxthrottle);
-        $('input[name="mincommand"]').val(MOTOR_CONFIG.mincommand);
-
-        //fill 3D
-        $('input[name="3ddeadbandlow"]').val(MOTOR_3D_CONFIG.deadband3d_low);
-        $('input[name="3ddeadbandhigh"]').val(MOTOR_3D_CONFIG.deadband3d_high);
-        $('input[name="3dneutral"]').val(MOTOR_3D_CONFIG.neutral);
-
         // UI hooks
-        function checkShowDisarmDelay() {
-            if (FEATURE_CONFIG.features.isEnabled('MOTOR_STOP')) {
-                $('div.disarmdelay').show();
-            } else {
-                $('div.disarmdelay').hide();
-            }
-        }
-
         function checkShowSerialRxBox() {
             if (FEATURE_CONFIG.features.isEnabled('RX_SERIAL')) {
                 $('div.serialRXBox').show();
@@ -631,14 +480,6 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
             }
         }
 
-        function checkUpdate3dControls() {
-            if (FEATURE_CONFIG.features.isEnabled('3D')) {
-                $('._3dSettings').show();
-            } else {
-                $('._3dSettings').hide();
-            }
-        }
-
         $('input.feature', features_e).change(function () {
             var element = $(this);
 
@@ -646,16 +487,8 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
             updateTabList(FEATURE_CONFIG.features);
 
             switch (element.attr('name')) {
-                case 'MOTOR_STOP':
-                    checkShowDisarmDelay();
-                    break;
-
                 case 'GPS':
                     checkUpdateGpsControls();
-                    break;
-
-                case '3D':
-                    checkUpdate3dControls();
                     break;
 
                 case 'RSSI_ADC':
@@ -700,11 +533,9 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
             BEEPER_CONFIG.beepers.updateData(element);
         });
 
-        checkShowDisarmDelay();
         checkShowSerialRxBox();
         checkShowSpiRxBox();
         checkUpdateGpsControls();
-        checkUpdate3dControls();
 
         $('a.save').click(function () {
             // protect this save chain (through EEPROM_WRITE + reboot) from being abandoned if the
@@ -720,29 +551,14 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
             CONFIG.accelerometerTrims[0] = parseInt($('input[name="pitch"]').val());
             COMPASS_CONFIG.mag_declination = parseFloat($('input[name="mag_declination"]').val());
 
-            // motor disarm
-            ARMING_CONFIG.auto_disarm_delay = parseInt($('input[name="autodisarmdelay"]').val());
-            ARMING_CONFIG.disarm_kill_switch = $('input[id="disarmkillswitch"]').is(':checked') ? 1 : 0;
             ARMING_CONFIG.small_angle = parseInt($('input[id="configurationSmallAngle"]').val());
-
-            MOTOR_CONFIG.minthrottle = parseInt($('input[name="minthrottle"]').val());
-            MOTOR_CONFIG.maxthrottle = parseInt($('input[name="maxthrottle"]').val());
-            MOTOR_CONFIG.mincommand = parseInt($('input[name="mincommand"]').val());
-
-            MOTOR_3D_CONFIG.deadband3d_low = parseInt($('input[name="3ddeadbandlow"]').val());
-            MOTOR_3D_CONFIG.deadband3d_high = parseInt($('input[name="3ddeadbandhigh"]').val());
-            MOTOR_3D_CONFIG.neutral = parseInt($('input[name="3dneutral"]').val());
 
             SENSOR_ALIGNMENT.align_gyro = parseInt(orientation_gyro_e.val());
             SENSOR_ALIGNMENT.align_acc = parseInt(orientation_acc_e.val());
             SENSOR_ALIGNMENT.align_mag = parseInt(orientation_mag_e.val());
 
-            PID_ADVANCED_CONFIG.fast_pwm_protocol = parseInt(esc_protocol_e.val()-1);
-            PID_ADVANCED_CONFIG.use_unsyncedPwm = $('input[id="unsyncedPWMSwitch"]').is(':checked') ? 1 : 0;
-            PID_ADVANCED_CONFIG.motor_pwm_rate = parseInt($('input[name="unsyncedpwmfreq"]').val());
             PID_ADVANCED_CONFIG.gyro_sync_denom = parseInt(gyro_select_e.val());
             PID_ADVANCED_CONFIG.pid_process_denom = parseInt(pid_select_e.val());
-            PID_ADVANCED_CONFIG.digitalIdlePercent = parseFloat($('input[name="digitalIdlePercent"]').val());
             PID_ADVANCED_CONFIG.gyroUse32kHz = $('input[id="gyroUse32kHz"]').is(':checked') ? 1 : 0;
 
             RX_CONFIG.fpvCamAngleDegrees = parseInt($('input[name="fpvCamAngleDegrees"]').val());
@@ -757,12 +573,6 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
             }
             //end MSP 1.51
 
-            //MSP 1.54
-            if (semver.gte(CONFIG.apiVersion, "1.54.0")) {
-                PID_ADVANCED_CONFIG.motorPoleCount = parseInt($('input[name="motorPoleCount"]').val());
-            }
-            //End MSP 1.54
-
             function save_serial_config() {
                 var next_callback = save_feature_config;
                 MSP.send_message(MSPCodes.MSP_SET_CF_SERIAL_CONFIG, mspHelper.crunch(MSPCodes.MSP_SET_CF_SERIAL_CONFIG), false, next_callback);
@@ -774,21 +584,12 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
             }
 
             function save_beeper_config() {
-                MSP.send_message(MSPCodes.MSP_SET_BEEPER_CONFIG, mspHelper.crunch(MSPCodes.MSP_SET_BEEPER_CONFIG), false, save_mixer_config);
-            }
-
-            function save_mixer_config() {
-                var next_callback = save_board_alignment_config;
-                MSP.send_message(MSPCodes.MSP_SET_MIXER_CONFIG, mspHelper.crunch(MSPCodes.MSP_SET_MIXER_CONFIG), false, next_callback);
+                MSP.send_message(MSPCodes.MSP_SET_BEEPER_CONFIG, mspHelper.crunch(MSPCodes.MSP_SET_BEEPER_CONFIG), false, save_board_alignment_config);
             }
 
             function save_board_alignment_config() {
-                var next_callback = save_motor_config;
+                var next_callback = save_gps_config;
                 MSP.send_message(MSPCodes.MSP_SET_BOARD_ALIGNMENT_CONFIG, mspHelper.crunch(MSPCodes.MSP_SET_BOARD_ALIGNMENT_CONFIG), false, next_callback);
-            }
-
-            function save_motor_config() {
-                MSP.send_message(MSPCodes.MSP_SET_MOTOR_CONFIG, mspHelper.crunch(MSPCodes.MSP_SET_MOTOR_CONFIG), false, save_gps_config);
             }
 
             function save_gps_config() {
@@ -799,12 +600,7 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
             }
 
             function save_compass_config() {
-                MSP.send_message(MSPCodes.MSP_SET_COMPASS_CONFIG, mspHelper.crunch(MSPCodes.MSP_SET_COMPASS_CONFIG), false, save_motor_3d_config);
-            }
-
-            function save_motor_3d_config() {
-                var next_callback = save_rc_deadband;
-                MSP.send_message(MSPCodes.MSP_SET_MOTOR_3D_CONFIG, mspHelper.crunch(MSPCodes.MSP_SET_MOTOR_3D_CONFIG), false, next_callback);
+                MSP.send_message(MSPCodes.MSP_SET_COMPASS_CONFIG, mspHelper.crunch(MSPCodes.MSP_SET_COMPASS_CONFIG), false, save_rc_deadband);
             }
 
             function save_rc_deadband() {
