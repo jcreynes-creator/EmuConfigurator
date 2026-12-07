@@ -3262,5 +3262,74 @@
     },
     "motorsAssistantCliFailed": {
         "message": "Assistant moteurs : le contrôleur de vol a refusé la modification. Rien n'a été enregistré."
+    },
+    "tuningSlidersPidTitle": {
+        "message": "Sliders PID"
+    },
+    "tuningSlidersPidTitleNote": {
+        "message": "Les sliders multiplient les valeurs P, I et D affichées au moment où ils ont été activés. 1.00 les laisse inchangées. Enregistre avec le bouton Enregistrer."
+    },
+    "tuningSlidersFilterTitle": {
+        "message": "Sliders de filtres"
+    },
+    "tuningSlidersFilterTitleNote": {
+        "message": "Les sliders déplacent les fréquences de coupure des passe-bas gyro et D-term. Plus haut : moins de filtrage et moins de retard. Plus bas : plus de filtrage. Enregistre avec le bouton Enregistrer."
+    },
+    "tuningSlidersEnable": {
+        "message": "Utiliser les sliders (les valeurs qu'ils pilotent passent en lecture seule)"
+    },
+    "tuningSlidersReset": {
+        "message": "Remettre les sliders à 1.00"
+    },
+    "tuningSlidersWarning": {
+        "message": "Certains sliders sont loin de 1.00 : vérifie bien la température des moteurs et le comportement du drone après chaque changement."
+    },
+    "tuningSlider_master": {
+        "message": "Multiplicateur général"
+    },
+    "tuningSlider_masterHelp": {
+        "message": "Multiplie P, I et D sur tous les axes en même temps."
+    },
+    "tuningSlider_tracking": {
+        "message": "Suivi (P et I)"
+    },
+    "tuningSlider_trackingHelp": {
+        "message": "Augmente P et I : le drone suit les manches plus précisément. Trop haut, il oscille vite."
+    },
+    "tuningSlider_damping": {
+        "message": "Amortissement (D)"
+    },
+    "tuningSlider_dampingHelp": {
+        "message": "Augmente D : moins de dépassement et de rebond. Trop haut, les moteurs chauffent et font du bruit."
+    },
+    "tuningSlider_driftWobble": {
+        "message": "Dérive - Oscillation (I)"
+    },
+    "tuningSlider_driftWobbleHelp": {
+        "message": "Augmente I seul : tient mieux l'attitude face au vent et à la dérive. Trop haut, il oscille lentement."
+    },
+    "tuningSlider_pitchTracking": {
+        "message": "Suivi en tangage"
+    },
+    "tuningSlider_pitchTrackingHelp": {
+        "message": "P et I du tangage par rapport au roulis."
+    },
+    "tuningSlider_pitchDamping": {
+        "message": "Amortissement en tangage"
+    },
+    "tuningSlider_pitchDampingHelp": {
+        "message": "D du tangage par rapport au roulis."
+    },
+    "tuningSlider_gyro": {
+        "message": "Multiplicateur du filtre gyro"
+    },
+    "tuningSlider_gyroHelp": {
+        "message": "Multiplie les coupures des passe-bas gyro 1 et 2. Un filtre à 0 (désactivé) reste désactivé."
+    },
+    "tuningSlider_dterm": {
+        "message": "Multiplicateur du filtre D-term"
+    },
+    "tuningSlider_dtermHelp": {
+        "message": "Multiplie les coupures des passe-bas D-term 1 et 2. Un filtre à 0 (désactivé) reste désactivé."
     }
 }

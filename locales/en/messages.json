@@ -5490,5 +5490,74 @@
     },
     "motorsAssistantCliFailed": {
         "message": "Motor assistant: the flight controller did not accept the change. Nothing was saved."
+    },
+    "tuningSlidersPidTitle": {
+        "message": "PID sliders"
+    },
+    "tuningSlidersPidTitleNote": {
+        "message": "The sliders scale the P, I and D values shown when they were turned on. 1.00 keeps them unchanged. Save with the Save button."
+    },
+    "tuningSlidersFilterTitle": {
+        "message": "Filter sliders"
+    },
+    "tuningSlidersFilterTitleNote": {
+        "message": "The sliders move the gyro and D-term lowpass cutoffs. Higher means less filtering and less delay, lower means more filtering. Save with the Save button."
+    },
+    "tuningSlidersEnable": {
+        "message": "Use the sliders (the values they drive become read-only)"
+    },
+    "tuningSlidersReset": {
+        "message": "Reset sliders to 1.00"
+    },
+    "tuningSlidersWarning": {
+        "message": "Some sliders are far from 1.00: check motor temperatures and the craft's behaviour carefully after each change."
+    },
+    "tuningSlider_master": {
+        "message": "Master multiplier"
+    },
+    "tuningSlider_masterHelp": {
+        "message": "Scales P, I and D on all axes together."
+    },
+    "tuningSlider_tracking": {
+        "message": "Tracking (P and I)"
+    },
+    "tuningSlider_trackingHelp": {
+        "message": "Raises P and I: the craft follows the sticks more tightly. Too high gives fast oscillations."
+    },
+    "tuningSlider_damping": {
+        "message": "Damping (D)"
+    },
+    "tuningSlider_dampingHelp": {
+        "message": "Raises D: less overshoot and bounce-back. Too high makes the motors hot and noisy."
+    },
+    "tuningSlider_driftWobble": {
+        "message": "Drift - Wobble (I)"
+    },
+    "tuningSlider_driftWobbleHelp": {
+        "message": "Raises I alone: holds the attitude better against wind and drift. Too high gives slow wobbles."
+    },
+    "tuningSlider_pitchTracking": {
+        "message": "Pitch tracking"
+    },
+    "tuningSlider_pitchTrackingHelp": {
+        "message": "P and I on pitch compared with roll."
+    },
+    "tuningSlider_pitchDamping": {
+        "message": "Pitch damping"
+    },
+    "tuningSlider_pitchDampingHelp": {
+        "message": "D on pitch compared with roll."
+    },
+    "tuningSlider_gyro": {
+        "message": "Gyro filter multiplier"
+    },
+    "tuningSlider_gyroHelp": {
+        "message": "Scales the gyro lowpass 1 and 2 cutoffs. A filter set to 0 (off) stays off."
+    },
+    "tuningSlider_dterm": {
+        "message": "D-term filter multiplier"
+    },
+    "tuningSlider_dtermHelp": {
+        "message": "Scales the D-term lowpass 1 and 2 cutoffs. A filter set to 0 (off) stays off."
     }
 }

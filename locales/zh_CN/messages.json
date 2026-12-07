@@ -1690,9 +1690,6 @@
     "motorsNotice": {
         "message": "<strong>电机测试模式 / 解锁注意事项：</strong><br />移动滑块或使用发射机解锁将导致电机<strong>启动</strong>。<br />为防止受伤，使用此功能前<strong class=\"message-negative\">请取下所有螺旋桨</strong>。<br />启用电机测试模式还会暂时禁用跑道起飞防护，以防止在无螺旋桨的桌面测试时解除解锁状态。<br />"
     },
-    "motorConfigNotice": {
-        "message": "电机配置提示"
-    },
     "motorPoleCount": {
         "message": "电机磁极数"
     },

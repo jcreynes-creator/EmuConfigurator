@@ -1014,3 +1014,59 @@
     margin-right: 0;
     flex-shrink: 0;
 }
+
+/* Optional PID and filter sliders */
+.tab-pid_tuning .tuningSliders {
+    margin-bottom: 10px;
+}
+
+.tab-pid_tuning .tuningSlidersToggle {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.tab-pid_tuning .tuningSlidersNote {
+    margin: 5px 0 10px 0;
+}
+
+.tab-pid_tuning .tuningSlider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 0;
+    border-bottom: 1px solid var(--subtleAccent);
+}
+
+.tab-pid_tuning .tuningSliderLabel {
+    flex: 0 0 210px;
+}
+
+.tab-pid_tuning .tuningSliderRange {
+    flex: 1;
+}
+
+.tab-pid_tuning .tuningSliderValue {
+    flex: 0 0 40px;
+    text-align: right;
+    font-weight: bold;
+}
+
+.tab-pid_tuning .tuningSlidersWarning {
+    margin-top: 8px;
+    color: #e2a42b;
+    font-weight: bold;
+}
+
+.tab-pid_tuning .tuningSlidersResetBtn {
+    margin-top: 8px;
+    float: left;
+    width: auto;
+}
+
+.tab-pid_tuning .tuningSlidersResetBtn a {
+    padding: 0 15px;
+}
+
+.tab-pid_tuning input.tuningSlidersLocked {
+    opacity: 0.6;
+}

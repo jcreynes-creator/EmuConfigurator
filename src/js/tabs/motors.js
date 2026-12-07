@@ -952,7 +952,7 @@ TABS.motors.setupAssistants = function () {
         if ($('#motorsEnableTestMode').is(':checked')) {
             $('#motorsEnableTestMode').prop('checked', false).change();
         }
-        $('.propsRemoved', dialog).prop('checked', false);
+        $('.propsRemoved', dialog).prop('checked', false).change();
         dialog[0].showModal();
     }
 

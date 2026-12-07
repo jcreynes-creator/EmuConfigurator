@@ -2652,6 +2652,9 @@ TABS.pid_tuning.initialize = function(callback) {
             MSP.send_message(MSPCodes.MSP_STATUS);
         }, 250, true);
 
+        // optional PID and filter sliders, over the inputs filled above
+        TuningSliders.attach();
+
         GUI.content_ready(callback);
     }
 }; //end TABS.pid_tuning.initialize = function

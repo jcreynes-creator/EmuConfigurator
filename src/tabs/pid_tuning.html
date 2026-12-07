@@ -84,6 +84,60 @@
                 </div>
                 <div class="subtab-pid">
                     <div class="clear-both"></div>
+                    <!-- tuningSlidersPidTitle -->
+                    <div class="gui_box grey tuningSliders tuningSlidersPid">
+                        <div class="gui_box_titlebar">
+                            <div class="spacer_box_title" i18n="tuningSlidersPidTitle"></div>
+                        </div>
+                        <div class="spacer_box">
+                            <label class="tuningSlidersToggle">
+                                <input type="checkbox" class="togglesmall tuningSlidersEnable"/>
+                                <span i18n="tuningSlidersEnable"></span>
+                            </label>
+                            <div class="tuningSlidersBody" style="display: none;">
+                                <p class="tuningSlidersNote" i18n="tuningSlidersPidTitleNote"></p>
+                            <div class="tuningSlider" data-slider="master">
+                                <span class="tuningSliderLabel" i18n="tuningSlider_master"></span>
+                                <input type="range" class="tuningSliderRange"/>
+                                <span class="tuningSliderValue"></span>
+                                <div class="helpicon cf_tip" i18n_title="tuningSlider_masterHelp"></div>
+                            </div>
+                            <div class="tuningSlider" data-slider="tracking">
+                                <span class="tuningSliderLabel" i18n="tuningSlider_tracking"></span>
+                                <input type="range" class="tuningSliderRange"/>
+                                <span class="tuningSliderValue"></span>
+                                <div class="helpicon cf_tip" i18n_title="tuningSlider_trackingHelp"></div>
+                            </div>
+                            <div class="tuningSlider" data-slider="damping">
+                                <span class="tuningSliderLabel" i18n="tuningSlider_damping"></span>
+                                <input type="range" class="tuningSliderRange"/>
+                                <span class="tuningSliderValue"></span>
+                                <div class="helpicon cf_tip" i18n_title="tuningSlider_dampingHelp"></div>
+                            </div>
+                            <div class="tuningSlider" data-slider="driftWobble">
+                                <span class="tuningSliderLabel" i18n="tuningSlider_driftWobble"></span>
+                                <input type="range" class="tuningSliderRange"/>
+                                <span class="tuningSliderValue"></span>
+                                <div class="helpicon cf_tip" i18n_title="tuningSlider_driftWobbleHelp"></div>
+                            </div>
+                            <div class="tuningSlider" data-slider="pitchTracking">
+                                <span class="tuningSliderLabel" i18n="tuningSlider_pitchTracking"></span>
+                                <input type="range" class="tuningSliderRange"/>
+                                <span class="tuningSliderValue"></span>
+                                <div class="helpicon cf_tip" i18n_title="tuningSlider_pitchTrackingHelp"></div>
+                            </div>
+                            <div class="tuningSlider" data-slider="pitchDamping">
+                                <span class="tuningSliderLabel" i18n="tuningSlider_pitchDamping"></span>
+                                <input type="range" class="tuningSliderRange"/>
+                                <span class="tuningSliderValue"></span>
+                                <div class="helpicon cf_tip" i18n_title="tuningSlider_pitchDampingHelp"></div>
+                            </div>
+                                <p class="tuningSlidersWarning" i18n="tuningSlidersWarning" style="display: none;"></p>
+                                <div class="default_btn tuningSlidersResetBtn"><a href="#" class="tuningSlidersReset" i18n="tuningSlidersReset"></a></div>
+                                <div class="clear-both"></div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="cf_column">
                         <div class="gui_box grey">
                             <table id="pid_main" class="pid_tuning">
@@ -1034,6 +1088,36 @@
                     </div>
                     <div class="note filterWarning">
                         <p i18n="filterWarning"></p>
+                    </div>
+                    <!-- tuningSlidersFilterTitle -->
+                    <div class="gui_box grey tuningSliders tuningSlidersFilter">
+                        <div class="gui_box_titlebar">
+                            <div class="spacer_box_title" i18n="tuningSlidersFilterTitle"></div>
+                        </div>
+                        <div class="spacer_box">
+                            <label class="tuningSlidersToggle">
+                                <input type="checkbox" class="togglesmall tuningSlidersEnable"/>
+                                <span i18n="tuningSlidersEnable"></span>
+                            </label>
+                            <div class="tuningSlidersBody" style="display: none;">
+                                <p class="tuningSlidersNote" i18n="tuningSlidersFilterTitleNote"></p>
+                            <div class="tuningSlider" data-slider="gyro">
+                                <span class="tuningSliderLabel" i18n="tuningSlider_gyro"></span>
+                                <input type="range" class="tuningSliderRange"/>
+                                <span class="tuningSliderValue"></span>
+                                <div class="helpicon cf_tip" i18n_title="tuningSlider_gyroHelp"></div>
+                            </div>
+                            <div class="tuningSlider" data-slider="dterm">
+                                <span class="tuningSliderLabel" i18n="tuningSlider_dterm"></span>
+                                <input type="range" class="tuningSliderRange"/>
+                                <span class="tuningSliderValue"></span>
+                                <div class="helpicon cf_tip" i18n_title="tuningSlider_dtermHelp"></div>
+                            </div>
+                                <p class="tuningSlidersWarning" i18n="tuningSlidersWarning" style="display: none;"></p>
+                                <div class="default_btn tuningSlidersResetBtn"><a href="#" class="tuningSlidersReset" i18n="tuningSlidersReset"></a></div>
+                                <div class="clear-both"></div>
+                            </div>
+                        </div>
                     </div>
                     <!-- Filter Slider -->
                     <div class="cf_column two_columns">
