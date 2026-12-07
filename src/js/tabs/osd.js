@@ -2616,6 +2616,10 @@ TABS.osd.initialize = function (callback) {
 
                     if (!OSD.data.state.haveMax7456Video) {
                         $('.requires-max7456').hide();
+                        // digital-only boards (no analog chip) still pick the video format for the canvas
+                        if (OSD.data.canvas.supported) {
+                            $('.videomode-container').show();
+                        }
                     }
 
                     if (!OSD.data.state.haveOsdFeature) {
