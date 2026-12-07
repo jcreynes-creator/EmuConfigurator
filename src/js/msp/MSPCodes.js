@@ -148,6 +148,8 @@ var MSPCodes = {
     MSP_SET_GPS_CONFIG:             223,
     MSP_SET_COMPASS_CONFIG:         224,
     MSP_RPM_FILTER_CONFIG:          236,
+    MSP_SET_OSD_CANVAS:             188, // API 1.55.2
+    MSP_OSD_CANVAS:                 189, // API 1.55.2
     MSP_SET_RPM_FILTER_CONFIG:      237,
 
     MSP_FAST_KALMAN:                225,

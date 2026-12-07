@@ -1281,7 +1281,7 @@
         "message": "MSP Display Port"
     },
     "osdSetupVideoFormatOptionHd": {
-        "message": "HD"
+        "message": "HD (HDZero, DJI O3/O4)"
     },
     "pidTuningProfileOption": {
         "message": "Profile $1"
@@ -5634,5 +5634,38 @@
     },
     "firmwareFlasherOptionLabelBuildTypeCustom": {
         "message": "Personal builds (bidirectional DShot)"
+    },
+    "osdSetupCanvasTitle": {
+        "message": "Digital OSD (DJI O3/O4)"
+    },
+    "osdSetupCanvasNote": {
+        "message": "For DJI O3/O4 and other MSP DisplayPort goggles: send the OSD to MSP DisplayPort and pick the HD video format. The grid size then follows the canvas below."
+    },
+    "osdSetupCanvasDevice": {
+        "message": "OSD output"
+    },
+    "osdSetupCanvasDeviceAuto": {
+        "message": "Auto"
+    },
+    "osdSetupCanvasDeviceMax7456": {
+        "message": "Analog OSD chip"
+    },
+    "osdSetupCanvasDeviceMsp": {
+        "message": "MSP DisplayPort"
+    },
+    "osdSetupCanvasCols": {
+        "message": "Columns (30-63)"
+    },
+    "osdSetupCanvasRows": {
+        "message": "Rows (13-31)"
+    },
+    "osdSetupCanvasPresetDji": {
+        "message": "DJI O3/O4 (53x20, HD)"
+    },
+    "osdSetupCanvasNeedsHd": {
+        "message": "Pick the HD video format, or the goggles get the 30x13 grid."
+    },
+    "osdSetupCanvasReboot": {
+        "message": "Save to apply: the flight controller reboots."
     }
 }

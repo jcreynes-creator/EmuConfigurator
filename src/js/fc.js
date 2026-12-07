@@ -54,6 +54,7 @@ var RSSI_CONFIG;
 var MOTOR_3D_CONFIG;
 // MSP API version that adds DShot bidirectional telemetry and the RPM filter
 var RPM_FILTER_API_VERSION = '1.55.1';
+var OSD_CANVAS_API_VERSION = '1.55.2'; // HD OSD canvas over MSP DisplayPort (DJI O3/O4)
 var RPM_FILTER_CONFIG;
 var MOTOR_TELEMETRY_DATA;
 var DATAFLASH;

@@ -3409,5 +3409,41 @@
     },
     "firmwareFlasherOptionLabelBuildTypeCustom": {
         "message": "Versions perso (DShot bidirectionnel)"
+    },
+    "osdSetupVideoFormatOptionHd": {
+        "message": "HD (HDZero, DJI O3/O4)"
+    },
+    "osdSetupCanvasTitle": {
+        "message": "OSD numérique (DJI O3/O4)"
+    },
+    "osdSetupCanvasNote": {
+        "message": "Pour les DJI O3/O4 et les autres lunettes MSP DisplayPort : envoie l'OSD en MSP DisplayPort et choisis le format vidéo HD. La taille de la grille suit alors le canvas ci-dessous."
+    },
+    "osdSetupCanvasDevice": {
+        "message": "Sortie OSD"
+    },
+    "osdSetupCanvasDeviceAuto": {
+        "message": "Auto"
+    },
+    "osdSetupCanvasDeviceMax7456": {
+        "message": "Puce OSD analogique"
+    },
+    "osdSetupCanvasDeviceMsp": {
+        "message": "MSP DisplayPort"
+    },
+    "osdSetupCanvasCols": {
+        "message": "Colonnes (30-63)"
+    },
+    "osdSetupCanvasRows": {
+        "message": "Lignes (13-31)"
+    },
+    "osdSetupCanvasPresetDji": {
+        "message": "DJI O3/O4 (53x20, HD)"
+    },
+    "osdSetupCanvasNeedsHd": {
+        "message": "Choisis le format vidéo HD, sinon les lunettes reçoivent la grille 30x13."
+    },
+    "osdSetupCanvasReboot": {
+        "message": "Enregistre pour appliquer : le contrôleur de vol redémarre."
     }
 }
