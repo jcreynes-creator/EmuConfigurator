@@ -933,7 +933,7 @@ TABS.motors.readRpmFilterInputs = function (root) {
     }
     const poles = parseInt($('input[name="motorPoleCount"]', root).val());
     if (!isNaN(poles)) {
-        RPM_FILTER_CONFIG.motor_poles = Math.min(255, Math.max(2, poles));
+        RPM_FILTER_CONFIG.motor_poles = Math.min(255, Math.max(4, poles)); // firmware constrains to 4..255
     }
 };
 

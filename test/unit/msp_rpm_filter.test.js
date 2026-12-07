@@ -1,6 +1,6 @@
 'use strict';
 // MSP_RPM_FILTER_CONFIG (236) / MSP_SET_RPM_FILTER_CONFIG (237), MSP API 1.55.1.
-// Layout from the EmuFlight bidirectional DShot port:
+// Layout from jcreynes-creator/EmuFlight a86576d, src/main/interface/msp.c:
 //   u8 dshot_bidir, u8 motor_poles, u8 harmonics, u8 notch_min_hz, u16 notch_q (Q x 100), u16 lpf_hz
 //   then, read only: u8 bidir_active, u8 filter_active
 const test = require('node:test');
