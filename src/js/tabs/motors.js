@@ -1037,7 +1037,14 @@ TABS.motors.drawAssistantDiagram = function (dialog, options) {
     const diagram = $('.motorAssistantDiagram', dialog);
     diagram.find('.assistantMotor').remove();
     const count = self.assistantMotorCount();
-    const positions = MotorLayout.positions(self.savedMixer);
+    // Same drawing as the mixer preview, behind the motor buttons, when its motor positions are known
+    const image = mixerList[self.savedMixer - 1].image;
+    const onImage = MotorLayout.imagePositions(image, count);
+    const positions = onImage || MotorLayout.positions(self.savedMixer);
+    const reverse = self.savedReverseMotorDir ? '_reversed' : '';
+    $('.motorAssistantCraft', diagram).toggle(!!onImage)
+        .attr('src', onImage ? '../resources/motor_order/' + image + reverse + '.svg' : '');
+    diagram.toggleClass('withCraft', !!onImage);
     for (let i = 0; i < count; i++) {
         const dir = MotorLayout.direction(self.savedMixer, i, self.savedReverseMotorDir);
         const button = $('<a href="#" class="assistantMotor"></a>')

@@ -106,3 +106,37 @@ test('the CLI commands the assistants send exist in the firmware', () => {
     assert.match(motors, /'dshotprog '/);
     assert.match(motors, /motor_output_reordering/);
 });
+
+test('mixer drawing positions agree with the firmware layout quadrant by quadrant', () => {
+    const ctx = createContext(['src/js/model.js', 'src/js/motor_layout.js']);
+    const results = run(ctx, `mixerList.map(function (m, i) {
+        const count = MotorLayout.motorCount(i + 1);
+        const onImage = count ? MotorLayout.imagePositions(m.image, count) : null;
+        return { image: m.image, onImage: onImage, layout: MotorLayout.positions(i + 1) };
+    })`);
+    let checked = 0;
+    results.forEach(function (r) {
+        if (!r.onImage) {
+            return;
+        }
+        checked++;
+        r.onImage.forEach(function (p, i) {
+            const l = r.layout[i];
+            // same side of the centre lines (a motor on a centre line may sit anywhere near it)
+            if (Math.abs(l.x - 50) > 8) {
+                assert.strictEqual(Math.sign(p.x - 50), Math.sign(l.x - 50), r.image + ' motor ' + (i + 1) + ' x');
+            }
+            if (Math.abs(l.y - 50) > 8) {
+                assert.strictEqual(Math.sign(p.y - 50), Math.sign(l.y - 50), r.image + ' motor ' + (i + 1) + ' y');
+            }
+        });
+    });
+    assert.ok(checked >= 10);
+});
+
+test('drawings whose numbering differs from the firmware are not used', () => {
+    const ctx = createContext(['src/js/motor_layout.js']);
+    assert.strictEqual(run(ctx, 'MotorLayout.imagePositions("octo_flat_p", 8)'), null);
+    assert.strictEqual(run(ctx, 'MotorLayout.imagePositions("atail_quad", 4)'), null);
+    assert.strictEqual(run(ctx, 'MotorLayout.imagePositions("custom", 6)'), null);
+});

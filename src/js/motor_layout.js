@@ -212,6 +212,35 @@ const MotorLayout = (function () {
         return values;
     }
 
+    // Motor hub centres in the mixer drawings (resources/motor_order/<image>.svg), in percent,
+    // indexed by motor number - 1. Measured from the digit glyphs of each drawing. Only drawings
+    // whose numbering matches the firmware mixer are listed: octo_flat_p and atail_quad number
+    // their motors differently from mixer.c, so the assistant draws them without the picture.
+    const IMAGE_POSITIONS = {
+        tri:          [[50, 79], [80, 19], [20, 19]],
+        quad_p:       [[50, 79], [80, 49], [20, 49], [50, 19]],
+        quad_x:       [[75, 75], [75, 25], [25, 75], [25, 25]],
+        quad_x_1234:  [[20, 19], [80, 19], [80, 79], [20, 79]],
+        y6:           [[50, 64], [73, 32], [28, 32], [50, 91], [85, 9], [15, 9]],
+        hex_p:        [[76, 64], [76, 34], [24, 64], [24, 34], [50, 19], [50, 79]],
+        y4:           [[50, 64], [80, 19], [50, 91], [20, 19]],
+        hex_x:        [[65, 75], [65, 23], [35, 75], [35, 23], [80, 49], [20, 49]],
+        octo_x8:      [[75, 69], [75, 30], [25, 69], [25, 30], [89, 91], [89, 9], [10, 91], [10, 9]],
+        octo_flat_x:  [[17, 36], [64, 17], [82, 62], [37, 81], [37, 17], [83, 36], [64, 81], [18, 62]],
+        vtail_quad:   [[70, 79], [80, 19], [30, 79], [20, 19]],
+    };
+
+    // Positions on the mixer drawing, or null when the drawing cannot be used.
+    function imagePositions(image, count) {
+        const table = IMAGE_POSITIONS[image];
+        if (!table || table.length < count) {
+            return null;
+        }
+        return table.slice(0, count).map(function (p) {
+            return { x: p[0], y: p[1] };
+        });
+    }
+
     // Parses the reply of `dshotprog <index> 6` (ESC info) for the rotation direction.
     // Returns 'normal', 'reversed' or null when the ESC sent no information.
     function parseEscDirection(text) {
@@ -224,6 +253,7 @@ const MotorLayout = (function () {
         isSupported: isSupported,
         motorCount: motorCount,
         positions: positions,
+        imagePositions: imagePositions,
         direction: direction,
         computeReordering: computeReordering,
         parseReordering: parseReordering,
