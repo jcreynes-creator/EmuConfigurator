@@ -497,3 +497,34 @@
     display: inline-block;
     margin-left: 8px;
 }
+
+/* Bidirectional DShot and RPM filter */
+.tab-motors .rpmFilter {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--subtleAccent, #ddd);
+}
+
+.tab-motors .rpmFilterHeader {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.tab-motors .rpmFilterProtocolWarning {
+    color: #c0392b;
+    margin: 4px 0;
+}
+
+.tab-motors .rpmFilterStatus {
+    margin-top: 6px;
+    font-style: italic;
+}
+
+.tab-motors .rpmFilterStatus.active {
+    color: #27ae60;
+}
+
+.tab-motors .rpmTelemetry {
+    margin-top: 4px;
+    font-family: monospace;
+}

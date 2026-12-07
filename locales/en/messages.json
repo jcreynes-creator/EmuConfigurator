@@ -5559,5 +5559,56 @@
     },
     "tuningSlider_dtermHelp": {
         "message": "Scales the D-term lowpass 1 and 2 cutoffs. A filter set to 0 (off) stays off."
+    },
+    "motorsRpmFilterTitle": {
+        "message": "Bidirectional DShot and RPM filter"
+    },
+    "motorsDshotBidir": {
+        "message": "Bidirectional DShot (RPM telemetry)"
+    },
+    "motorsDshotBidirHelp": {
+        "message": "The ESCs send the motor RPM back on the signal wire. The RPM filter uses it to place narrow notches on the motor noise. Needs ESC firmware with bidirectional DShot (BLHeli_32, Bluejay, AM32). Takes effect after the reboot."
+    },
+    "motorsDshotBidirProtocolWarning": {
+        "message": "Bidirectional DShot needs DSHOT150, DSHOT300 or DSHOT600."
+    },
+    "motorsRpmHarmonics": {
+        "message": "RPM filter harmonics"
+    },
+    "motorsRpmHarmonicsHelp": {
+        "message": "Number of motor harmonics filtered, from 0 to 3. 0 keeps the telemetry but turns the notches off. Each harmonic costs CPU time on the FC."
+    },
+    "motorsRpmNotchMin": {
+        "message": "RPM notch minimum frequency [Hz]"
+    },
+    "motorsRpmNotchMinHelp": {
+        "message": "The notches never go below this frequency, so that they stay away from the frequencies the PID controller works on."
+    },
+    "motorsRpmNotchQ": {
+        "message": "RPM notch Q"
+    },
+    "motorsRpmNotchQHelp": {
+        "message": "Width of each notch. A higher Q gives a narrower notch and less delay."
+    },
+    "motorsRpmLpf": {
+        "message": "RPM signal lowpass [Hz]"
+    },
+    "motorsRpmLpfHelp": {
+        "message": "Smooths the RPM readings before they move the notches."
+    },
+    "motorsRpmFilterStatusOff": {
+        "message": "Bidirectional DShot is off."
+    },
+    "motorsRpmFilterStatusBidirInactive": {
+        "message": "Bidirectional DShot is on in the settings but not running. Save and reboot, and check the ESC protocol."
+    },
+    "motorsRpmFilterStatusFilterInactive": {
+        "message": "Bidirectional DShot runs, but the RPM filter is off (harmonics at 0, or no valid telemetry)."
+    },
+    "motorsRpmFilterStatusActive": {
+        "message": "Bidirectional DShot and the RPM filter are running."
+    },
+    "motorsRpmTelemetryMotor": {
+        "message": "M$1: $2 rpm ($3 % errors)"
     }
 }

@@ -52,6 +52,10 @@ var GPS_CONFIG;
 var COMPASS_CONFIG;
 var RSSI_CONFIG;
 var MOTOR_3D_CONFIG;
+// MSP API version that adds DShot bidirectional telemetry and the RPM filter
+var RPM_FILTER_API_VERSION = '1.55.1';
+var RPM_FILTER_CONFIG;
+var MOTOR_TELEMETRY_DATA;
 var DATAFLASH;
 var SDCARD;
 var BLACKBOX;
@@ -307,6 +311,24 @@ var FC = {
 
         RSSI_CONFIG = {
             channel:                    0,
+        };
+
+        // DShot bidirectional telemetry and RPM filter (MSP API 1.55.1, H7 firmware only)
+        RPM_FILTER_CONFIG = {
+            supported:                  false,
+            dshot_bidir:                0,
+            motor_poles:                14,
+            harmonics:                  3,
+            notch_min_hz:               100,
+            notch_q:                    500,
+            lpf_hz:                     150,
+            bidir_active:               0,
+            filter_active:              0,
+        };
+
+        MOTOR_TELEMETRY_DATA = {
+            rpm:                        [],
+            invalidPercent:             [],
         };
 
         MOTOR_3D_CONFIG = {

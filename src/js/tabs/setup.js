@@ -187,6 +187,11 @@ TABS.setup.initialize = function (callback) {
             disarmFlagElements = disarmFlagElements.concat(['PARALYZE',
                                                             'GPS']);
 
+            // MSP API 1.55.1: RPM filter enabled but DShot telemetry not working (bit 19)
+            if (semver.gte(CONFIG.apiVersion, RPM_FILTER_API_VERSION)) {
+                disarmFlagElements = disarmFlagElements.concat(['RPMFILTER']);
+            }
+
             // Always the latest element
             disarmFlagElements = disarmFlagElements.concat(['ARM_SWITCH']);
 

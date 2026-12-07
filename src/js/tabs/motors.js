@@ -53,7 +53,17 @@ TABS.motors.initialize = function (callback) {
     }
 
     function load_arming_config() {
-        MSP.send_message(MSPCodes.MSP_ARMING_CONFIG, false, false, load_html);
+        MSP.send_message(MSPCodes.MSP_ARMING_CONFIG, false, false, load_rpm_filter_config);
+    }
+
+    function load_rpm_filter_config() {
+        RPM_FILTER_CONFIG.supported = false;
+        if (semver.gte(CONFIG.apiVersion, RPM_FILTER_API_VERSION)) {
+            // answered "unsupported" by firmware without DShot telemetry (non-H7): the section stays hidden
+            MSP.send_message(MSPCodes.MSP_RPM_FILTER_CONFIG, false, false, load_html);
+        } else {
+            load_html();
+        }
     }
 
     function load_html() {
@@ -747,9 +757,12 @@ TABS.motors.setupMotorConfig = function () {
         $('div.motorPoleCount', root).hide();
     }
 
+    self.setupRpmFilter(root);
+
     esc_protocol_e.val(PID_ADVANCED_CONFIG.fast_pwm_protocol + 1);
     esc_protocol_e.change(function () {
-        const isDshot = parseInt($(this).val()) - 1 >= TABS.configuration.DSHOT_PROTOCOL_MIN_VALUE;
+        const protocol = parseInt($(this).val()) - 1;
+        const isDshot = protocol >= TABS.configuration.DSHOT_PROTOCOL_MIN_VALUE;
         $('div.minthrottle, div.maxthrottle, div.mincommand, div.checkboxPwm', root).toggle(!isDshot);
         $('div.digitalIdlePercent', root).toggle(isDshot);
         if (isDshot) {
@@ -757,6 +770,7 @@ TABS.motors.setupMotorConfig = function () {
         } else {
             $('#unsyncedPWMSwitch').change();
         }
+        self.updateRpmFilterProtocol(root, protocol);
     }).change();
 
     // Disarm
@@ -813,6 +827,10 @@ TABS.motors.setupMotorConfig = function () {
             MSPCodes.MSP_SET_ADVANCED_CONFIG,
             MSPCodes.MSP_SET_ARMING_CONFIG,
         ];
+        if (RPM_FILTER_CONFIG.supported) {
+            self.readRpmFilterInputs(root);
+            steps.push(MSPCodes.MSP_SET_RPM_FILTER_CONFIG);
+        }
 
         function next(index) {
             if (index < steps.length) {
@@ -830,6 +848,100 @@ TABS.motors.setupMotorConfig = function () {
         }
         next(0);
     });
+};
+
+// ---------------------------------------------------------------------------------------------
+// Bidirectional DShot and RPM filter (MSP API 1.55.1, H7 firmware only)
+//
+// Shown only when the FC answers MSP_RPM_FILTER_CONFIG. The settings take effect after the
+// save and reboot. Motor RPM is polled at 4 Hz, and only while bidirectional DShot runs, to
+// keep the extra MSP load on the FC low.
+// ---------------------------------------------------------------------------------------------
+
+TABS.motors.RPM_FILTER_DSHOT_PROTOCOLS = [5, 6, 7]; // DSHOT150, DSHOT300, DSHOT600
+TABS.motors.RPM_TELEMETRY_INTERVAL_MS = 250;
+
+TABS.motors.setupRpmFilter = function (root) {
+    const self = this;
+    const box = $('div.rpmFilter', root);
+
+    if (!RPM_FILTER_CONFIG.supported) {
+        box.hide();
+        return;
+    }
+    box.show();
+
+    $('#dshotBidirSwitch').prop('checked', RPM_FILTER_CONFIG.dshot_bidir !== 0).change(function () {
+        $('div.rpmFilterSettings', root).toggle($(this).is(':checked'));
+    }).change();
+
+    $('input[name="rpmHarmonics"]', root).val(RPM_FILTER_CONFIG.harmonics);
+    $('input[name="rpmNotchMin"]', root).val(RPM_FILTER_CONFIG.notch_min_hz);
+    $('input[name="rpmNotchQ"]', root).val((RPM_FILTER_CONFIG.notch_q / 100).toFixed(2));
+    $('input[name="rpmLpf"]', root).val(RPM_FILTER_CONFIG.lpf_hz);
+
+    // Same firmware setting (motor_poles) as the pole count field above
+    $('input[name="motorPoleCount"]', root).val(RPM_FILTER_CONFIG.motor_poles);
+
+    let statusKey;
+    if (!RPM_FILTER_CONFIG.dshot_bidir) {
+        statusKey = 'motorsRpmFilterStatusOff';
+    } else if (!RPM_FILTER_CONFIG.bidir_active) {
+        statusKey = 'motorsRpmFilterStatusBidirInactive';
+    } else if (!RPM_FILTER_CONFIG.filter_active) {
+        statusKey = 'motorsRpmFilterStatusFilterInactive';
+    } else {
+        statusKey = 'motorsRpmFilterStatusActive';
+    }
+    $('div.rpmFilterStatus', root).text(i18n.getMessage(statusKey))
+        .toggleClass('active', statusKey === 'motorsRpmFilterStatusActive');
+
+    if (RPM_FILTER_CONFIG.bidir_active) {
+        GUI.interval_add('motor_telemetry_pull', function () {
+            MSP.send_message(MSPCodes.MSP_MOTOR_TELEMETRY, false, false, function () {
+                self.renderMotorTelemetry(root);
+            });
+        }, self.RPM_TELEMETRY_INTERVAL_MS, true);
+    }
+};
+
+TABS.motors.updateRpmFilterProtocol = function (root, protocol) {
+    if (!RPM_FILTER_CONFIG.supported) {
+        return;
+    }
+    const compatible = this.RPM_FILTER_DSHOT_PROTOCOLS.indexOf(protocol) > -1;
+    $('div.rpmFilterProtocolWarning', root).toggle(!compatible);
+    if (!compatible) {
+        $('#dshotBidirSwitch').prop('checked', false).change();
+    }
+    $('#dshotBidirSwitch').prop('disabled', !compatible);
+};
+
+TABS.motors.readRpmFilterInputs = function (root) {
+    function clampedInt(name, min, max, fallback) {
+        const value = parseInt($('input[name="' + name + '"]', root).val());
+        return isNaN(value) ? fallback : Math.min(max, Math.max(min, value));
+    }
+
+    RPM_FILTER_CONFIG.dshot_bidir = $('#dshotBidirSwitch').is(':checked') ? 1 : 0;
+    RPM_FILTER_CONFIG.harmonics = clampedInt('rpmHarmonics', 0, 3, RPM_FILTER_CONFIG.harmonics);
+    RPM_FILTER_CONFIG.notch_min_hz = clampedInt('rpmNotchMin', 50, 200, RPM_FILTER_CONFIG.notch_min_hz);
+    RPM_FILTER_CONFIG.lpf_hz = clampedInt('rpmLpf', 100, 500, RPM_FILTER_CONFIG.lpf_hz);
+    const q = parseFloat($('input[name="rpmNotchQ"]', root).val());
+    if (!isNaN(q)) {
+        RPM_FILTER_CONFIG.notch_q = Math.min(3000, Math.max(250, Math.round(q * 100)));
+    }
+    const poles = parseInt($('input[name="motorPoleCount"]', root).val());
+    if (!isNaN(poles)) {
+        RPM_FILTER_CONFIG.motor_poles = Math.min(255, Math.max(2, poles));
+    }
+};
+
+TABS.motors.renderMotorTelemetry = function (root) {
+    const parts = MOTOR_TELEMETRY_DATA.rpm.map(function (rpm, i) {
+        return i18n.getMessage('motorsRpmTelemetryMotor', [i + 1, rpm, MOTOR_TELEMETRY_DATA.invalidPercent[i].toFixed(1)]);
+    });
+    $('div.rpmTelemetry', root).text(parts.join('   '));
 };
 
 // ---------------------------------------------------------------------------------------------

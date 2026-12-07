@@ -356,6 +356,44 @@ MspHelper.prototype.process_data = function(dataHandler) {
                 COMPASS_CONFIG.mag_declination = data.read16() / 100; // -18000-18000
                 break;
 
+            // MSP API 1.55.1: DShot bidirectional telemetry and RPM filter
+            case MSPCodes.MSP_RPM_FILTER_CONFIG:
+                if (data.byteLength < 10) {
+                    RPM_FILTER_CONFIG.supported = false;
+                    break;
+                }
+                RPM_FILTER_CONFIG.supported = true;
+                RPM_FILTER_CONFIG.dshot_bidir = data.readU8();
+                RPM_FILTER_CONFIG.motor_poles = data.readU8();
+                RPM_FILTER_CONFIG.harmonics = data.readU8();
+                RPM_FILTER_CONFIG.notch_min_hz = data.readU8();
+                RPM_FILTER_CONFIG.notch_q = data.readU16();
+                RPM_FILTER_CONFIG.lpf_hz = data.readU16();
+                RPM_FILTER_CONFIG.bidir_active = data.readU8();
+                RPM_FILTER_CONFIG.filter_active = data.readU8();
+                break;
+
+            case MSPCodes.MSP_SET_RPM_FILTER_CONFIG:
+                console.log('RPM filter config set');
+                break;
+
+            case MSPCodes.MSP_MOTOR_TELEMETRY: {
+                // Betaflight layout: count, then per motor u32 rpm, u16 invalid (1/100 %),
+                // u8 temperature, u16 voltage, u16 current, u16 consumption
+                const motorCount = data.readU8();
+                MOTOR_TELEMETRY_DATA.rpm = [];
+                MOTOR_TELEMETRY_DATA.invalidPercent = [];
+                for (let i = 0; i < motorCount; i++) {
+                    MOTOR_TELEMETRY_DATA.rpm.push(data.readU32());
+                    MOTOR_TELEMETRY_DATA.invalidPercent.push(data.readU16() / 100);
+                    data.readU8();
+                    data.readU16();
+                    data.readU16();
+                    data.readU16();
+                }
+                break;
+            }
+
             case MSPCodes.MSP_GPS_CONFIG:
                 GPS_CONFIG.provider = data.readU8();
                 GPS_CONFIG.ublox_sbas = data.readU8();
@@ -1369,6 +1407,10 @@ MspHelper.prototype.process_data = function(dataHandler) {
             case MSPCodes.MSP_SET_REBOOT:
                 TABS.onboard_logging.mscRebootFailedCallback();
                 break;
+            case MSPCodes.MSP_RPM_FILTER_CONFIG:
+                // firmware without DShot telemetry support (non-H7 targets)
+                RPM_FILTER_CONFIG.supported = false;
+                break;
             }
         }
     }
@@ -1407,6 +1449,15 @@ MspHelper.prototype.crunch = function(code) {
     console.log("Writing MSP...")
 
     switch (code) {
+
+        case MSPCodes.MSP_SET_RPM_FILTER_CONFIG:
+            buffer.push8(RPM_FILTER_CONFIG.dshot_bidir)
+                .push8(RPM_FILTER_CONFIG.motor_poles)
+                .push8(RPM_FILTER_CONFIG.harmonics)
+                .push8(RPM_FILTER_CONFIG.notch_min_hz)
+                .push16(RPM_FILTER_CONFIG.notch_q)
+                .push16(RPM_FILTER_CONFIG.lpf_hz);
+            break;
 
         case MSPCodes.MSP_SET_FEATURE_CONFIG:
             var featureMask = FEATURE_CONFIG.features.getMask();

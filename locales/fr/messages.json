@@ -3331,5 +3331,59 @@
     },
     "tuningSlider_dtermHelp": {
         "message": "Multiplie les coupures des passe-bas D-term 1 et 2. Un filtre à 0 (désactivé) reste désactivé."
+    },
+    "motorsRpmFilterTitle": {
+        "message": "DShot bidirectionnel et filtre RPM"
+    },
+    "motorsDshotBidir": {
+        "message": "DShot bidirectionnel (télémétrie RPM)"
+    },
+    "motorsDshotBidirHelp": {
+        "message": "Les ESC renvoient le régime des moteurs sur le fil de signal. Le filtre RPM s'en sert pour placer des notchs étroits sur le bruit des moteurs. Il faut un firmware d'ESC compatible DShot bidirectionnel (BLHeli_32, Bluejay, AM32). Pris en compte après le redémarrage."
+    },
+    "motorsDshotBidirProtocolWarning": {
+        "message": "Le DShot bidirectionnel demande DSHOT150, DSHOT300 ou DSHOT600."
+    },
+    "motorsRpmHarmonics": {
+        "message": "Harmoniques du filtre RPM"
+    },
+    "motorsRpmHarmonicsHelp": {
+        "message": "Nombre d'harmoniques moteur filtrées, de 0 à 3. 0 garde la télémétrie mais coupe les notchs. Chaque harmonique coûte du temps CPU sur le FC."
+    },
+    "motorsRpmNotchMin": {
+        "message": "Fréquence minimale des notchs RPM [Hz]"
+    },
+    "motorsRpmNotchMinHelp": {
+        "message": "Les notchs ne descendent jamais sous cette fréquence, pour rester loin des fréquences sur lesquelles travaille le PID."
+    },
+    "motorsRpmNotchQ": {
+        "message": "Q des notchs RPM"
+    },
+    "motorsRpmNotchQHelp": {
+        "message": "Largeur de chaque notch. Un Q plus élevé donne un notch plus étroit et moins de retard."
+    },
+    "motorsRpmLpf": {
+        "message": "Passe-bas du signal RPM [Hz]"
+    },
+    "motorsRpmLpfHelp": {
+        "message": "Lisse les mesures de régime avant qu'elles ne déplacent les notchs."
+    },
+    "motorsRpmFilterStatusOff": {
+        "message": "Le DShot bidirectionnel est désactivé."
+    },
+    "motorsRpmFilterStatusBidirInactive": {
+        "message": "Le DShot bidirectionnel est activé dans les réglages mais ne tourne pas. Enregistre et redémarre, et vérifie le protocole ESC."
+    },
+    "motorsRpmFilterStatusFilterInactive": {
+        "message": "Le DShot bidirectionnel tourne, mais le filtre RPM est coupé (harmoniques à 0 ou télémétrie invalide)."
+    },
+    "motorsRpmFilterStatusActive": {
+        "message": "Le DShot bidirectionnel et le filtre RPM sont actifs."
+    },
+    "motorsRpmTelemetryMotor": {
+        "message": "M$1 : $2 tr/min ($3 % d'erreurs)"
+    },
+    "initialSetupArmingDisableFlagsTooltipRPMFILTER": {
+        "message": "Le DShot bidirectionnel est activé, mais la télémétrie RPM des ESC manque ou est invalide"
     }
 }

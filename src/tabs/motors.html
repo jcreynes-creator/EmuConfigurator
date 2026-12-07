@@ -307,6 +307,61 @@
                                     </label>
                                 </div>
                                 <!-- End MSP 1.54 -->
+                                <!-- MSP 1.55.1: bidirectional DShot and RPM filter -->
+                                <div class="rpmFilter" style="display: none;">
+                                    <div class="rpmFilterHeader" i18n="motorsRpmFilterTitle"></div>
+                                    <div class="checkbox">
+                                        <div style="float: left; height: 20px; margin-right: 15px; margin-left: 3px;">
+                                            <input type="checkbox" id="dshotBidirSwitch" class="toggle" />
+                                        </div>
+                                        <label for="dshotBidirSwitch">
+                                            <span class="freelabel" i18n="motorsDshotBidir"></span>
+                                        </label>
+                                        <div class="helpicon cf_tip" i18n_title="motorsDshotBidirHelp"></div>
+                                    </div>
+                                    <div class="rpmFilterProtocolWarning" i18n="motorsDshotBidirProtocolWarning"></div>
+                                    <div class="rpmFilterSettings">
+                                        <div class="number">
+                                            <label>
+                                                <div class="numberspacer">
+                                                    <input type="number" name="rpmHarmonics" min="0" max="3" step="1" />
+                                                </div>
+                                                <span i18n="motorsRpmHarmonics"></span>
+                                                <div class="helpicon cf_tip" i18n_title="motorsRpmHarmonicsHelp"></div>
+                                            </label>
+                                        </div>
+                                        <div class="number">
+                                            <label>
+                                                <div class="numberspacer">
+                                                    <input type="number" name="rpmNotchMin" min="50" max="200" step="1" />
+                                                </div>
+                                                <span i18n="motorsRpmNotchMin"></span>
+                                                <div class="helpicon cf_tip" i18n_title="motorsRpmNotchMinHelp"></div>
+                                            </label>
+                                        </div>
+                                        <div class="number">
+                                            <label>
+                                                <div class="numberspacer">
+                                                    <input type="number" name="rpmNotchQ" min="2.50" max="30.00" step="0.05" />
+                                                </div>
+                                                <span i18n="motorsRpmNotchQ"></span>
+                                                <div class="helpicon cf_tip" i18n_title="motorsRpmNotchQHelp"></div>
+                                            </label>
+                                        </div>
+                                        <div class="number">
+                                            <label>
+                                                <div class="numberspacer">
+                                                    <input type="number" name="rpmLpf" min="100" max="500" step="1" />
+                                                </div>
+                                                <span i18n="motorsRpmLpf"></span>
+                                                <div class="helpicon cf_tip" i18n_title="motorsRpmLpfHelp"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="rpmFilterStatus"></div>
+                                    <div class="rpmTelemetry"></div>
+                                </div>
+                                <!-- End MSP 1.55.1 -->
                             </div>
                         </div>
                     </div>
