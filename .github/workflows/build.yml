@@ -421,7 +421,9 @@ jobs:
   release:
     needs: build
     runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/')
+    # Release the installers that did build: a platform whose hosted runner never came
+    # (macOS arm64 capacity, reported as cancelled) must not hold back the others.
+    if: ${{ always() && startsWith(github.ref, 'refs/tags/') }}
     permissions:
       contents: write
     steps:
