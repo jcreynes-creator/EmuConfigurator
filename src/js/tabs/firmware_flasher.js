@@ -4,6 +4,8 @@ TABS.firmware_flasher = {
     releases: null,
     releaseChecker: new ReleaseChecker('firmware', 'https://api.github.com/repos/emuflight/EmuFlight/releases'),
     masterChecker: new ReleaseChecker('master', 'https://api.github.com/repos/emuflight/dev-master/releases'),
+    // Personal EmuFlight fork with bidirectional DShot and the RPM filter (H7 targets)
+    customChecker: new ReleaseChecker('custom', 'https://api.github.com/repos/jcreynes-creator/EmuFlight/releases'),
     localFileLoaded: false,
 };
 
@@ -304,6 +306,10 @@ TABS.firmware_flasher.initialize = function (callback) {
 
         var buildTypes = [
             {
+                tag: 'firmwareFlasherOptionLabelBuildTypeCustom',
+                loader: () => loadBoardOptions(self.customChecker, true, true)
+            },
+            {
                 tag: 'firmwareFlasherOptionLabelBuildTypeRelease',
                 loader: () => loadBoardOptions(self.releaseChecker, false)
             },
@@ -332,12 +338,11 @@ TABS.firmware_flasher.initialize = function (callback) {
         function showOrHideBuildTypes() {
             var showExtraReleases = $(this).is(':checked');
 
-            if (showExtraReleases) {
-                $('tr.build_type').show();
-                $('tr.expert_mode').hide();
-            } else {
-                $('tr.build_type').hide();
-                $('tr.expert_mode').hide();
+            // The build type stays visible: it switches between the personal builds and the
+            // official EmuFlight releases. Development releases add the pre-release lists.
+            $('tr.build_type').show();
+            $('tr.expert_mode').hide();
+            if (!showExtraReleases && parseInt(buildType_e.val()) > 1) {
                 buildType_e.val(0).trigger('change');
             }
         }
@@ -771,9 +776,11 @@ TABS.firmware_flasher.initialize = function (callback) {
         });
 
         chrome.storage.local.get(['selected_build_type', 'show_development_releases'], function (result) {
-            // ensure default build type is selected, but only restore non-zero index when unstable releases are enabled
+            // personal builds (0) and official releases (1) are always available; the pre-release
+            // lists only when development releases are enabled
             var showUnstable = !!result.show_development_releases;
-            var selectedBuildType = showUnstable ? (result.selected_build_type || 0) : 0;
+            var savedBuildType = parseInt(result.selected_build_type) || 0;
+            var selectedBuildType = (showUnstable || savedBuildType <= 1) ? savedBuildType : 0;
             buildType_e.val(selectedBuildType).trigger('change');
         });
 
