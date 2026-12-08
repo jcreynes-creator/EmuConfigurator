@@ -57,6 +57,8 @@ var RPM_FILTER_API_VERSION = '1.55.1';
 var OSD_CANVAS_API_VERSION = '1.55.2'; // HD OSD canvas over MSP DisplayPort (DJI O3/O4)
 var GYRO_HARDWARE_API_VERSION = '1.55.3'; // MSP_GYRO_HARDWARE: model of each gyro
 var GYRO_HARDWARE;
+var FEEDFORWARD_IDLE_API_VERSION = '1.55.4'; // feedforward and dynamic idle (Betaflight 4.5 port)
+var FEEDFORWARD_IDLE;
 var RPM_FILTER_CONFIG;
 var MOTOR_TELEMETRY_DATA;
 var DATAFLASH;
@@ -379,6 +381,16 @@ var FC = {
         };
 
         GYRO_HARDWARE = []; // gyroSensor_e per gyro, gyro 1 first (MSP_GYRO_HARDWARE)
+
+        // MSP_FEEDFORWARD_IDLE, current PID profile; defaults are Betaflight 4.5 with F at 0
+        FEEDFORWARD_IDLE = {
+            supported: false,
+            f_roll: 0, f_pitch: 0, f_yaw: 0,
+            transition: 0, averaging: 0, smooth_factor: 25, jitter_factor: 7, boost: 15, max_rate_limit: 90,
+            dyn_idle_min_rpm: 0, dyn_idle_p_gain: 50, dyn_idle_i_gain: 50, dyn_idle_d_gain: 50,
+            dyn_idle_max_increase: 150, dyn_idle_start_increase: 50,
+            flags: 0,
+        };
 
         SENSOR_ALIGNMENT = {
             align_gyro:                 0,

@@ -3454,5 +3454,113 @@
     },
     "osdTextElementCrsfRssiValue": {
         "message": "RSSI dBm"
+    },
+    "ffiTitle": {
+        "message": "Feedforward et dynamic idle"
+    },
+    "ffiFeedforwardTitle": {
+        "message": "Feedforward"
+    },
+    "ffiFeedforwardNote": {
+        "message": "Pousse les moteurs dès le mouvement du manche, avant qu'une erreur n'apparaisse. 0 le coupe sur cet axe. Mêmes réglages que Betaflight 4.5."
+    },
+    "ffi_f_roll": {
+        "message": "Feedforward Roll"
+    },
+    "ffi_f_rollHelp": {
+        "message": "Gain de feedforward en roll, de 0 à 2000. 0 = coupé."
+    },
+    "ffi_f_pitch": {
+        "message": "Feedforward Pitch"
+    },
+    "ffi_f_pitchHelp": {
+        "message": "Gain de feedforward en pitch, de 0 à 2000. 0 = coupé."
+    },
+    "ffi_f_yaw": {
+        "message": "Feedforward Yaw"
+    },
+    "ffi_f_yawHelp": {
+        "message": "Gain de feedforward en yaw, de 0 à 2000. 0 = coupé."
+    },
+    "ffi_transition": {
+        "message": "Transition"
+    },
+    "ffi_transitionHelp": {
+        "message": "Réduit le feedforward autour du centre du manche pour un vol plus doux au centre. 0 garde tout le feedforward partout, 1,00 le fait monter sur toute la course."
+    },
+    "ffi_averaging": {
+        "message": "Moyenne"
+    },
+    "ffi_averagingOff": {
+        "message": "OFF"
+    },
+    "ffi_averagingHelp": {
+        "message": "Fait la moyenne des pas du manche sur 2 à 4 trames RC. Utile avec un débit RC élevé ou une liaison bruitée, au prix d'un léger retard."
+    },
+    "ffi_smooth_factor": {
+        "message": "Lissage"
+    },
+    "ffi_smooth_factorHelp": {
+        "message": "Lisse le signal de feedforward (0 à 95). Plus haut = plus lisse et plus lent."
+    },
+    "ffi_jitter_factor": {
+        "message": "Réduction du jitter"
+    },
+    "ffi_jitter_factorHelp": {
+        "message": "Réduit le feedforward pour les petits mouvements lents du manche, pour que le bruit RC ne fasse pas tressauter les moteurs (0 à 20)."
+    },
+    "ffi_boost": {
+        "message": "Boost"
+    },
+    "ffi_boostHelp": {
+        "message": "Ajoute une part de l'accélération du manche, pour aider les moteurs à réagir plus vite (0 à 50)."
+    },
+    "ffi_max_rate_limit": {
+        "message": "Limite de rate max"
+    },
+    "ffi_max_rate_limitHelp": {
+        "message": "Coupe le feedforward quand le manche approche de la butée, pour ne pas dépasser le rate maximal (0 à 200 %)."
+    },
+    "ffiDynIdleTitle": {
+        "message": "Dynamic idle"
+    },
+    "ffiDynIdleNote": {
+        "message": "Garde les moteurs au-dessus d'un régime minimal, ce qui aide contre le prop wash et les désynchronisations. Demande le DShot bidirectionnel (onglet Moteurs)."
+    },
+    "ffi_dyn_idle_min_rpm": {
+        "message": "Régime minimal [x100 tr/min]"
+    },
+    "ffi_dyn_idle_min_rpmHelp": {
+        "message": "Régime moteur minimal en centaines de tr/min, de 0 à 200. 0 coupe le dynamic idle. Betaflight conseille environ 20 à 40 pour un 5 pouces."
+    },
+    "ffi_dyn_idle_p_gain": {
+        "message": "Dynamic idle P"
+    },
+    "ffi_dyn_idle_p_gainHelp": {
+        "message": "Force de la réaction quand un moteur passe sous le régime minimal (1 à 250)."
+    },
+    "ffi_dyn_idle_i_gain": {
+        "message": "Dynamic idle I"
+    },
+    "ffi_dyn_idle_i_gainHelp": {
+        "message": "Corrige un écart durable avec le régime minimal (1 à 250)."
+    },
+    "ffi_dyn_idle_d_gain": {
+        "message": "Dynamic idle D"
+    },
+    "ffi_dyn_idle_d_gainHelp": {
+        "message": "Amortit le contrôleur de ralenti (0 à 250)."
+    },
+    "ffi_dyn_idle_max_increase": {
+        "message": "Hausse max des gaz"
+    },
+    "ffi_dyn_idle_max_increaseHelp": {
+        "message": "Gaz maximum que le contrôleur de ralenti peut ajouter une fois l'airmode actif, en dixièmes de pourcent (10 à 255 : 1 % à 25,5 %)."
+    },
+    "ffi_dyn_idle_start_increase": {
+        "message": "Hausse avant l'airmode"
+    },
+    "ffi_dyn_idle_start_increaseHelp": {
+        "message": "Gaz maximum que le contrôleur de ralenti peut ajouter avant que l'airmode s'active, en dixièmes de pourcent (10 à 255)."
     }
 }

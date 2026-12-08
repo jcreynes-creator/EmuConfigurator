@@ -1070,3 +1070,33 @@
 .tab-pid_tuning input.tuningSlidersLocked {
     opacity: 0.6;
 }
+
+/* Feedforward and dynamic idle */
+.tab-pid_tuning .feedforwardIdle {
+    margin-bottom: 10px;
+}
+
+.tab-pid_tuning .feedforwardIdle .ffiSubtitle {
+    font-weight: bold;
+    margin: 6px 0 2px 0;
+}
+
+.tab-pid_tuning .feedforwardIdle .ffiNote {
+    margin: 0 0 6px 0;
+}
+
+.tab-pid_tuning .feedforwardIdle .ffiRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 3px 0;
+}
+
+.tab-pid_tuning .feedforwardIdle .ffiRow input,
+.tab-pid_tuning .feedforwardIdle .ffiRow select {
+    width: 80px;
+}
+
+.tab-pid_tuning .feedforwardIdle .ffiRow .helpicon {
+    margin-left: auto;
+}

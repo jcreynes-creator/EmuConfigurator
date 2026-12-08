@@ -377,6 +377,35 @@ MspHelper.prototype.process_data = function(dataHandler) {
                 console.log('RPM filter config set');
                 break;
 
+            // MSP API 1.55.4: 19 bytes, see FeedforwardIdle.FIELDS (u16 x3, u8 x15, u8 flags)
+            case MSPCodes.MSP_FEEDFORWARD_IDLE:
+                if (data.byteLength < 19) {
+                    FEEDFORWARD_IDLE.supported = false;
+                    break;
+                }
+                FEEDFORWARD_IDLE.f_roll = data.readU16();
+                FEEDFORWARD_IDLE.f_pitch = data.readU16();
+                FEEDFORWARD_IDLE.f_yaw = data.readU16();
+                FEEDFORWARD_IDLE.transition = data.readU8();
+                FEEDFORWARD_IDLE.averaging = data.readU8();
+                FEEDFORWARD_IDLE.smooth_factor = data.readU8();
+                FEEDFORWARD_IDLE.jitter_factor = data.readU8();
+                FEEDFORWARD_IDLE.boost = data.readU8();
+                FEEDFORWARD_IDLE.max_rate_limit = data.readU8();
+                FEEDFORWARD_IDLE.dyn_idle_min_rpm = data.readU8();
+                FEEDFORWARD_IDLE.dyn_idle_p_gain = data.readU8();
+                FEEDFORWARD_IDLE.dyn_idle_i_gain = data.readU8();
+                FEEDFORWARD_IDLE.dyn_idle_d_gain = data.readU8();
+                FEEDFORWARD_IDLE.dyn_idle_max_increase = data.readU8();
+                FEEDFORWARD_IDLE.dyn_idle_start_increase = data.readU8();
+                FEEDFORWARD_IDLE.flags = data.readU8();
+                FEEDFORWARD_IDLE.supported = true;
+                break;
+
+            case MSPCodes.MSP_SET_FEEDFORWARD_IDLE:
+                console.log('Feedforward and dynamic idle set');
+                break;
+
             // MSP API 1.55.3: u8 count, then count x u8 gyroSensor_e, gyro 1 first
             case MSPCodes.MSP_GYRO_HARDWARE: {
                 GYRO_HARDWARE = [];
@@ -1437,6 +1466,9 @@ MspHelper.prototype.process_data = function(dataHandler) {
             case MSPCodes.MSP_GYRO_HARDWARE:
                 GYRO_HARDWARE = [];
                 break;
+            case MSPCodes.MSP_FEEDFORWARD_IDLE:
+                FEEDFORWARD_IDLE.supported = false;
+                break;
             }
         }
     }
@@ -1475,6 +1507,24 @@ MspHelper.prototype.crunch = function(code) {
     console.log("Writing MSP...")
 
     switch (code) {
+
+        case MSPCodes.MSP_SET_FEEDFORWARD_IDLE:
+            buffer.push16(FEEDFORWARD_IDLE.f_roll)
+                .push16(FEEDFORWARD_IDLE.f_pitch)
+                .push16(FEEDFORWARD_IDLE.f_yaw)
+                .push8(FEEDFORWARD_IDLE.transition)
+                .push8(FEEDFORWARD_IDLE.averaging)
+                .push8(FEEDFORWARD_IDLE.smooth_factor)
+                .push8(FEEDFORWARD_IDLE.jitter_factor)
+                .push8(FEEDFORWARD_IDLE.boost)
+                .push8(FEEDFORWARD_IDLE.max_rate_limit)
+                .push8(FEEDFORWARD_IDLE.dyn_idle_min_rpm)
+                .push8(FEEDFORWARD_IDLE.dyn_idle_p_gain)
+                .push8(FEEDFORWARD_IDLE.dyn_idle_i_gain)
+                .push8(FEEDFORWARD_IDLE.dyn_idle_d_gain)
+                .push8(FEEDFORWARD_IDLE.dyn_idle_max_increase)
+                .push8(FEEDFORWARD_IDLE.dyn_idle_start_increase);
+            break;
 
         case MSPCodes.MSP_SET_RPM_FILTER_CONFIG:
             buffer.push8(RPM_FILTER_CONFIG.dshot_bidir)

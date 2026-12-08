@@ -5667,5 +5667,113 @@
     },
     "osdSetupCanvasReboot": {
         "message": "Save to apply: the flight controller reboots."
+    },
+    "ffiTitle": {
+        "message": "Feedforward and dynamic idle"
+    },
+    "ffiFeedforwardTitle": {
+        "message": "Feedforward"
+    },
+    "ffiFeedforwardNote": {
+        "message": "Pushes the motors from the stick movement, before an error builds up. 0 turns it off on that axis. Same settings as Betaflight 4.5."
+    },
+    "ffi_f_roll": {
+        "message": "Feedforward Roll"
+    },
+    "ffi_f_rollHelp": {
+        "message": "Feedforward gain on roll, 0 to 2000. 0 is off."
+    },
+    "ffi_f_pitch": {
+        "message": "Feedforward Pitch"
+    },
+    "ffi_f_pitchHelp": {
+        "message": "Feedforward gain on pitch, 0 to 2000. 0 is off."
+    },
+    "ffi_f_yaw": {
+        "message": "Feedforward Yaw"
+    },
+    "ffi_f_yawHelp": {
+        "message": "Feedforward gain on yaw, 0 to 2000. 0 is off."
+    },
+    "ffi_transition": {
+        "message": "Transition"
+    },
+    "ffi_transitionHelp": {
+        "message": "Lowers feedforward near the stick centre for smoother flight around centre. 0 keeps full feedforward everywhere, 1.00 ramps it up over the whole stick travel."
+    },
+    "ffi_averaging": {
+        "message": "Averaging"
+    },
+    "ffi_averagingOff": {
+        "message": "OFF"
+    },
+    "ffi_averagingHelp": {
+        "message": "Averages the stick steps over 2 to 4 RC frames. Helps with high RC rates or jittery links, at the cost of a little delay."
+    },
+    "ffi_smooth_factor": {
+        "message": "Smoothing"
+    },
+    "ffi_smooth_factorHelp": {
+        "message": "Smooths the feedforward signal (0 to 95). Higher is smoother and slower."
+    },
+    "ffi_jitter_factor": {
+        "message": "Jitter reduction"
+    },
+    "ffi_jitter_factorHelp": {
+        "message": "Lowers feedforward for small, slow stick movements, so that RC noise does not twitch the motors (0 to 20)."
+    },
+    "ffi_boost": {
+        "message": "Boost"
+    },
+    "ffi_boostHelp": {
+        "message": "Adds a share of the stick acceleration, to help the motors start moving faster (0 to 50)."
+    },
+    "ffi_max_rate_limit": {
+        "message": "Max rate limit"
+    },
+    "ffi_max_rate_limitHelp": {
+        "message": "Cuts feedforward as the stick nears full deflection, so that it does not overshoot the maximum rate (0 to 200 %)."
+    },
+    "ffiDynIdleTitle": {
+        "message": "Dynamic idle"
+    },
+    "ffiDynIdleNote": {
+        "message": "Keeps the motors above a minimum RPM, which helps prop wash and desyncs. Needs bidirectional DShot (Motors tab)."
+    },
+    "ffi_dyn_idle_min_rpm": {
+        "message": "Minimum RPM [x100]"
+    },
+    "ffi_dyn_idle_min_rpmHelp": {
+        "message": "Lowest motor speed in hundreds of RPM, 0 to 200. 0 turns dynamic idle off. Betaflight suggests around 20 to 40 for 5 inch quads."
+    },
+    "ffi_dyn_idle_p_gain": {
+        "message": "Dynamic idle P"
+    },
+    "ffi_dyn_idle_p_gainHelp": {
+        "message": "How hard the idle controller reacts to a motor below the minimum RPM (1 to 250)."
+    },
+    "ffi_dyn_idle_i_gain": {
+        "message": "Dynamic idle I"
+    },
+    "ffi_dyn_idle_i_gainHelp": {
+        "message": "Corrects a lasting gap to the minimum RPM (1 to 250)."
+    },
+    "ffi_dyn_idle_d_gain": {
+        "message": "Dynamic idle D"
+    },
+    "ffi_dyn_idle_d_gainHelp": {
+        "message": "Damps the idle controller (0 to 250)."
+    },
+    "ffi_dyn_idle_max_increase": {
+        "message": "Max throttle increase"
+    },
+    "ffi_dyn_idle_max_increaseHelp": {
+        "message": "Largest throttle the idle controller may add once airmode is active, in tenths of a percent (10 to 255: 1 % to 25.5 %)."
+    },
+    "ffi_dyn_idle_start_increase": {
+        "message": "Increase before airmode"
+    },
+    "ffi_dyn_idle_start_increaseHelp": {
+        "message": "Largest throttle the idle controller may add before airmode activates, in tenths of a percent (10 to 255)."
     }
 }
