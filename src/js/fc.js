@@ -55,6 +55,8 @@ var MOTOR_3D_CONFIG;
 // MSP API version that adds DShot bidirectional telemetry and the RPM filter
 var RPM_FILTER_API_VERSION = '1.55.1';
 var OSD_CANVAS_API_VERSION = '1.55.2'; // HD OSD canvas over MSP DisplayPort (DJI O3/O4)
+var GYRO_HARDWARE_API_VERSION = '1.55.3'; // MSP_GYRO_HARDWARE: model of each gyro
+var GYRO_HARDWARE;
 var RPM_FILTER_CONFIG;
 var MOTOR_TELEMETRY_DATA;
 var DATAFLASH;
@@ -375,6 +377,8 @@ var FC = {
             alt_hold_deadband:          0,
             deadband3d_throttle:        0,
         };
+
+        GYRO_HARDWARE = []; // gyroSensor_e per gyro, gyro 1 first (MSP_GYRO_HARDWARE)
 
         SENSOR_ALIGNMENT = {
             align_gyro:                 0,

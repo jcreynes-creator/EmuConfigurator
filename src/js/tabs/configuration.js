@@ -69,7 +69,16 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
     }
 
     function esc_protocol() {
-        MSP.send_message(MSPCodes.MSP_ADVANCED_CONFIG, false, false, sensor_config);
+        MSP.send_message(MSPCodes.MSP_ADVANCED_CONFIG, false, false, load_gyro_hardware);
+    }
+
+    function load_gyro_hardware() {
+        GYRO_HARDWARE = [];
+        if (semver.gte(CONFIG.apiVersion, GYRO_HARDWARE_API_VERSION)) {
+            MSP.send_message(MSPCodes.MSP_GYRO_HARDWARE, false, false, sensor_config);
+        } else {
+            sensor_config();
+        }
     }
 
     function sensor_config() {
@@ -170,7 +179,18 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
         orientation_gyro_e.val(SENSOR_ALIGNMENT.align_gyro);
 
         // Gyro selection (gyro_to_use): FIRST, SECOND or BOTH, used by dual-gyro targets only
-        $('.tab-configuration .gyroSelection').toggle(PID_ADVANCED_CONFIG.gyroToUseSupported === true);
+        // hidden on single-gyro targets when the FC reports its gyros (MSP_GYRO_HARDWARE count 1)
+        $('.tab-configuration .gyroSelection').toggle(PID_ADVANCED_CONFIG.gyroToUseSupported === true && GYRO_HARDWARE.length !== 1);
+        // name the options after the gyro models when the FC reports them
+        const gyroLabels = GyroSelection.labels(GYRO_HARDWARE, [
+            i18n.getMessage('configurationGyroSelectionFirst'),
+            i18n.getMessage('configurationGyroSelectionSecond'),
+            i18n.getMessage('configurationGyroSelectionBoth'),
+        ]);
+        $('select.gyroSelectionToUse option').each(function () {
+            const label = gyroLabels[parseInt($(this).val())];
+            $(this).removeAttr('i18n').text(label);
+        });
         $('select.gyroSelectionToUse').val(PID_ADVANCED_CONFIG.gyroToUse);
         orientation_acc_e.val(SENSOR_ALIGNMENT.align_acc);
         orientation_mag_e.val(SENSOR_ALIGNMENT.align_mag);

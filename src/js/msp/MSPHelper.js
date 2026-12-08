@@ -377,6 +377,16 @@ MspHelper.prototype.process_data = function(dataHandler) {
                 console.log('RPM filter config set');
                 break;
 
+            // MSP API 1.55.3: u8 count, then count x u8 gyroSensor_e, gyro 1 first
+            case MSPCodes.MSP_GYRO_HARDWARE: {
+                GYRO_HARDWARE = [];
+                const gyroCount = data.byteLength > 0 ? data.readU8() : 0;
+                for (let i = 0; i < gyroCount && data.offset < data.byteLength; i++) {
+                    GYRO_HARDWARE.push(data.readU8());
+                }
+                break;
+            }
+
             case MSPCodes.MSP_MOTOR_TELEMETRY: {
                 // Betaflight layout: count, then per motor u32 rpm, u16 invalid (1/100 %),
                 // u8 temperature, u16 voltage, u16 current, u16 consumption
@@ -1423,6 +1433,9 @@ MspHelper.prototype.process_data = function(dataHandler) {
             case MSPCodes.MSP_RPM_FILTER_CONFIG:
                 // firmware without DShot telemetry support (non-H7 targets)
                 RPM_FILTER_CONFIG.supported = false;
+                break;
+            case MSPCodes.MSP_GYRO_HARDWARE:
+                GYRO_HARDWARE = [];
                 break;
             }
         }

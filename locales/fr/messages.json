@@ -3445,5 +3445,14 @@
     },
     "osdSetupCanvasReboot": {
         "message": "Enregistre pour appliquer : le contrôleur de vol redémarre."
+    },
+    "osdTextElementCrsfSnrValue": {
+        "message": "SNR"
+    },
+    "osdTextElementCrsfTxPower": {
+        "message": "Puissance TX"
+    },
+    "osdTextElementCrsfRssiValue": {
+        "message": "RSSI dBm"
     }
 }

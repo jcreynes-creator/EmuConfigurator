@@ -1,18 +1,18 @@
 'use strict';
 
 // Names for the gyro selection (gyro_to_use) on dual-gyro flight controllers.
-// GYRO_HARDWARE_NAMES follows gyroSensor_e / lookupTableGyroHardware in the firmware
-// (src/main/interface/settings.c).
+// GYRO_HARDWARE_NAMES follows the firmware enum gyroSensor_e, as sent by MSP_GYRO_HARDWARE.
+// Not the CLI table lookupTableGyroHardware, which swaps the first two entries.
 const GyroSelection = (function () {
     const GYRO_HARDWARE_NAMES = [
-        'AUTO', 'NONE', 'MPU6050', 'L3G4200D', 'MPU3050', 'L3GD20',
+        'NONE', 'AUTO', 'MPU6050', 'L3G4200D', 'MPU3050', 'L3GD20',
         'MPU6000', 'MPU6500', 'MPU9250', 'ICM20601', 'ICM20602', 'ICM20608G', 'ICM20649', 'ICM20689',
-        'ICM42605', 'ICM42688P', 'BMI160', 'BMI270', 'GYRO_IMUF9001', 'FAKE',
+        'ICM42605', 'ICM42688P', 'BMI160', 'BMI270', 'IMUF9001', 'FAKE',
     ];
-    const GYRO_NONE = 1;
+    const GYRO_AUTO = 1; // 0 NONE (not found) and 1 AUTO name no model
 
     function hardwareName(hardware) {
-        if (hardware === undefined || hardware === null || hardware <= GYRO_NONE) {
+        if (hardware === undefined || hardware === null || hardware <= GYRO_AUTO) {
             return null;
         }
         return GYRO_HARDWARE_NAMES[hardware] || null;

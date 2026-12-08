@@ -149,6 +149,7 @@ var MSPCodes = {
     MSP_SET_COMPASS_CONFIG:         224,
     MSP_RPM_FILTER_CONFIG:          236,
     MSP_SET_OSD_CANVAS:             188, // API 1.55.2
+    MSP_GYRO_HARDWARE:              157, // API 1.55.3
     MSP_OSD_CANVAS:                 189, // API 1.55.2
     MSP_SET_RPM_FILTER_CONFIG:      237,
 
