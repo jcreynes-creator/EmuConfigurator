@@ -1,0 +1,47 @@
+'use strict';
+
+// Names for the gyro selection (gyro_to_use) on dual-gyro flight controllers.
+// GYRO_HARDWARE_NAMES follows gyroSensor_e / lookupTableGyroHardware in the firmware
+// (src/main/interface/settings.c).
+const GyroSelection = (function () {
+    const GYRO_HARDWARE_NAMES = [
+        'AUTO', 'NONE', 'MPU6050', 'L3G4200D', 'MPU3050', 'L3GD20',
+        'MPU6000', 'MPU6500', 'MPU9250', 'ICM20601', 'ICM20602', 'ICM20608G', 'ICM20649', 'ICM20689',
+        'ICM42605', 'ICM42688P', 'BMI160', 'BMI270', 'GYRO_IMUF9001', 'FAKE',
+    ];
+    const GYRO_NONE = 1;
+
+    function hardwareName(hardware) {
+        if (hardware === undefined || hardware === null || hardware <= GYRO_NONE) {
+            return null;
+        }
+        return GYRO_HARDWARE_NAMES[hardware] || null;
+    }
+
+    // Labels for the options FIRST (0), SECOND (1) and BOTH (2).
+    // hardware: [gyro 1, gyro 2] as gyroSensor_e values, or null when the FC does not report them.
+    // fallback: the generic labels, used for a gyro whose model is unknown.
+    // Two gyros of the same model get " 1" and " 2" after the name.
+    function labels(hardware, fallback) {
+        const result = fallback.slice();
+        if (!hardware || hardware.length < 2) {
+            return result;
+        }
+        const first = hardwareName(hardware[0]);
+        const second = hardwareName(hardware[1]);
+        const same = first && first === second;
+        if (first) {
+            result[0] = same ? first + ' 1' : first;
+        }
+        if (second) {
+            result[1] = same ? second + ' 2' : second;
+        }
+        return result;
+    }
+
+    return {
+        GYRO_HARDWARE_NAMES: GYRO_HARDWARE_NAMES,
+        hardwareName: hardwareName,
+        labels: labels,
+    };
+})();
