@@ -60,7 +60,17 @@ TABS.motors.initialize = function (callback) {
         RPM_FILTER_CONFIG.supported = false;
         if (semver.gte(CONFIG.apiVersion, RPM_FILTER_API_VERSION)) {
             // answered "unsupported" by firmware without DShot telemetry (non-H7): the section stays hidden
-            MSP.send_message(MSPCodes.MSP_RPM_FILTER_CONFIG, false, false, load_html);
+            MSP.send_message(MSPCodes.MSP_RPM_FILTER_CONFIG, false, false, load_feedforward_idle);
+        } else {
+            load_feedforward_idle();
+        }
+    }
+
+    // dynamic idle settings, to show when they replace the DShot idle value
+    function load_feedforward_idle() {
+        FEEDFORWARD_IDLE.supported = false;
+        if (semver.gte(CONFIG.apiVersion, FEEDFORWARD_IDLE_API_VERSION)) {
+            MSP.send_message(MSPCodes.MSP_FEEDFORWARD_IDLE, false, false, load_html);
         } else {
             load_html();
         }
@@ -771,7 +781,24 @@ TABS.motors.setupMotorConfig = function () {
             $('#unsyncedPWMSwitch').change();
         }
         self.updateRpmFilterProtocol(root, protocol);
+        updateDigitalIdleState();
     }).change();
+
+    // With bidirectional DShot and dynamic idle, the firmware ignores the DShot idle value
+    function updateDigitalIdleState() {
+        const protocol = parseInt(esc_protocol_e.val()) - 1;
+        const replaced = FeedforwardIdle.replacesDshotIdle(FEEDFORWARD_IDLE,
+            RPM_FILTER_CONFIG.supported && $('#dshotBidirSwitch').is(':checked'),
+            protocol >= TABS.configuration.DSHOT_PROTOCOL_MIN_VALUE,
+            FEATURE_CONFIG.features.isEnabled('3D'));
+        $('input[name="digitalIdlePercent"]', root).prop('disabled', replaced);
+        $('div.digitalIdlePercent', root).toggleClass('replacedByDynIdle', replaced);
+        $('p.digitalIdleReplaced', root).toggle(replaced)
+            .text(replaced ? i18n.getMessage('motorsDigitalIdleReplacedByDynIdle', [FEEDFORWARD_IDLE.dyn_idle_min_rpm * 100]) : '');
+    }
+    $('#dshotBidirSwitch').change(updateDigitalIdleState);
+    $('input.feature[name="3D"]', features_e).change(updateDigitalIdleState);
+    updateDigitalIdleState();
 
     // Disarm
     $('input[name="autodisarmdelay"]', root).val(ARMING_CONFIG.auto_disarm_delay);

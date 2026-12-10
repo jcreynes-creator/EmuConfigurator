@@ -5775,5 +5775,29 @@
     },
     "ffi_dyn_idle_start_increaseHelp": {
         "message": "Largest throttle the idle controller may add before airmode activates, in tenths of a percent (10 to 255)."
+    },
+    "ffi_dyn_idle_gain_mode": {
+        "message": "Dynamic idle gains"
+    },
+    "ffi_dyn_idle_gain_modeGlobal": {
+        "message": "Global"
+    },
+    "ffi_dyn_idle_gain_modeDetailed": {
+        "message": "Detailed (P, I, D)"
+    },
+    "ffi_dyn_idle_gain_modeHelp": {
+        "message": "Global sets P, I and D to one value. Detailed shows the three gains. The choice is kept by the configurator."
+    },
+    "ffi_dyn_idle_gain": {
+        "message": "Dynamic idle gain"
+    },
+    "ffi_dyn_idle_gainHelp": {
+        "message": "Written to P, I and D together (1 to 250). Betaflight's default is 50."
+    },
+    "ffi_dyn_idle_gainsDiffer": {
+        "message": "P, I and D differ on this profile. The value shown is P; changing it sets all three."
+    },
+    "motorsDigitalIdleReplacedByDynIdle": {
+        "message": "Replaced by dynamic idle (minimum $1 RPM): the flight controller ignores this value while bidirectional DShot and dynamic idle run."
     }
 }

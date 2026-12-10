@@ -3562,5 +3562,29 @@
     },
     "ffi_dyn_idle_start_increaseHelp": {
         "message": "Gaz maximum que le contrôleur de ralenti peut ajouter avant que l'airmode s'active, en dixièmes de pourcent (10 à 255)."
+    },
+    "ffi_dyn_idle_gain_mode": {
+        "message": "Gains du dynamic idle"
+    },
+    "ffi_dyn_idle_gain_modeGlobal": {
+        "message": "Global"
+    },
+    "ffi_dyn_idle_gain_modeDetailed": {
+        "message": "Détaillé (P, I, D)"
+    },
+    "ffi_dyn_idle_gain_modeHelp": {
+        "message": "Global règle P, I et D sur une seule valeur. Détaillé montre les trois gains. Le choix est gardé par le configurateur."
+    },
+    "ffi_dyn_idle_gain": {
+        "message": "Gain du dynamic idle"
+    },
+    "ffi_dyn_idle_gainHelp": {
+        "message": "Écrit dans P, I et D en même temps (1 à 250). La valeur par défaut de Betaflight est 50."
+    },
+    "ffi_dyn_idle_gainsDiffer": {
+        "message": "P, I et D sont différents sur ce profil. La valeur affichée est P ; la modifier règle les trois."
+    },
+    "motorsDigitalIdleReplacedByDynIdle": {
+        "message": "Remplacé par le dynamic idle (régime minimal $1 tr/min) : le contrôleur de vol ignore cette valeur tant que le DShot bidirectionnel et le dynamic idle sont actifs."
     }
 }

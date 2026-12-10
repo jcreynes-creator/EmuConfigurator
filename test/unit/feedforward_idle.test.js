@@ -74,3 +74,25 @@ test('the field list covers the 18 writable bytes in wire order', () => {
     assert.deepStrictEqual(names.slice(0, 4), ['f_roll', 'f_pitch', 'f_yaw', 'transition']);
     assert.strictEqual(names[names.length - 1], 'dyn_idle_start_increase');
 });
+
+test('global dynamic idle gain writes P, I and D together', () => {
+    const ctx = context();
+    run(ctx, 'var v = { dyn_idle_p_gain: 50, dyn_idle_i_gain: 60, dyn_idle_d_gain: 0 };');
+    assert.strictEqual(run(ctx, 'FeedforwardIdle.gainsEqual(v)'), false);
+    run(ctx, 'FeedforwardIdle.applyGlobalGain(v, 80);');
+    assert.deepStrictEqual(JSON.parse(run(ctx, 'JSON.stringify(v)')), { dyn_idle_p_gain: 80, dyn_idle_i_gain: 80, dyn_idle_d_gain: 80 });
+    assert.strictEqual(run(ctx, 'FeedforwardIdle.gainsEqual(v)'), true);
+});
+
+test('dynamic idle replaces the DShot idle value only with all firmware conditions met', () => {
+    const ctx = context();
+    run(ctx, 'var on = { supported: true, flags: 3, dyn_idle_min_rpm: 30 };');
+    const replaces = (expr, bidir, dshot, is3d) => run(ctx, `FeedforwardIdle.replacesDshotIdle(${expr}, ${bidir}, ${dshot}, ${is3d})`);
+    assert.strictEqual(replaces('on', true, true, false), true);
+    assert.strictEqual(replaces('on', false, true, false), false);   // bidirectional DShot off
+    assert.strictEqual(replaces('on', true, false, false), false);   // not a DShot protocol
+    assert.strictEqual(replaces('on', true, true, true), false);     // 3D
+    assert.strictEqual(replaces('Object.assign({}, on, { dyn_idle_min_rpm: 0 })', true, true, false), false);
+    assert.strictEqual(replaces('Object.assign({}, on, { flags: 1 })', true, true, false), false); // not built in
+    assert.strictEqual(replaces('Object.assign({}, on, { supported: false })', true, true, false), false);
+});

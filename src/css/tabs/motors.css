@@ -548,3 +548,13 @@
     padding-top: 2px;
     background-color: rgba(255, 255, 255, 0.9);
 }
+
+/* DShot idle value replaced by dynamic idle */
+.tab-motors .digitalIdlePercent.replacedByDynIdle label {
+    opacity: 0.5;
+}
+
+.tab-motors .digitalIdleReplaced {
+    font-style: italic;
+    margin: 2px 0 4px 0;
+}

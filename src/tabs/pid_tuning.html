@@ -138,102 +138,6 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Feedforward and dynamic idle (MSP API 1.55.4) -->
-                    <div class="gui_box grey feedforwardIdle" style="display: none;">
-                        <div class="gui_box_titlebar">
-                            <div class="spacer_box_title" i18n="ffiTitle"></div>
-                        </div>
-                        <div class="spacer_box">
-                            <div class="feedforwardIdleFf">
-                                <p class="ffiSubtitle" i18n="ffiFeedforwardTitle"></p>
-                                <p class="ffiNote" i18n="ffiFeedforwardNote"></p>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_f_roll" step="1" min="0" max="2000"/>
-                                    <span i18n="ffi_f_roll"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_f_rollHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_f_pitch" step="1" min="0" max="2000"/>
-                                    <span i18n="ffi_f_pitch"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_f_pitchHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_f_yaw" step="1" min="0" max="2000"/>
-                                    <span i18n="ffi_f_yaw"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_f_yawHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_transition" step="0.01" min="0.00" max="1.00"/>
-                                    <span i18n="ffi_transition"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_transitionHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <select name="ffi_averaging">
-                                        <option value="0" i18n="ffi_averagingOff"></option>
-                                        <option value="1">2 POINT</option>
-                                        <option value="2">3 POINT</option>
-                                        <option value="3">4 POINT</option>
-                                    </select>
-                                    <span i18n="ffi_averaging"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_averagingHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_smooth_factor" step="1" min="0" max="95"/>
-                                    <span i18n="ffi_smooth_factor"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_smooth_factorHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_jitter_factor" step="1" min="0" max="20"/>
-                                    <span i18n="ffi_jitter_factor"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_jitter_factorHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_boost" step="1" min="0" max="50"/>
-                                    <span i18n="ffi_boost"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_boostHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_max_rate_limit" step="1" min="0" max="200"/>
-                                    <span i18n="ffi_max_rate_limit"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_max_rate_limitHelp"></div>
-                                </label>
-                            </div>
-                            <div class="feedforwardIdleIdle">
-                                <p class="ffiSubtitle" i18n="ffiDynIdleTitle"></p>
-                                <p class="ffiNote" i18n="ffiDynIdleNote"></p>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_dyn_idle_min_rpm" step="1" min="0" max="200"/>
-                                    <span i18n="ffi_dyn_idle_min_rpm"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_min_rpmHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_dyn_idle_p_gain" step="1" min="1" max="250"/>
-                                    <span i18n="ffi_dyn_idle_p_gain"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_p_gainHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_dyn_idle_i_gain" step="1" min="1" max="250"/>
-                                    <span i18n="ffi_dyn_idle_i_gain"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_i_gainHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_dyn_idle_d_gain" step="1" min="0" max="250"/>
-                                    <span i18n="ffi_dyn_idle_d_gain"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_d_gainHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_dyn_idle_max_increase" step="1" min="10" max="255"/>
-                                    <span i18n="ffi_dyn_idle_max_increase"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_max_increaseHelp"></div>
-                                </label>
-                                <label class="ffiRow">
-                                    <input type="number" name="ffi_dyn_idle_start_increase" step="1" min="10" max="255"/>
-                                    <span i18n="ffi_dyn_idle_start_increase"></span>
-                                    <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_start_increaseHelp"></div>
-                                </label>
-                            </div>
-                        </div>
-                    </div>
                     <div class="cf_column">
                         <div class="gui_box grey">
                             <table id="pid_main" class="pid_tuning">
@@ -317,6 +221,120 @@
                                     <td colspan="4"></td>
                                 </tr>
                             </table>
+                        </div>
+                        <!-- Feedforward and dynamic idle (MSP API 1.55.4) -->
+                        <div class="gui_box grey feedforwardIdle topspacer" style="display: none;">
+                            <div class="gui_box_titlebar">
+                                <div class="spacer_box_title" i18n="ffiTitle"></div>
+                            </div>
+                            <div class="spacer_box">
+                                <div class="feedforwardIdleFf">
+                                    <p class="ffiSubtitle" i18n="ffiFeedforwardTitle"></p>
+                                    <p class="ffiNote" i18n="ffiFeedforwardNote"></p>
+                                    <label class="ffiRow">
+                                        <input type="number" name="ffi_f_roll" step="1" min="0" max="2000"/>
+                                        <span i18n="ffi_f_roll"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_f_rollHelp"></div>
+                                    </label>
+                                    <label class="ffiRow">
+                                        <input type="number" name="ffi_f_pitch" step="1" min="0" max="2000"/>
+                                        <span i18n="ffi_f_pitch"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_f_pitchHelp"></div>
+                                    </label>
+                                    <label class="ffiRow">
+                                        <input type="number" name="ffi_f_yaw" step="1" min="0" max="2000"/>
+                                        <span i18n="ffi_f_yaw"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_f_yawHelp"></div>
+                                    </label>
+                                    <label class="ffiRow">
+                                        <input type="number" name="ffi_transition" step="0.01" min="0.00" max="1.00"/>
+                                        <span i18n="ffi_transition"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_transitionHelp"></div>
+                                    </label>
+                                    <label class="ffiRow">
+                                        <select name="ffi_averaging">
+                                            <option value="0" i18n="ffi_averagingOff"></option>
+                                            <option value="1">2 POINT</option>
+                                            <option value="2">3 POINT</option>
+                                            <option value="3">4 POINT</option>
+                                        </select>
+                                        <span i18n="ffi_averaging"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_averagingHelp"></div>
+                                    </label>
+                                    <label class="ffiRow">
+                                        <input type="number" name="ffi_smooth_factor" step="1" min="0" max="95"/>
+                                        <span i18n="ffi_smooth_factor"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_smooth_factorHelp"></div>
+                                    </label>
+                                    <label class="ffiRow">
+                                        <input type="number" name="ffi_jitter_factor" step="1" min="0" max="20"/>
+                                        <span i18n="ffi_jitter_factor"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_jitter_factorHelp"></div>
+                                    </label>
+                                    <label class="ffiRow">
+                                        <input type="number" name="ffi_boost" step="1" min="0" max="50"/>
+                                        <span i18n="ffi_boost"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_boostHelp"></div>
+                                    </label>
+                                    <label class="ffiRow">
+                                        <input type="number" name="ffi_max_rate_limit" step="1" min="0" max="200"/>
+                                        <span i18n="ffi_max_rate_limit"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_max_rate_limitHelp"></div>
+                                    </label>
+                                </div>
+                                <div class="feedforwardIdleIdle">
+                                    <p class="ffiSubtitle" i18n="ffiDynIdleTitle"></p>
+                                    <p class="ffiNote" i18n="ffiDynIdleNote"></p>
+                                    <label class="ffiRow">
+                                        <input type="number" name="ffi_dyn_idle_min_rpm" step="1" min="0" max="200"/>
+                                        <span i18n="ffi_dyn_idle_min_rpm"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_min_rpmHelp"></div>
+                                    </label>
+                                    <label class="ffiRow">
+                                        <select name="ffi_dyn_idle_gain_mode">
+                                            <option value="global" i18n="ffi_dyn_idle_gain_modeGlobal"></option>
+                                            <option value="detailed" i18n="ffi_dyn_idle_gain_modeDetailed"></option>
+                                        </select>
+                                        <span i18n="ffi_dyn_idle_gain_mode"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_gain_modeHelp"></div>
+                                    </label>
+                                    <div class="ffiIdleGlobal">
+                                        <label class="ffiRow">
+                                            <input type="number" name="ffi_dyn_idle_gain" step="1" min="1" max="250"/>
+                                            <span i18n="ffi_dyn_idle_gain"></span>
+                                            <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_gainHelp"></div>
+                                        </label>
+                                        <p class="ffiNote ffiIdleGainsDiffer" i18n="ffi_dyn_idle_gainsDiffer" style="display: none;"></p>
+                                    </div>
+                                    <div class="ffiIdleDetailed">
+                                        <label class="ffiRow">
+                                            <input type="number" name="ffi_dyn_idle_p_gain" step="1" min="1" max="250"/>
+                                            <span i18n="ffi_dyn_idle_p_gain"></span>
+                                            <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_p_gainHelp"></div>
+                                        </label>
+                                        <label class="ffiRow">
+                                            <input type="number" name="ffi_dyn_idle_i_gain" step="1" min="1" max="250"/>
+                                            <span i18n="ffi_dyn_idle_i_gain"></span>
+                                            <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_i_gainHelp"></div>
+                                        </label>
+                                        <label class="ffiRow">
+                                            <input type="number" name="ffi_dyn_idle_d_gain" step="1" min="0" max="250"/>
+                                            <span i18n="ffi_dyn_idle_d_gain"></span>
+                                            <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_d_gainHelp"></div>
+                                        </label>
+                                    </div>
+                                    <label class="ffiRow">
+                                        <input type="number" name="ffi_dyn_idle_max_increase" step="1" min="10" max="255"/>
+                                        <span i18n="ffi_dyn_idle_max_increase"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_max_increaseHelp"></div>
+                                    </label>
+                                    <label class="ffiRow">
+                                        <input type="number" name="ffi_dyn_idle_start_increase" step="1" min="10" max="255"/>
+                                        <span i18n="ffi_dyn_idle_start_increase"></span>
+                                        <div class="helpicon cf_tip" i18n_title="ffi_dyn_idle_start_increaseHelp"></div>
+                                    </label>
+                                </div>
+                            </div>
                         </div>
                     </div> <!-- end cf_column -->
                     <div class="cf_column">

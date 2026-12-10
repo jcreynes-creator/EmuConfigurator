@@ -24,6 +24,23 @@ const FeedforwardIdle = (function () {
     ];
     const FLAG_FEEDFORWARD = 1 << 0;
     const FLAG_DYN_IDLE = 1 << 1;
+    // Dynamic idle gains: one global value written to P, I and D, or the three separately.
+    // The choice is a configurator preference (ConfigStorage), the firmware only has P/I/D.
+    const GAIN_MODE_KEY = 'dyn_idle_gain_mode';
+    const GLOBAL_GAIN = { name: 'dyn_idle_gain', min: 1, max: 250 };
+    let gainMode = 'global';
+    let globalEdited = false; // only an edited global value overwrites P, I and D
+
+    function gainsEqual(values) {
+        return values.dyn_idle_p_gain === values.dyn_idle_i_gain && values.dyn_idle_p_gain === values.dyn_idle_d_gain;
+    }
+
+    // In global mode the three gains take the global value (D accepts 0, but the global value starts at 1).
+    function applyGlobalGain(values, gain) {
+        values.dyn_idle_p_gain = gain;
+        values.dyn_idle_i_gain = gain;
+        values.dyn_idle_d_gain = gain;
+    }
 
     function clamp(field, value, fallback) {
         if (isNaN(value)) {
@@ -45,6 +62,47 @@ const FeedforwardIdle = (function () {
         box.toggle(hasFf || hasIdle);
         $('.feedforwardIdleFf', box).toggle(hasFf);
         $('.feedforwardIdleIdle', box).toggle(hasIdle);
+
+        // global or detailed dynamic idle gains; default: global when P, I and D are equal
+        const modeSelect = $('select[name="ffi_dyn_idle_gain_mode"]', box);
+        const globalInput = $('input[name="ffi_dyn_idle_gain"]', box);
+        function showGainMode() {
+            $('.ffiIdleGlobal', box).toggle(gainMode === 'global');
+            $('.ffiIdleDetailed', box).toggle(gainMode === 'detailed');
+            $('.ffiIdleGainsDiffer', box).toggle(gainMode === 'global' && !gainsEqual(FEEDFORWARD_IDLE));
+        }
+        gainMode = gainsEqual(FEEDFORWARD_IDLE) ? 'global' : 'detailed';
+        globalEdited = false;
+        globalInput.val(FEEDFORWARD_IDLE.dyn_idle_p_gain);
+        modeSelect.val(gainMode);
+        showGainMode();
+        ConfigStorage.get(GAIN_MODE_KEY, function (result) {
+            if (result && (result[GAIN_MODE_KEY] === 'global' || result[GAIN_MODE_KEY] === 'detailed')) {
+                gainMode = result[GAIN_MODE_KEY];
+                modeSelect.val(gainMode);
+                showGainMode();
+            }
+        });
+        modeSelect.off('change.ffi').on('change.ffi', function () {
+            gainMode = $(this).val();
+            const update = {};
+            update[GAIN_MODE_KEY] = gainMode;
+            ConfigStorage.set(update);
+            if (gainMode === 'global') {
+                globalInput.val($('input[name="ffi_dyn_idle_p_gain"]', box).val());
+            }
+            showGainMode();
+        });
+        globalInput.off('change.ffi').on('change.ffi', function () {
+            // keep the detailed fields in step, so switching mode shows the same values
+            const gain = clamp(GLOBAL_GAIN, parseFloat($(this).val()), FEEDFORWARD_IDLE.dyn_idle_p_gain);
+            $('input[name="ffi_dyn_idle_p_gain"], input[name="ffi_dyn_idle_i_gain"], input[name="ffi_dyn_idle_d_gain"]', box).val(gain);
+            $('.ffiIdleGainsDiffer', box).hide();
+            globalEdited = true;
+            if (onChange) {
+                onChange();
+            }
+        });
 
         FIELDS.forEach(function (field) {
             const input = $('[name="ffi_' + field.name + '"]', box);
@@ -74,6 +132,17 @@ const FeedforwardIdle = (function () {
             }
             FEEDFORWARD_IDLE[field.name] = clamp(field, value, FEEDFORWARD_IDLE[field.name]);
         });
+        if (gainMode === 'global' && globalEdited) {
+            const gain = clamp(GLOBAL_GAIN, parseFloat($('input[name="ffi_dyn_idle_gain"]', box).val()), FEEDFORWARD_IDLE.dyn_idle_p_gain);
+            applyGlobalGain(FEEDFORWARD_IDLE, gain);
+        }
+    }
+
+    // True when the firmware replaces the DShot idle value with dynamic idle:
+    // dyn_idle_min_rpm > 0, bidirectional DShot on, a DShot protocol and 3D off (mixer.c).
+    function replacesDshotIdle(values, dshotBidir, isDshot, is3d) {
+        return !!values && values.supported === true && (values.flags & FLAG_DYN_IDLE) !== 0
+            && values.dyn_idle_min_rpm > 0 && !!dshotBidir && !!isDshot && !is3d;
     }
 
     return {
@@ -83,5 +152,9 @@ const FeedforwardIdle = (function () {
         clamp: clamp,
         attach: attach,
         readInputs: readInputs,
+        gainsEqual: gainsEqual,
+        applyGlobalGain: applyGlobalGain,
+        replacesDshotIdle: replacesDshotIdle,
+        setGainMode: function (mode) { gainMode = mode; },
     };
 })();
