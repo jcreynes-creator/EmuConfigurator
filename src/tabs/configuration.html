@@ -114,13 +114,15 @@
                         </div>
                     </div>
 
-                    <!-- GYRO SELECTION (dual-gyro boards) -->
+                    <!-- GYRO: detected model on every board, selection on dual-gyro boards -->
                     <div class="gyroSelection" style="display: none;">
                         <div class="gui_box grey">
                             <div class="gui_box_titlebar">
                                 <div class="spacer_box_title" i18n="configurationGyroSelectionTitle"></div>
                             </div>
                             <div class="spacer_box">
+                                <p class="gyroDetected" style="display: none;"></p>
+                                <div class="gyroSelectionChoice">
                                 <div class="note">
                                     <div class="note_spacer">
                                         <p i18n="configurationGyroSelectionNote"></p>
@@ -136,6 +138,7 @@
                                         <span i18n="configurationGyroSelectionLabel"></span>
                                         <div class="helpicon cf_tip" i18n_title="configurationGyroSelectionHelp"></div>
                                     </label>
+                                </div>
                                 </div>
                             </div>
                         </div>

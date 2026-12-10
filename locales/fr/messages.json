@@ -3667,5 +3667,14 @@
     },
     "blackboxField_RPM": {
         "message": "RPM moteurs (DShot bidirectionnel)"
+    },
+    "configurationGyroDetected": {
+        "message": "Gyro détecté : $1"
+    },
+    "configurationGyroDetectedNumbered": {
+        "message": "Gyro $2 : $1"
+    },
+    "configurationGyroDetectedUnknown": {
+        "message": "non détecté"
     }
 }

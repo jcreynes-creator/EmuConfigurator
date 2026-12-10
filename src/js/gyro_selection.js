@@ -39,9 +39,27 @@ const GyroSelection = (function () {
         return result;
     }
 
+    // Text for the detected gyro(s), shown on every board, single gyro included.
+    // texts: { single, multi, unknown } i18n templates; single and multi take $1 = name, multi also $2 = number.
+    function detectedText(hardware, texts) {
+        if (!hardware || hardware.length === 0) {
+            return null;
+        }
+        const name = function (value) {
+            return hardwareName(value) || texts.unknown;
+        };
+        if (hardware.length === 1) {
+            return texts.single.replace('$1', name(hardware[0]));
+        }
+        return hardware.map(function (value, index) {
+            return texts.multi.replace('$2', index + 1).replace('$1', name(value));
+        }).join(' · ');
+    }
+
     return {
         GYRO_HARDWARE_NAMES: GYRO_HARDWARE_NAMES,
         hardwareName: hardwareName,
         labels: labels,
+        detectedText: detectedText,
     };
 })();

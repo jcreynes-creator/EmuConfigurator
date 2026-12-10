@@ -59,3 +59,26 @@ test('a truncated or unsupported reply does not invent gyros', () => {
     assert.deepStrictEqual(decode([]), []);
     assert.deepStrictEqual(decode([], true), []);
 });
+
+// Detected gyro text, shown on single-gyro boards too
+const TEXTS = { single: 'Detected gyro: $1', multi: 'Gyro $2: $1', unknown: 'not detected' };
+const detected = (hw) => run(ctx, `GyroSelection.detectedText(${JSON.stringify(hw)}, ${JSON.stringify(TEXTS)})`);
+
+test('detectedText names the single gyro (BMI270 = 17)', () => {
+    assert.strictEqual(detected([17]), 'Detected gyro: BMI270');
+});
+
+test('detectedText numbers two gyros and marks a missing one', () => {
+    assert.strictEqual(detected([15, 7]), 'Gyro 1: ICM42688P · Gyro 2: MPU6500');
+    assert.strictEqual(detected([6, 0]), 'Gyro 1: MPU6000 · Gyro 2: not detected');
+});
+
+test('detectedText is null when the FC reports no gyro list (API < 1.55.3)', () => {
+    assert.strictEqual(detected([]), null);
+    assert.strictEqual(detected(null), null);
+});
+
+test('detectedText does not name AUTO (1) or an out-of-table value', () => {
+    assert.strictEqual(detected([1]), 'Detected gyro: not detected');
+    assert.strictEqual(detected([200]), 'Detected gyro: not detected');
+});

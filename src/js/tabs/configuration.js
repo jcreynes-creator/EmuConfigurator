@@ -178,9 +178,17 @@ TABS.configuration.initialize = function (callback, scrollPosition) {
 
         orientation_gyro_e.val(SENSOR_ALIGNMENT.align_gyro);
 
-        // Gyro selection (gyro_to_use): FIRST, SECOND or BOTH, used by dual-gyro targets only
-        // hidden on single-gyro targets when the FC reports its gyros (MSP_GYRO_HARDWARE count 1)
-        $('.tab-configuration .gyroSelection').toggle(PID_ADVANCED_CONFIG.gyroToUseSupported === true && GYRO_HARDWARE.length !== 1);
+        // Gyro box: the detected model(s) on every board that reports them (MSP_GYRO_HARDWARE, API 1.55.3),
+        // and the selection (gyro_to_use: FIRST, SECOND or BOTH) on dual-gyro targets only
+        const gyroChoice = PID_ADVANCED_CONFIG.gyroToUseSupported === true && GYRO_HARDWARE.length !== 1;
+        const gyroDetected = GyroSelection.detectedText(GYRO_HARDWARE, {
+            single: i18n.getMessage('configurationGyroDetected'),
+            multi: i18n.getMessage('configurationGyroDetectedNumbered'),
+            unknown: i18n.getMessage('configurationGyroDetectedUnknown'),
+        });
+        $('.tab-configuration .gyroDetected').text(gyroDetected || '').toggle(gyroDetected !== null);
+        $('.tab-configuration .gyroSelectionChoice').toggle(gyroChoice);
+        $('.tab-configuration .gyroSelection').toggle(gyroChoice || gyroDetected !== null);
         // name the options after the gyro models when the FC reports them
         const gyroLabels = GyroSelection.labels(GYRO_HARDWARE, [
             i18n.getMessage('configurationGyroSelectionFirst'),
