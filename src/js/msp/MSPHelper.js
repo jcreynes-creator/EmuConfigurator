@@ -867,6 +867,14 @@ MspHelper.prototype.process_data = function(dataHandler) {
                     RX_CONFIG.sbus_baud_fast = data.readU8();
                 }
                 //end MSP 1.51
+                if (semver.gte(CONFIG.apiVersion, RC_SMOOTHING_BF_API_VERSION) && data.byteLength - data.offset >= 6) {
+                    RX_CONFIG.usbType = data.readU8();
+                    RX_CONFIG.rcSmoothingAutoFactor = data.readU8();
+                    RX_CONFIG.rcSmoothingAutoFactorThrottle = data.readU8();
+                    RX_CONFIG.rcSmoothingSetpointCutoff = data.readU8();
+                    RX_CONFIG.rcSmoothingThrottleCutoff = data.readU8();
+                    RX_CONFIG.rcSmoothingFeedforwardCutoff = data.readU8();
+                }
                 break;
 
             case MSPCodes.MSP_FAILSAFE_CONFIG:
@@ -1287,6 +1295,12 @@ MspHelper.prototype.process_data = function(dataHandler) {
                 BLACKBOX.blackboxRateNum = data.readU8();
                 BLACKBOX.blackboxRateDenom = data.readU8();
                 BLACKBOX.blackboxPDenom = data.readU16();
+                BLACKBOX.fieldsSupported = false;
+                if (semver.gte(CONFIG.apiVersion, BLACKBOX_FIELDS_API_VERSION) && data.byteLength - data.offset >= 5) {
+                    BLACKBOX.sampleRate = data.readU8();
+                    BLACKBOX.fieldsDisabledMask = data.readU32();
+                    BLACKBOX.fieldsSupported = true;
+                }
                 break;
 
             case MSPCodes.MSP_SET_BLACKBOX_CONFIG:
@@ -1741,6 +1755,15 @@ MspHelper.prototype.crunch = function(code) {
                 buffer.push8(RX_CONFIG.sbus_baud_fast);
             }
             //end MSP 1.51
+            if (semver.gte(CONFIG.apiVersion, RC_SMOOTHING_BF_API_VERSION)) {
+                // usb type is sent back unchanged: the Betaflight smoothing bytes follow it
+                buffer.push8(RX_CONFIG.usbType)
+                      .push8(RX_CONFIG.rcSmoothingAutoFactor)
+                      .push8(RX_CONFIG.rcSmoothingAutoFactorThrottle)
+                      .push8(RX_CONFIG.rcSmoothingSetpointCutoff)
+                      .push8(RX_CONFIG.rcSmoothingThrottleCutoff)
+                      .push8(RX_CONFIG.rcSmoothingFeedforwardCutoff);
+            }
             break;
 
         case MSPCodes.MSP_SET_FAILSAFE_CONFIG:
@@ -2085,6 +2108,10 @@ MspHelper.prototype.crunch = function(code) {
                   .push8(BLACKBOX.blackboxRateNum)
                   .push8(BLACKBOX.blackboxRateDenom);
             buffer.push16(BLACKBOX.blackboxPDenom);
+            if (BLACKBOX.fieldsSupported) {
+                buffer.push8(BLACKBOX.sampleRate)
+                      .push32(BLACKBOX.fieldsDisabledMask);
+            }
             break;
 
         case MSPCodes.MSP_COPY_PROFILE:

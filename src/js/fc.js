@@ -59,6 +59,10 @@ var GYRO_HARDWARE_API_VERSION = '1.55.3'; // MSP_GYRO_HARDWARE: model of each gy
 var GYRO_HARDWARE;
 var FEEDFORWARD_IDLE_API_VERSION = '1.55.4'; // feedforward and dynamic idle (Betaflight 4.5 port)
 var FEEDFORWARD_IDLE;
+// API 1.55.5: Betaflight RC smoothing (rc_smoothing_type 2), blackbox field selection, df_yaw removed
+var RC_SMOOTHING_BF_API_VERSION = '1.55.5';
+var BLACKBOX_FIELDS_API_VERSION = '1.55.5';
+var DIRECT_FEED_YAW_REMOVED_API_VERSION = '1.55.5';
 var RPM_FILTER_CONFIG;
 var MOTOR_TELEMETRY_DATA;
 var DATAFLASH;
@@ -364,6 +368,9 @@ var FC = {
             blackboxRateNum:            1,
             blackboxRateDenom:          1,
             blackboxPDenom:             0,
+            fieldsSupported:            false,
+            sampleRate:                 0,
+            fieldsDisabledMask:         0,
         };
 
         TRANSPONDER = {
@@ -545,6 +552,12 @@ var FC = {
             rcSmoothingDerivativeCutoff:0,
             rcSmoothingInputType:       0,
             rcSmoothingDerivativeType:  0,
+            usbType:                    0,
+            rcSmoothingAutoFactor:      30,
+            rcSmoothingAutoFactorThrottle: 30,
+            rcSmoothingSetpointCutoff:  0,
+            rcSmoothingThrottleCutoff:  0,
+            rcSmoothingFeedforwardCutoff: 0,
         };
 
         FAILSAFE_CONFIG = {

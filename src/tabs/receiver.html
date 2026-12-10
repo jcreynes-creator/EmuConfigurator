@@ -88,6 +88,7 @@
                             <select name="rcSmoothing-select" style="width: 90%">
                                 <option value="0" i18n="receiverRcSmoothingInterpolation"></option>
                                 <option value="1" i18n="receiverRcSmoothingFilter"></option>
+                                <option value="2" i18n="receiverRcSmoothingBetaflight"></option>
                             </select>
                         </td>
                         <td style="border-right: none" colspan="2">
@@ -113,6 +114,61 @@
                                 <label>
                                     <span i18n="receiverRcSmoothingChannel"></span>
                                 </label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="rcSmoothingBf rcSmoothingBfAlways">
+                        <td><input type="number" name="rcSmoothingAutoFactor-number" step="1" min="0" max="250" style="width: 90%; margin-left: 5px"/></td>
+                        <td style="border-right: none !important;" colspan="2">
+                            <div>
+                                <label>
+                                    <span i18n="receiverRcSmoothingAutoFactor"></span>
+                                </label>
+                                <div class="helpicon cf_tip" i18n_title="receiverRcSmoothingAutoFactorHelp" style="margin-top:0px;"></div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="rcSmoothingBf rcSmoothingBfOnly">
+                        <td><input type="number" name="rcSmoothingAutoFactorThrottle-number" step="1" min="0" max="250" style="width: 90%; margin-left: 5px"/></td>
+                        <td style="border-right: none !important;" colspan="2">
+                            <div>
+                                <label>
+                                    <span i18n="receiverRcSmoothingAutoFactorThrottle"></span>
+                                </label>
+                                <div class="helpicon cf_tip" i18n_title="receiverRcSmoothingAutoFactorThrottleHelp" style="margin-top:0px;"></div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="rcSmoothingBf rcSmoothingBfOnly">
+                        <td><input type="number" name="rcSmoothingSetpointCutoff-number" step="1" min="0" max="255" style="width: 90%; margin-left: 5px"/></td>
+                        <td style="border-right: none !important;" colspan="2">
+                            <div>
+                                <label>
+                                    <span i18n="receiverRcSmoothingSetpointCutoff"></span>
+                                </label>
+                                <div class="helpicon cf_tip" i18n_title="receiverRcSmoothingSetpointCutoffHelp" style="margin-top:0px;"></div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="rcSmoothingBf rcSmoothingBfOnly">
+                        <td><input type="number" name="rcSmoothingThrottleCutoff-number" step="1" min="0" max="255" style="width: 90%; margin-left: 5px"/></td>
+                        <td style="border-right: none !important;" colspan="2">
+                            <div>
+                                <label>
+                                    <span i18n="receiverRcSmoothingThrottleCutoff"></span>
+                                </label>
+                                <div class="helpicon cf_tip" i18n_title="receiverRcSmoothingThrottleCutoffHelp" style="margin-top:0px;"></div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="rcSmoothingBf rcSmoothingBfAlways">
+                        <td><input type="number" name="rcSmoothingFeedforwardCutoff-number" step="1" min="0" max="255" style="width: 90%; margin-left: 5px"/></td>
+                        <td style="border-right: none !important;" colspan="2">
+                            <div>
+                                <label>
+                                    <span i18n="receiverRcSmoothingFeedforwardCutoff"></span>
+                                </label>
+                                <div class="helpicon cf_tip" i18n_title="receiverRcSmoothingFeedforwardCutoffHelp" style="margin-top:0px;"></div>
                             </div>
                         </td>
                     </tr>

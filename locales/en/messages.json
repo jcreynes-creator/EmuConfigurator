@@ -5799,5 +5799,86 @@
     },
     "motorsDigitalIdleReplacedByDynIdle": {
         "message": "Replaced by dynamic idle (minimum $1 RPM): the flight controller ignores this value while bidirectional DShot and dynamic idle run."
+    },
+    "receiverRcSmoothingBetaflight": {
+        "message": "Betaflight"
+    },
+    "receiverRcSmoothingAutoFactor": {
+        "message": "Auto factor, roll/pitch/yaw"
+    },
+    "receiverRcSmoothingAutoFactorHelp": {
+        "message": "Betaflight smoothing: a higher value smooths more and adds delay. Default 30, range 0 to 250. It also sets the feedforward smoothing, whatever the smoothing type."
+    },
+    "receiverRcSmoothingAutoFactorThrottle": {
+        "message": "Auto factor, throttle"
+    },
+    "receiverRcSmoothingAutoFactorThrottleHelp": {
+        "message": "Betaflight smoothing of the throttle: a higher value smooths more. Default 30, range 0 to 250."
+    },
+    "receiverRcSmoothingSetpointCutoff": {
+        "message": "Setpoint cutoff [Hz]"
+    },
+    "receiverRcSmoothingSetpointCutoffHelp": {
+        "message": "Betaflight smoothing: fixed cutoff for roll, pitch and yaw. 0 means automatic, from the receiver rate and the auto factor."
+    },
+    "receiverRcSmoothingThrottleCutoff": {
+        "message": "Throttle cutoff [Hz]"
+    },
+    "receiverRcSmoothingThrottleCutoffHelp": {
+        "message": "Betaflight smoothing: fixed throttle cutoff. 0 means automatic, from the receiver rate and the throttle auto factor."
+    },
+    "receiverRcSmoothingFeedforwardCutoff": {
+        "message": "Feedforward cutoff [Hz]"
+    },
+    "receiverRcSmoothingFeedforwardCutoffHelp": {
+        "message": "Cutoff of the feedforward smoothing, whatever the smoothing type. 0 means automatic, from the receiver rate and the auto factor."
+    },
+    "blackboxFieldsTitle": {
+        "message": "Logged fields"
+    },
+    "blackboxFieldsHelp": {
+        "message": "Uncheck a group to leave it out of the log. Fewer fields make smaller logs and let you log at a higher rate. Changes are saved with the button below."
+    },
+    "blackboxField_PID": {
+        "message": "PID"
+    },
+    "blackboxField_RC_COMMANDS": {
+        "message": "RC commands"
+    },
+    "blackboxField_SETPOINT": {
+        "message": "Setpoint"
+    },
+    "blackboxField_BATTERY": {
+        "message": "Battery"
+    },
+    "blackboxField_MAG": {
+        "message": "Magnetometer"
+    },
+    "blackboxField_ALTITUDE": {
+        "message": "Altitude (baro, rangefinder)"
+    },
+    "blackboxField_RSSI": {
+        "message": "RSSI"
+    },
+    "blackboxField_GYRO": {
+        "message": "Gyro"
+    },
+    "blackboxField_ACC": {
+        "message": "Accelerometer"
+    },
+    "blackboxField_DEBUG": {
+        "message": "Debug"
+    },
+    "blackboxField_MOTOR": {
+        "message": "Motors"
+    },
+    "blackboxField_GPS": {
+        "message": "GPS"
+    },
+    "blackboxField_GYROUNFILT": {
+        "message": "Unfiltered gyro"
+    },
+    "blackboxField_RPM": {
+        "message": "Motor RPM (bidirectional DShot)"
     }
 }

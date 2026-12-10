@@ -353,3 +353,25 @@
     
     border-radius: 45px;
 }
+
+.tab-onboard_logging .blackboxFields {
+    padding: 5px 0;
+}
+.tab-onboard_logging .blackboxFieldsTitle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+.tab-onboard_logging .blackboxFieldsList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 2px 10px;
+}
+.tab-onboard_logging .blackboxField {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 20px;
+}

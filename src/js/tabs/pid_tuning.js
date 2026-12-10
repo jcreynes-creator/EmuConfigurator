@@ -553,6 +553,10 @@ TABS.pid_tuning.initialize = function(callback) {
                 $('#axisLockHz').hide();
             }
             //end MSP 1.51
+            // the firmware dropped df_yaw: the MSP byte stays but is ignored
+            if (semver.gte(CONFIG.apiVersion, DIRECT_FEED_YAW_REMOVED_API_VERSION)) {
+                $('#pid_main .DFyaw').hide();
+            }
 
             // nfe racer mode
             if (semver.gte(CONFIG.apiVersion, "1.43.0") && semver.lt(CONFIG.flightControllerVersion, "0.3.3") ) {

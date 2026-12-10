@@ -3586,5 +3586,86 @@
     },
     "motorsDigitalIdleReplacedByDynIdle": {
         "message": "Remplacé par le dynamic idle (régime minimal $1 tr/min) : le contrôleur de vol ignore cette valeur tant que le DShot bidirectionnel et le dynamic idle sont actifs."
+    },
+    "receiverRcSmoothingBetaflight": {
+        "message": "Betaflight"
+    },
+    "receiverRcSmoothingAutoFactor": {
+        "message": "Facteur auto, roulis/tangage/lacet"
+    },
+    "receiverRcSmoothingAutoFactorHelp": {
+        "message": "Lissage Betaflight : une valeur plus haute lisse davantage et ajoute du retard. Défaut 30, de 0 à 250. Il règle aussi le lissage du feedforward, quel que soit le type de lissage."
+    },
+    "receiverRcSmoothingAutoFactorThrottle": {
+        "message": "Facteur auto, gaz"
+    },
+    "receiverRcSmoothingAutoFactorThrottleHelp": {
+        "message": "Lissage Betaflight des gaz : une valeur plus haute lisse davantage. Défaut 30, de 0 à 250."
+    },
+    "receiverRcSmoothingSetpointCutoff": {
+        "message": "Coupure consigne [Hz]"
+    },
+    "receiverRcSmoothingSetpointCutoffHelp": {
+        "message": "Lissage Betaflight : coupure fixe pour le roulis, le tangage et le lacet. 0 veut dire automatique, d'après la cadence du récepteur et le facteur auto."
+    },
+    "receiverRcSmoothingThrottleCutoff": {
+        "message": "Coupure gaz [Hz]"
+    },
+    "receiverRcSmoothingThrottleCutoffHelp": {
+        "message": "Lissage Betaflight : coupure fixe des gaz. 0 veut dire automatique, d'après la cadence du récepteur et le facteur auto des gaz."
+    },
+    "receiverRcSmoothingFeedforwardCutoff": {
+        "message": "Coupure feedforward [Hz]"
+    },
+    "receiverRcSmoothingFeedforwardCutoffHelp": {
+        "message": "Coupure du lissage du feedforward, quel que soit le type de lissage. 0 veut dire automatique, d'après la cadence du récepteur et le facteur auto."
+    },
+    "blackboxFieldsTitle": {
+        "message": "Champs enregistrés"
+    },
+    "blackboxFieldsHelp": {
+        "message": "Décochez un groupe pour le retirer du journal. Moins de champs donnent des journaux plus petits et permettent une cadence plus élevée. Les changements sont enregistrés avec le bouton ci-dessous."
+    },
+    "blackboxField_PID": {
+        "message": "PID"
+    },
+    "blackboxField_RC_COMMANDS": {
+        "message": "Commandes RC"
+    },
+    "blackboxField_SETPOINT": {
+        "message": "Consigne"
+    },
+    "blackboxField_BATTERY": {
+        "message": "Batterie"
+    },
+    "blackboxField_MAG": {
+        "message": "Magnétomètre"
+    },
+    "blackboxField_ALTITUDE": {
+        "message": "Altitude (baro, télémètre)"
+    },
+    "blackboxField_RSSI": {
+        "message": "RSSI"
+    },
+    "blackboxField_GYRO": {
+        "message": "Gyro"
+    },
+    "blackboxField_ACC": {
+        "message": "Accéléromètre"
+    },
+    "blackboxField_DEBUG": {
+        "message": "Debug"
+    },
+    "blackboxField_MOTOR": {
+        "message": "Moteurs"
+    },
+    "blackboxField_GPS": {
+        "message": "GPS"
+    },
+    "blackboxField_GYROUNFILT": {
+        "message": "Gyro non filtré"
+    },
+    "blackboxField_RPM": {
+        "message": "RPM moteurs (DShot bidirectionnel)"
     }
 }
