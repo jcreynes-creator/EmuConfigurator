@@ -1501,9 +1501,6 @@
     "motorsNotice": {
         "message": "<strong>Avviso Modalità Test Motore / Armamento motore:</strong> <br /> spostare i cursori o armare il modello con il radiocomando farà sì che i motori <strong>girino</strong>. <br /> al fine di evitare lesioni <strong class=\"message-negative\"> rimuovere tutte le eliche </strong> prima di utilizzare questa funzionalità. <br /> Attivare la modalità di prova del motore disattiverà temporaneamente anche la prevenzione decollo fuori controllo, per impedirgli di disarmare il modello quando si sta eseguendo dei test senza eliche. <br />"
     },
-    "motorConfigNotice": {
-        "message": "Nota configurazione motori"
-    },
     "motorPoleCount": {
         "message": "Numero di poli del motore"
     },

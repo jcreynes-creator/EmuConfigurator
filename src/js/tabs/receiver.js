@@ -318,6 +318,19 @@ TABS.receiver.initialize = function (callback) {
         // RC Smoothing
         $('.tab-receiver .rcSmoothing').show();
 
+        // Betaflight RC smoothing (API 1.55.5): type 2 and its auto factors and cutoffs (0 = auto)
+        if (!semver.gte(CONFIG.apiVersion, RC_SMOOTHING_BF_API_VERSION)) {
+            $('select[name="rcSmoothing-select"] option[value="2"]').remove();
+        }
+        [['rcSmoothingAutoFactor', 250], ['rcSmoothingAutoFactorThrottle', 250], ['rcSmoothingSetpointCutoff', 255],
+            ['rcSmoothingThrottleCutoff', 255], ['rcSmoothingFeedforwardCutoff', 255]].forEach(function ([key, max]) {
+            $(`input[name="${key}-number"]`).val(RX_CONFIG[key]).change(function () {
+                const value = Math.min(max, Math.max(0, parseInt($(this).val(), 10) || 0));
+                $(this).val(value);
+                RX_CONFIG[key] = value;
+            });
+        });
+
         var rc_smoothing_protocol_e = $('select[name="rcSmoothing-select"]');
         rc_smoothing_protocol_e.change(function () {
             RX_CONFIG.rcSmoothingType = $(this).val();
@@ -660,5 +673,21 @@ function updateInterpolationView() {
     }
     if (parseInt(RX_CONFIG.rcSmoothingInputCutoff) === 0) {
         $('.tab-receiver .rcSmoothing-input-cutoff').hide();
+    }
+
+    // Betaflight type: its own auto factors and cutoffs replace the input cutoff, input type and channels.
+    // The RPY auto factor and the feedforward cutoff also set the feedforward smoothing with any type.
+    const betaflightType = parseInt(RX_CONFIG.rcSmoothingType) === 2;
+    const bfSupported = semver.gte(CONFIG.apiVersion, RC_SMOOTHING_BF_API_VERSION);
+    $('.tab-receiver .rcSmoothingBfAlways').toggle(bfSupported);
+    $('.tab-receiver .rcSmoothingBfOnly').toggle(bfSupported && betaflightType);
+    if (betaflightType) {
+        $('.tab-receiver .rcSmoothing-input-manual, .tab-receiver .rcSmoothing-input-type').hide();
+        $('.tab-receiver .rcSmoothing-derivative-manual, .tab-receiver .rc-smoothing-channels').hide();
+    } else {
+        $('.tab-receiver .rc-smoothing-channels').show();
+    }
+    if (semver.gte(CONFIG.apiVersion, "1.51.0")) {
+        $('.tab-receiver .rc-smooth-deriv-hide').hide();
     }
 }

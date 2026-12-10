@@ -79,6 +79,33 @@
                                 <div class="video-types"></div>
                             </div>
                         </div>
+                        <div class="gui_box grey canvas-container" style="display:none;">
+                            <div class="gui_box_titlebar cf_tip">
+                                <div class="spacer_box_title" i18n="osdSetupCanvasTitle"></div>
+                            </div>
+                            <div class="spacer_box">
+                                <p class="canvas-note" i18n="osdSetupCanvasNote"></p>
+                                <label class="canvas-row">
+                                    <select class="canvas-device">
+                                        <option value="0" i18n="osdSetupCanvasDeviceAuto"></option>
+                                        <option value="1" i18n="osdSetupCanvasDeviceMax7456"></option>
+                                        <option value="2" i18n="osdSetupCanvasDeviceMsp"></option>
+                                    </select>
+                                    <span i18n="osdSetupCanvasDevice"></span>
+                                </label>
+                                <label class="canvas-row">
+                                    <input type="number" class="canvas-cols" min="30" max="63" step="1" />
+                                    <span i18n="osdSetupCanvasCols"></span>
+                                </label>
+                                <label class="canvas-row">
+                                    <input type="number" class="canvas-rows" min="13" max="31" step="1" />
+                                    <span i18n="osdSetupCanvasRows"></span>
+                                </label>
+                                <div class="default_btn canvas-preset"><a href="#" class="canvas-preset-dji" i18n="osdSetupCanvasPresetDji"></a></div>
+                                <p class="canvas-needs-hd message-negative" i18n="osdSetupCanvasNeedsHd" style="display:none;"></p>
+                                <p class="canvas-reboot" i18n="osdSetupCanvasReboot" style="display:none;"></p>
+                            </div>
+                        </div>
                         <div class="gui_box grey units-container requires-osd-feature" style="display:none;">
                             <div class="gui_box_titlebar cf_tip">
                                 <div class="spacer_box_title" i18n="osdSetupUnitsTitle" ></div>

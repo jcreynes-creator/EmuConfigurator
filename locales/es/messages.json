@@ -1636,9 +1636,6 @@
     "motorsNotice": {
         "message": "<strong>Aviso Modo Test de Motor / Armado:</strong><br />Mover los controles deslizantes o armar la aeronave con el transmisor provocará que los motores <strong>giren</strong>.<br />Para evitar lesiones <strong class=\"message-negative\">quita TODAS las hélices</strong> antes de utilizar esta funcionalidad.<br />Activar el modo test de motor también desactivará temporalmente la Protección de Despegue Incontrolado, para evitar que desarme la aeronave mientras está en el banco de pruebas sin hélices.<br />"
     },
-    "motorConfigNotice": {
-        "message": "Nota de configuración del motor"
-    },
     "motorPoleCount": {
         "message": "Número de polos del motor"
     },

@@ -348,3 +348,213 @@
 .tab-motors .motor_testing .notice .motorsEnableTestMode {
     margin-left: 10px;
 }
+
+/* Motor configuration moved from the Configuration tab: it reuses that tab's styles
+   through the tab-configuration class on its wrapper. */
+.tab-motors .motorConfig {
+    float: left;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.tab-motors .motorConfig .mixer .gui_box,
+.tab-motors .motorConfig .motorstop .gui_box {
+    min-height: 0;
+}
+
+.tab-motors .motorConfig .mixerList {
+    width: 100%;
+}
+
+.tab-motors .motorAssistants p {
+    margin-bottom: 8px;
+}
+
+.tab-motors .motorAssistantButton {
+    float: left;
+    margin-right: 10px;
+}
+
+.tab-motors .default_btn a.disabled {
+    pointer-events: none;
+}
+
+/* Motor order / direction assistants */
+.tab-motors .motorAssistantDialog {
+    width: 680px;
+    max-width: 90vw;
+    border: 1px solid var(--subtleAccent);
+    border-radius: 5px;
+    padding: 15px;
+}
+
+.tab-motors .motorAssistantDialog h3 {
+    margin-bottom: 10px;
+}
+
+.tab-motors .motorAssistantPropsOff {
+    display: block;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.tab-motors .motorAssistantBody {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.tab-motors .motorAssistantDiagram {
+    position: relative;
+    flex: 0 0 260px;
+    width: 260px;
+    height: 260px;
+    border-radius: 5px;
+    background-color: #eeeeee;
+}
+
+.tab-motors .motorAssistantFront {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+    color: #888888;
+}
+
+.tab-motors .motorAssistantFront::after {
+    content: ' \25B2';
+}
+
+.tab-motors .assistantMotor {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background-color: #ffffff;
+    color: #000000;
+    text-align: center;
+    line-height: 18px;
+    padding-top: 4px;
+    box-sizing: border-box;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.tab-motors .assistantMotor:hover {
+    background-color: var(--accent);
+}
+
+.tab-motors .assistantMotor.assigned {
+    background-color: var(--accent);
+}
+
+.tab-motors .assistantMotorLabel {
+    display: block;
+    font-size: 15px;
+}
+
+.tab-motors .assistantMotorArrow {
+    display: block;
+    font-size: 16px;
+}
+
+.tab-motors .motorAssistantSide {
+    flex: 1;
+}
+
+.tab-motors .motorAssistantSide .default_btn {
+    float: none;
+    display: inline-block;
+    margin: 5px 5px 0 0;
+}
+
+.tab-motors .motorAssistantStatus {
+    min-height: 40px;
+    margin-bottom: 5px;
+}
+
+.tab-motors .motorDirectionList td {
+    padding: 3px 6px 3px 0;
+    vertical-align: middle;
+}
+
+.tab-motors .motorDirectionList .default_btn {
+    float: none;
+}
+
+.tab-motors .motorAssistantButtons {
+    margin-top: 15px;
+    text-align: right;
+}
+
+.tab-motors .motorAssistantButtons .default_btn {
+    float: none;
+    display: inline-block;
+    margin-left: 8px;
+}
+
+/* Bidirectional DShot and RPM filter */
+.tab-motors .rpmFilter {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--subtleAccent, #ddd);
+}
+
+.tab-motors .rpmFilterHeader {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.tab-motors .rpmFilterProtocolWarning {
+    color: #c0392b;
+    margin: 4px 0;
+}
+
+.tab-motors .rpmFilterStatus {
+    margin-top: 6px;
+    font-style: italic;
+}
+
+.tab-motors .rpmFilterStatus.active {
+    color: #27ae60;
+}
+
+.tab-motors .rpmTelemetry {
+    margin-top: 4px;
+    font-family: monospace;
+}
+
+/* craft drawing from the mixer preview, behind the motor buttons */
+.tab-motors .motorAssistantCraft {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.tab-motors .motorAssistantDiagram.withCraft .assistantMotor {
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    padding-top: 2px;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* DShot idle value replaced by dynamic idle */
+.tab-motors .digitalIdlePercent.replacedByDynIdle label {
+    opacity: 0.5;
+}
+
+.tab-motors .digitalIdleReplaced {
+    font-style: italic;
+    margin: 2px 0 4px 0;
+}

@@ -1529,9 +1529,6 @@
     "motorsNotice": {
         "message": "<strong>Motor Testmodus - Hinweis:</strong><br />Bewegen der Regler oder Arming des Fluggerätes über die Fernsteuerung wird die Motoren <strong>anlaufen</strong> lassen.<br />Um Verletzungen zu vermeiden <strong class=\"message-negative\"> bitte ALLE Propeller entfernen</strong>.<br />Der Testmodus wird auch den Abhebeschutz deakvieren, so dass sich das Gerät ohne Propeller nicht selbst abschaltet.<br />"
     },
-    "motorConfigNotice": {
-        "message": "Hinweis zur Motorkonfiguration"
-    },
     "motorPoleCount": {
         "message": "Magnetpole des Motors"
     },

@@ -112,6 +112,7 @@ var MSPCodes = {
     MSP_COMPASS_CONFIG:             133,
     MSP_GPS_RESCUE:                 135,
     MSP_GPS_RESCUE_PIDS:            136,
+    MSP_MOTOR_TELEMETRY:            139,
     MSP_STATUS_EX:                  150,
 
     MSP_UID:                        160,
@@ -146,6 +147,13 @@ var MSPCodes = {
     MSP_SET_MOTOR_CONFIG:           222,
     MSP_SET_GPS_CONFIG:             223,
     MSP_SET_COMPASS_CONFIG:         224,
+    MSP_RPM_FILTER_CONFIG:          236,
+    MSP_SET_OSD_CANVAS:             188, // API 1.55.2
+    MSP_GYRO_HARDWARE:              157, // API 1.55.3
+    MSP_FEEDFORWARD_IDLE:           158, // API 1.55.4
+    MSP_SET_FEEDFORWARD_IDLE:       159, // API 1.55.4
+    MSP_OSD_CANVAS:                 189, // API 1.55.2
+    MSP_SET_RPM_FILTER_CONFIG:      237,
 
     MSP_FAST_KALMAN:                225,
     MSP_SET_FAST_KALMAN:            226,

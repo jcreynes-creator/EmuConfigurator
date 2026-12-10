@@ -421,7 +421,9 @@ jobs:
   release:
     needs: build
     runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/')
+    # Release the installers that did build: a platform whose hosted runner never came
+    # (macOS arm64 capacity, reported as cancelled) must not hold back the others.
+    if: ${{ always() && startsWith(github.ref, 'refs/tags/') }}
     permissions:
       contents: write
     steps:
@@ -500,6 +502,21 @@ jobs:
             </details>
         continue-on-error: true
 
+      # A fork names its release after the tag's last number, like the firmware fork:
+      # v0.5.5-PetitPorci-release.5 -> "EmuConfigurator PetitPorci release 5"
+      - name: Fork release name
+        if: contains(github.ref, 'releas')
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          if [ "$REPO" = "emuflight/EmuConfigurator" ]; then
+            echo "RELEASE_NAME=DRAFT / EmuConfigurator / GitHub Build $RUN_NUMBER" >> "$GITHUB_ENV"
+          else
+            echo "RELEASE_NAME=EmuConfigurator PetitPorci release ${REF_NAME##*.}" >> "$GITHUB_ENV"
+          fi
+
       # Draft Releases on main Repo
       - name: Draft Release Main Repo
         if: contains(github.ref, 'releas')
@@ -513,7 +530,7 @@ jobs:
           tag: ${{ github.ref_name }}
           artifacts: ./Artifacts/**/*.msi, ./Artifacts/**/*.deb, ./Artifacts/**/*.rpm, ./Artifacts/**/*.zip
           artifactContentType: raw
-          name:  "DRAFT / EmuConfigurator / GitHub Build ${{ github.run_number }}"
+          name: ${{ env.RELEASE_NAME }}
           body: |
             ## EmuConfigurator
             ### Build ${{ github.run_number }}

@@ -49,7 +49,31 @@ TABS.motors.initialize = function (callback) {
     }
 
     function load_mixer_config() {
-        MSP.send_message(MSPCodes.MSP_MIXER_CONFIG, false, false, load_html);
+        MSP.send_message(MSPCodes.MSP_MIXER_CONFIG, false, false, load_arming_config);
+    }
+
+    function load_arming_config() {
+        MSP.send_message(MSPCodes.MSP_ARMING_CONFIG, false, false, load_rpm_filter_config);
+    }
+
+    function load_rpm_filter_config() {
+        RPM_FILTER_CONFIG.supported = false;
+        if (semver.gte(CONFIG.apiVersion, RPM_FILTER_API_VERSION)) {
+            // answered "unsupported" by firmware without DShot telemetry (non-H7): the section stays hidden
+            MSP.send_message(MSPCodes.MSP_RPM_FILTER_CONFIG, false, false, load_feedforward_idle);
+        } else {
+            load_feedforward_idle();
+        }
+    }
+
+    // dynamic idle settings, to show when they replace the DShot idle value
+    function load_feedforward_idle() {
+        FEEDFORWARD_IDLE.supported = false;
+        if (semver.gte(CONFIG.apiVersion, FEEDFORWARD_IDLE_API_VERSION)) {
+            MSP.send_message(MSPCodes.MSP_FEEDFORWARD_IDLE, false, false, load_html);
+        } else {
+            load_html();
+        }
     }
 
     function load_html() {
@@ -193,11 +217,6 @@ TABS.motors.initialize = function (callback) {
     }
 
     function process_html() {
-        // translate to user-selected language
-        i18n.localizePage();
-
-        update_arm_status();
-
         self.feature3DEnabled = FEATURE_CONFIG.features.isEnabled('3D');
 
         if (PID_ADVANCED_CONFIG.fast_pwm_protocol >= TABS.configuration.DSHOT_PROTOCOL_MIN_VALUE) {
@@ -205,6 +224,16 @@ TABS.motors.initialize = function (callback) {
         } else {
             self.escProtocolIsDshot = false;
         }
+
+        self.setupMotorConfig();
+
+        // translate to user-selected language
+        i18n.localizePage();
+
+        // after localizePage(): it sets the assistant note text
+        self.setupAssistants();
+
+        update_arm_status();
 
         $('#motorsEnableTestMode').prop('checked', false);
 
@@ -640,10 +669,707 @@ TABS.motors.initialize = function (callback) {
 };
 
 TABS.motors.cleanup = function (callback) {
+    TABS.motors.stopSpin();
+    $('.tab-motors dialog').each(function () {
+        if (this.open) {
+            this.close();
+        }
+    });
     if  ($('#motorsEnableTestMode').is(':checked')) {
         console.log('reboot due arming enabled');
         GUI.log(i18n.getMessage('deviceRebooting'));
         MSP.send_message(MSPCodes.MSP_SET_REBOOT, false, false);
     }
     if (callback) { callback(); }
+};
+
+// Mixer, ESC/motor features and 3D settings, moved here from the Configuration tab so that
+// everything about the motors sits on one tab. Saved with the tab's own Save button.
+TABS.motors.setupMotorConfig = function () {
+    const self = this;
+    const root = $('.tab-motors .motorConfig');
+
+    self.savedMixer = MIXER_CONFIG.mixer;
+    self.savedReverseMotorDir = MIXER_CONFIG.reverseMotorDir;
+
+    // Mixer
+    const mixer_list_e = $('select.mixerList', root);
+    for (let selectIndex = 0; selectIndex < mixerList.length; selectIndex++) {
+        mixerList.forEach(function (mixerEntry, mixerIndex) {
+            if (mixerEntry.pos === selectIndex) {
+                mixer_list_e.append('<option value="' + (mixerIndex + 1) + '">' + mixerEntry.name + '</option>');
+            }
+        });
+    }
+
+    function refreshMixerPreview() {
+        const reverse = MIXER_CONFIG.reverseMotorDir ? '_reversed' : '';
+        $('.tab-motors .mixerPreview img').attr('src', '../resources/motor_order/' + mixerList[MIXER_CONFIG.mixer - 1].image + reverse + '.svg');
+        self.updateAssistantButtons();
+    }
+
+    $('#reverseMotorSwitch').change(function () {
+        MIXER_CONFIG.reverseMotorDir = $(this).prop('checked') ? 1 : 0;
+        refreshMixerPreview();
+    }).prop('checked', MIXER_CONFIG.reverseMotorDir !== 0);
+
+    mixer_list_e.change(function () {
+        MIXER_CONFIG.mixer = parseInt($(this).val());
+        refreshMixerPreview();
+    }).val(MIXER_CONFIG.mixer);
+
+    // ESC/motor and 3D features
+    const features_e = $('.features', root);
+    FEATURE_CONFIG.features.generateElements(features_e);
+
+    function checkShowDisarmDelay() {
+        $('div.disarmdelay', root).toggle(FEATURE_CONFIG.features.isEnabled('MOTOR_STOP'));
+    }
+
+    function checkUpdate3dControls() {
+        $('._3dSettings', root).toggle(FEATURE_CONFIG.features.isEnabled('3D'));
+    }
+
+    $('input.feature', features_e).change(function () {
+        const element = $(this);
+        FEATURE_CONFIG.features.updateData(element);
+        updateTabList(FEATURE_CONFIG.features);
+        if (element.attr('name') === 'MOTOR_STOP') {
+            checkShowDisarmDelay();
+        } else if (element.attr('name') === '3D') {
+            checkUpdate3dControls();
+        }
+    });
+
+    // ESC protocol
+    const escprotocols = ['PWM', 'ONESHOT125', 'ONESHOT42', 'MULTISHOT', 'BRUSHED', 'DSHOT150', 'DSHOT300', 'DSHOT600', 'DSHOT1200'];
+    if (semver.gte(CONFIG.apiVersion, "1.48.0")) {
+        escprotocols.push('DSHOT2400');
+        escprotocols.push('DSHOT4800');
+    }
+    escprotocols.push('PROSHOT1000');
+
+    const esc_protocol_e = $('select.escprotocol', root);
+    for (let i = 0; i < escprotocols.length; i++) {
+        esc_protocol_e.append('<option value="' + (i + 1) + '">' + escprotocols[i] + '</option>');
+    }
+
+    $('#unsyncedPWMSwitch').change(function () {
+        $('div.unsyncedpwmfreq', root).toggle($(this).is(':checked'));
+    }).prop('checked', PID_ADVANCED_CONFIG.use_unsyncedPwm !== 0);
+    $('input[name="unsyncedpwmfreq"]', root).val(PID_ADVANCED_CONFIG.motor_pwm_rate);
+    $('input[name="digitalIdlePercent"]', root).val(PID_ADVANCED_CONFIG.digitalIdlePercent.toFixed(2));
+
+    if (semver.gte(CONFIG.apiVersion, "1.54.0")) {
+        $('input[name="motorPoleCount"]', root).val(PID_ADVANCED_CONFIG.motorPoleCount);
+        $('div.motorPoleCount', root).show();
+    } else {
+        $('div.motorPoleCount', root).hide();
+    }
+
+    self.setupRpmFilter(root);
+
+    esc_protocol_e.val(PID_ADVANCED_CONFIG.fast_pwm_protocol + 1);
+    esc_protocol_e.change(function () {
+        const protocol = parseInt($(this).val()) - 1;
+        const isDshot = protocol >= TABS.configuration.DSHOT_PROTOCOL_MIN_VALUE;
+        $('div.minthrottle, div.maxthrottle, div.mincommand, div.checkboxPwm', root).toggle(!isDshot);
+        $('div.digitalIdlePercent', root).toggle(isDshot);
+        if (isDshot) {
+            $('div.unsyncedpwmfreq', root).hide();
+        } else {
+            $('#unsyncedPWMSwitch').change();
+        }
+        self.updateRpmFilterProtocol(root, protocol);
+        updateDigitalIdleState();
+    }).change();
+
+    // With bidirectional DShot and dynamic idle, the firmware ignores the DShot idle value
+    function updateDigitalIdleState() {
+        const protocol = parseInt(esc_protocol_e.val()) - 1;
+        const replaced = FeedforwardIdle.replacesDshotIdle(FEEDFORWARD_IDLE,
+            RPM_FILTER_CONFIG.supported && $('#dshotBidirSwitch').is(':checked'),
+            protocol >= TABS.configuration.DSHOT_PROTOCOL_MIN_VALUE,
+            FEATURE_CONFIG.features.isEnabled('3D'));
+        $('input[name="digitalIdlePercent"]', root).prop('disabled', replaced);
+        $('div.digitalIdlePercent', root).toggleClass('replacedByDynIdle', replaced);
+        $('p.digitalIdleReplaced', root).toggle(replaced)
+            .text(replaced ? i18n.getMessage('motorsDigitalIdleReplacedByDynIdle', [FEEDFORWARD_IDLE.dyn_idle_min_rpm * 100]) : '');
+    }
+    $('#dshotBidirSwitch').change(updateDigitalIdleState);
+    $('input.feature[name="3D"]', features_e).change(updateDigitalIdleState);
+    updateDigitalIdleState();
+
+    // Disarm
+    $('input[name="autodisarmdelay"]', root).val(ARMING_CONFIG.auto_disarm_delay);
+    $('#disarmkillswitch').prop('checked', ARMING_CONFIG.disarm_kill_switch !== 0);
+    $('div.disarm', root).show();
+    if (!isExpertModeEnabled()) {
+        $('#disarmkillswitch').prop('checked', true);
+        $('div.disarm', root).hide();
+    }
+
+    // Throttle and 3D
+    $('input[name="minthrottle"]', root).val(MOTOR_CONFIG.minthrottle);
+    $('input[name="maxthrottle"]', root).val(MOTOR_CONFIG.maxthrottle);
+    $('input[name="mincommand"]', root).val(MOTOR_CONFIG.mincommand);
+    $('input[name="3ddeadbandlow"]', root).val(MOTOR_3D_CONFIG.deadband3d_low);
+    $('input[name="3ddeadbandhigh"]', root).val(MOTOR_3D_CONFIG.deadband3d_high);
+    $('input[name="3dneutral"]', root).val(MOTOR_3D_CONFIG.neutral);
+
+    checkShowDisarmDelay();
+    checkUpdate3dControls();
+
+    $('.tab-motors a.save').click(function () {
+        if ($('#motorsEnableTestMode').is(':checked')) {
+            $('#motorsEnableTestMode').prop('checked', false).change();
+        }
+
+        const protectedSaveToken = MSP.beginProtectedSave();
+
+        ARMING_CONFIG.auto_disarm_delay = parseInt($('input[name="autodisarmdelay"]', root).val());
+        ARMING_CONFIG.disarm_kill_switch = $('#disarmkillswitch').is(':checked') ? 1 : 0;
+
+        MOTOR_CONFIG.minthrottle = parseInt($('input[name="minthrottle"]', root).val());
+        MOTOR_CONFIG.maxthrottle = parseInt($('input[name="maxthrottle"]', root).val());
+        MOTOR_CONFIG.mincommand = parseInt($('input[name="mincommand"]', root).val());
+
+        MOTOR_3D_CONFIG.deadband3d_low = parseInt($('input[name="3ddeadbandlow"]', root).val());
+        MOTOR_3D_CONFIG.deadband3d_high = parseInt($('input[name="3ddeadbandhigh"]', root).val());
+        MOTOR_3D_CONFIG.neutral = parseInt($('input[name="3dneutral"]', root).val());
+
+        PID_ADVANCED_CONFIG.fast_pwm_protocol = parseInt(esc_protocol_e.val()) - 1;
+        PID_ADVANCED_CONFIG.use_unsyncedPwm = $('#unsyncedPWMSwitch').is(':checked') ? 1 : 0;
+        PID_ADVANCED_CONFIG.motor_pwm_rate = parseInt($('input[name="unsyncedpwmfreq"]', root).val());
+        PID_ADVANCED_CONFIG.digitalIdlePercent = parseFloat($('input[name="digitalIdlePercent"]', root).val());
+        if (semver.gte(CONFIG.apiVersion, "1.54.0")) {
+            PID_ADVANCED_CONFIG.motorPoleCount = parseInt($('input[name="motorPoleCount"]', root).val());
+        }
+
+        const steps = [
+            MSPCodes.MSP_SET_FEATURE_CONFIG,
+            MSPCodes.MSP_SET_MIXER_CONFIG,
+            MSPCodes.MSP_SET_MOTOR_CONFIG,
+            MSPCodes.MSP_SET_MOTOR_3D_CONFIG,
+            MSPCodes.MSP_SET_ADVANCED_CONFIG,
+            MSPCodes.MSP_SET_ARMING_CONFIG,
+        ];
+        if (RPM_FILTER_CONFIG.supported) {
+            self.readRpmFilterInputs(root);
+            steps.push(MSPCodes.MSP_SET_RPM_FILTER_CONFIG);
+        }
+
+        function next(index) {
+            if (index < steps.length) {
+                MSP.send_message(steps[index], mspHelper.crunch(steps[index]), false, function () { next(index + 1); });
+                return;
+            }
+            MSP.send_message(MSPCodes.MSP_EEPROM_WRITE, false, false, function () {
+                GUI.log(i18n.getMessage('configurationEepromSaved'));
+                GUI.tab_switch_cleanup(function () {
+                    MSP.send_message(MSPCodes.MSP_SET_REBOOT, false, false);
+                    reinitialiseConnection(self);
+                });
+                MSP.endProtectedSave(protectedSaveToken);
+            });
+        }
+        next(0);
+    });
+};
+
+// ---------------------------------------------------------------------------------------------
+// Bidirectional DShot and RPM filter (MSP API 1.55.1, H7 firmware only)
+//
+// Shown only when the FC answers MSP_RPM_FILTER_CONFIG. The settings take effect after the
+// save and reboot. Motor RPM is polled at 4 Hz, and only while bidirectional DShot runs, to
+// keep the extra MSP load on the FC low.
+// ---------------------------------------------------------------------------------------------
+
+TABS.motors.RPM_FILTER_DSHOT_PROTOCOLS = [5, 6, 7]; // DSHOT150, DSHOT300, DSHOT600
+TABS.motors.RPM_TELEMETRY_INTERVAL_MS = 250;
+
+TABS.motors.setupRpmFilter = function (root) {
+    const self = this;
+    const box = $('div.rpmFilter', root);
+
+    if (!RPM_FILTER_CONFIG.supported) {
+        box.hide();
+        return;
+    }
+    box.show();
+
+    $('#dshotBidirSwitch').prop('checked', RPM_FILTER_CONFIG.dshot_bidir !== 0).change(function () {
+        $('div.rpmFilterSettings', root).toggle($(this).is(':checked'));
+    }).change();
+
+    $('input[name="rpmHarmonics"]', root).val(RPM_FILTER_CONFIG.harmonics);
+    $('input[name="rpmNotchMin"]', root).val(RPM_FILTER_CONFIG.notch_min_hz);
+    $('input[name="rpmNotchQ"]', root).val((RPM_FILTER_CONFIG.notch_q / 100).toFixed(2));
+    $('input[name="rpmLpf"]', root).val(RPM_FILTER_CONFIG.lpf_hz);
+
+    // Same firmware setting (motor_poles) as the pole count field above
+    $('input[name="motorPoleCount"]', root).val(RPM_FILTER_CONFIG.motor_poles);
+
+    let statusKey;
+    if (!RPM_FILTER_CONFIG.dshot_bidir) {
+        statusKey = 'motorsRpmFilterStatusOff';
+    } else if (!RPM_FILTER_CONFIG.bidir_active) {
+        statusKey = 'motorsRpmFilterStatusBidirInactive';
+    } else if (!RPM_FILTER_CONFIG.filter_active) {
+        statusKey = 'motorsRpmFilterStatusFilterInactive';
+    } else {
+        statusKey = 'motorsRpmFilterStatusActive';
+    }
+    $('div.rpmFilterStatus', root).text(i18n.getMessage(statusKey))
+        .toggleClass('active', statusKey === 'motorsRpmFilterStatusActive');
+
+    if (RPM_FILTER_CONFIG.bidir_active) {
+        GUI.interval_add('motor_telemetry_pull', function () {
+            MSP.send_message(MSPCodes.MSP_MOTOR_TELEMETRY, false, false, function () {
+                self.renderMotorTelemetry(root);
+            });
+        }, self.RPM_TELEMETRY_INTERVAL_MS, true);
+    }
+};
+
+TABS.motors.updateRpmFilterProtocol = function (root, protocol) {
+    if (!RPM_FILTER_CONFIG.supported) {
+        return;
+    }
+    const compatible = this.RPM_FILTER_DSHOT_PROTOCOLS.indexOf(protocol) > -1;
+    $('div.rpmFilterProtocolWarning', root).toggle(!compatible);
+    if (!compatible) {
+        $('#dshotBidirSwitch').prop('checked', false).change();
+    }
+    $('#dshotBidirSwitch').prop('disabled', !compatible);
+};
+
+TABS.motors.readRpmFilterInputs = function (root) {
+    function clampedInt(name, min, max, fallback) {
+        const value = parseInt($('input[name="' + name + '"]', root).val());
+        return isNaN(value) ? fallback : Math.min(max, Math.max(min, value));
+    }
+
+    RPM_FILTER_CONFIG.dshot_bidir = $('#dshotBidirSwitch').is(':checked') ? 1 : 0;
+    RPM_FILTER_CONFIG.harmonics = clampedInt('rpmHarmonics', 0, 3, RPM_FILTER_CONFIG.harmonics);
+    RPM_FILTER_CONFIG.notch_min_hz = clampedInt('rpmNotchMin', 50, 200, RPM_FILTER_CONFIG.notch_min_hz);
+    RPM_FILTER_CONFIG.lpf_hz = clampedInt('rpmLpf', 100, 500, RPM_FILTER_CONFIG.lpf_hz);
+    const q = parseFloat($('input[name="rpmNotchQ"]', root).val());
+    if (!isNaN(q)) {
+        RPM_FILTER_CONFIG.notch_q = Math.min(3000, Math.max(250, Math.round(q * 100)));
+    }
+    const poles = parseInt($('input[name="motorPoleCount"]', root).val());
+    if (!isNaN(poles)) {
+        RPM_FILTER_CONFIG.motor_poles = Math.min(255, Math.max(4, poles)); // firmware constrains to 4..255
+    }
+};
+
+TABS.motors.renderMotorTelemetry = function (root) {
+    const parts = MOTOR_TELEMETRY_DATA.rpm.map(function (rpm, i) {
+        return i18n.getMessage('motorsRpmTelemetryMotor', [i + 1, rpm, MOTOR_TELEMETRY_DATA.invalidPercent[i].toFixed(1)]);
+    });
+    $('div.rpmTelemetry', root).text(parts.join('   '));
+};
+
+// ---------------------------------------------------------------------------------------------
+// Motor order and motor direction assistants
+//
+// Both spin one motor at a time with MSP_SET_MOTOR (props off), and apply the result through a
+// short background CLI session, since EmuFlight has no MSP message for either setting:
+//   order:     set motor_output_reordering = ...  then save
+//   direction: dshotprog <motor> 7|8  then dshotprog <motor> 12 (ESC saves it), then exit
+// ---------------------------------------------------------------------------------------------
+
+TABS.motors.ASSISTANT_SPIN_MS = 2000;
+TABS.motors.ASSISTANT_SPIN_THROTTLE = 0.06; // share of the motor range, a slow spin
+
+TABS.motors.assistantMotorCount = function () {
+    const layoutCount = MotorLayout.motorCount(this.savedMixer);
+    const outputs = (MOTOR_DATA.indexOf(0) > -1) ? MOTOR_DATA.indexOf(0) : 8;
+    return Math.min(layoutCount, outputs || layoutCount);
+};
+
+TABS.motors.updateAssistantButtons = function () {
+    const supported = MotorLayout.isSupported(this.savedMixer);
+    const unsaved = MIXER_CONFIG.mixer !== this.savedMixer || MIXER_CONFIG.reverseMotorDir !== this.savedReverseMotorDir;
+    let note = 'motorsAssistantsNote';
+    if (unsaved) {
+        note = 'motorsAssistantsSaveFirst';
+    } else if (!supported) {
+        note = 'motorsAssistantsUnsupportedMixer';
+    }
+    $('.motorAssistantsNote').text(i18n.getMessage(note));
+    $('#motorOrderAssistant, #motorDirectionAssistant').toggleClass('disabled', unsaved || !supported);
+    $('#motorDirectionAssistant').toggleClass('disabled', unsaved || !supported || !this.escProtocolIsDshot);
+    if (!this.escProtocolIsDshot && supported && !unsaved) {
+        $('.motorAssistantsNote').text(i18n.getMessage('motorsAssistantsDirectionNeedsDshot'));
+    }
+};
+
+TABS.motors.spinValue = function () {
+    const span = this.escProtocolIsDshot ? (this.DSHOT_MAX_VALUE - this.DSHOT_DISARMED_VALUE) : (MOTOR_CONFIG.maxthrottle - MOTOR_CONFIG.minthrottle);
+    if (this.feature3DEnabled) {
+        const neutral = this.escProtocolIsDshot ? this.DSHOT_3D_NEUTRAL : MOTOR_3D_CONFIG.neutral;
+        return Math.round(neutral + span / 2 * this.ASSISTANT_SPIN_THROTTLE + (this.escProtocolIsDshot ? 0 : (MOTOR_3D_CONFIG.deadband3d_high - neutral)));
+    }
+    const low = this.escProtocolIsDshot ? this.DSHOT_DISARMED_VALUE : MOTOR_CONFIG.minthrottle;
+    return Math.round(low + span * this.ASSISTANT_SPIN_THROTTLE);
+};
+
+TABS.motors.stopValue = function () {
+    if (this.feature3DEnabled) {
+        return this.escProtocolIsDshot ? this.DSHOT_3D_NEUTRAL : MOTOR_3D_CONFIG.neutral;
+    }
+    return this.escProtocolIsDshot ? this.DSHOT_DISARMED_VALUE : MOTOR_CONFIG.mincommand;
+};
+
+TABS.motors.sendMotorValues = function (spinIndex) {
+    const buffer = [];
+    for (let i = 0; i < 8; i++) {
+        buffer.push16(i === spinIndex ? this.spinValue() : this.stopValue());
+    }
+    MSP.send_message(MSPCodes.MSP_SET_MOTOR, buffer);
+};
+
+// Spins one motor for ASSISTANT_SPIN_MS. done() runs once it has stopped.
+TABS.motors.spinMotor = function (index, done) {
+    const self = this;
+    self.stopSpin();
+    mspHelper.setArmingEnabled(true, true, function () {
+        self.sendMotorValues(index);
+        // MSP_SET_MOTOR values time out in the firmware after a while: keep them fresh
+        self._spinRefresh = setInterval(function () { self.sendMotorValues(index); }, 250);
+        self._spinTimer = setTimeout(function () {
+            self.stopSpin();
+            if (done) { done(); }
+        }, self.ASSISTANT_SPIN_MS);
+    });
+};
+
+TABS.motors.stopSpin = function () {
+    const wasSpinning = !!(this._spinTimer || this._spinRefresh);
+    clearTimeout(this._spinTimer);
+    clearInterval(this._spinRefresh);
+    this._spinTimer = null;
+    this._spinRefresh = null;
+    if (wasSpinning && CONFIGURATOR.connectionValid && !CONFIGURATOR.cliActive) {
+        this.sendMotorValues(-1);
+        mspHelper.setArmingEnabled(false, false);
+    }
+};
+
+// Draws the craft seen from above with one button per motor.
+TABS.motors.drawAssistantDiagram = function (dialog, options) {
+    const self = this;
+    const diagram = $('.motorAssistantDiagram', dialog);
+    diagram.find('.assistantMotor').remove();
+    const count = self.assistantMotorCount();
+    // Same drawing as the mixer preview, behind the motor buttons, when its motor positions are known
+    const image = mixerList[self.savedMixer - 1].image;
+    const onImage = MotorLayout.imagePositions(image, count);
+    const positions = onImage || MotorLayout.positions(self.savedMixer);
+    const reverse = self.savedReverseMotorDir ? '_reversed' : '';
+    $('.motorAssistantCraft', diagram).toggle(!!onImage)
+        .attr('src', onImage ? '../resources/motor_order/' + image + reverse + '.svg' : '');
+    diagram.toggleClass('withCraft', !!onImage);
+    for (let i = 0; i < count; i++) {
+        const dir = MotorLayout.direction(self.savedMixer, i, self.savedReverseMotorDir);
+        const button = $('<a href="#" class="assistantMotor"></a>')
+            .attr('data-index', i)
+            .css({ left: positions[i].x + '%', top: positions[i].y + '%' })
+            .append($('<span class="assistantMotorLabel"></span>').text(options.label(i)));
+        if (options.showDirection && dir) {
+            button.addClass(dir).append($('<span class="assistantMotorArrow"></span>').text(dir === 'cw' ? '↻' : '↺'));
+        }
+        diagram.append(button);
+    }
+    diagram.find('.assistantMotor').click(function (e) {
+        e.preventDefault();
+        options.click(parseInt($(this).attr('data-index')), $(this));
+    });
+};
+
+TABS.motors.setupAssistants = function () {
+    const self = this;
+
+    self.updateAssistantButtons();
+
+    function openDialog(dialog) {
+        if ($('#motorsEnableTestMode').is(':checked')) {
+            $('#motorsEnableTestMode').prop('checked', false).change();
+        }
+        $('.propsRemoved', dialog).prop('checked', false).change();
+        dialog[0].showModal();
+    }
+
+    function closeDialog(dialog) {
+        self.stopSpin();
+        if (dialog[0].open) {
+            dialog[0].close();
+        }
+    }
+
+    function propsRemoved(dialog) {
+        if (!$('.propsRemoved', dialog).is(':checked')) {
+            $('.motorAssistantStatus', dialog).text(i18n.getMessage('motorsAssistantConfirmProps'));
+            return false;
+        }
+        return true;
+    }
+
+    // Applies CLI commands, then reconnects to this tab. Shows failures in the dialog.
+    function runCli(dialog, buildCommands, save, onSuccess) {
+        $('.motorAssistantStatus', dialog).text(i18n.getMessage('motorsAssistantApplying'));
+        $('a', dialog).addClass('disabled');
+        self.stopSpin();
+        const session = new CliSession();
+        session.enter(function (ok) {
+            if (!ok) {
+                session.abandon();
+                closeDialog(dialog);
+                GUI.log(i18n.getMessage('motorsAssistantCliFailed'));
+                return;
+            }
+            buildCommands(session, function (commands) {
+                session.commands(commands, 3000, function (allOk, replies) {
+                    const failed = !allOk || replies.some(function (r) { return /###ERROR|Invalid|Parse error|Unknown command/i.test(r); });
+                    if (failed) {
+                        console.log('[motors assistant] CLI replies', replies);
+                        GUI.log(i18n.getMessage('motorsAssistantCliFailed'));
+                    } else {
+                        GUI.log(i18n.getMessage('motorsAssistantApplied'));
+                        if (onSuccess) {
+                            onSuccess();
+                        }
+                    }
+                    closeDialog(dialog);
+                    // a failed command sequence must not be saved
+                    session.finish(save && !failed, function () {
+                        $('#tabs .tab_motors a').click();
+                    });
+                });
+            });
+        });
+    }
+
+    // ---- Motor order ----
+    const orderDialog = $('.motorOrderDialog');
+    let observed = [];
+    let current = 0;
+
+    function orderStatus() {
+        const count = self.assistantMotorCount();
+        if (current < count) {
+            $('.motorAssistantStatus', orderDialog).text(i18n.getMessage('motorsOrderAssistantStep', [current + 1, count]));
+        } else {
+            $('.motorAssistantStatus', orderDialog).text(i18n.getMessage('motorsOrderAssistantDone'));
+        }
+        $('.assistantApply', orderDialog).toggleClass('disabled', current < count);
+        $('.assistantSpinAgain', orderDialog).toggleClass('disabled', current >= count);
+        $('.assistantStart', orderDialog).parent().toggle(!self._orderStarted);
+        $('.assistantSpinAgain, .assistantRestart', orderDialog).parent().toggle(!!self._orderStarted);
+    }
+
+    function orderDraw() {
+        self.drawAssistantDiagram(orderDialog, {
+            showDirection: false,
+            label: function (i) {
+                const spun = observed.indexOf(i);
+                return spun >= 0 ? String(spun + 1) : '?';
+            },
+            click: function (position) {
+                const count = self.assistantMotorCount();
+                if (!self._orderStarted || current >= count || observed.indexOf(position) >= 0) {
+                    return;
+                }
+                self.stopSpin();
+                observed[current] = position;
+                current++;
+                orderDraw();
+                orderStatus();
+                if (current < count) {
+                    self.spinMotor(current);
+                }
+            },
+        });
+        $('.assistantMotor', orderDialog).each(function () {
+            $(this).toggleClass('assigned', observed.indexOf(parseInt($(this).attr('data-index'))) >= 0);
+        });
+    }
+
+    function orderReset() {
+        observed = [];
+        current = 0;
+        self._orderStarted = false;
+        orderDraw();
+        $('a', orderDialog).removeClass('disabled');
+        orderStatus();
+        $('.motorAssistantStatus', orderDialog).text(i18n.getMessage('motorsOrderAssistantHelp'));
+    }
+
+    $('#motorOrderAssistant').click(function (e) {
+        e.preventDefault();
+        if ($(this).hasClass('disabled')) {
+            return;
+        }
+        openDialog(orderDialog);
+        orderReset();
+    });
+
+    $('.assistantStart, .assistantRestart', orderDialog).click(function (e) {
+        e.preventDefault();
+        if (!propsRemoved(orderDialog)) {
+            return;
+        }
+        orderReset();
+        self._orderStarted = true;
+        orderStatus();
+        self.spinMotor(0);
+    });
+
+    $('.assistantSpinAgain', orderDialog).click(function (e) {
+        e.preventDefault();
+        if ($(this).hasClass('disabled') || !self._orderStarted || current >= self.assistantMotorCount()) {
+            return;
+        }
+        self.spinMotor(current);
+    });
+
+    $('.assistantCancel', orderDialog).click(function (e) {
+        e.preventDefault();
+        closeDialog(orderDialog);
+    });
+
+    $('.assistantApply', orderDialog).click(function (e) {
+        e.preventDefault();
+        if ($(this).hasClass('disabled')) {
+            return;
+        }
+        const count = self.assistantMotorCount();
+        runCli(orderDialog, function (session, proceed) {
+            session.command('get motor_output_reordering', 3000, function (ok, reply) {
+                const currentOrder = ok ? MotorLayout.parseReordering(reply) : null;
+                const newOrder = currentOrder ? MotorLayout.computeReordering(currentOrder, observed, count) : null;
+                if (!newOrder) {
+                    console.log('[motors assistant] could not read motor_output_reordering', reply);
+                    proceed(['set motor_output_reordering = INVALID']); // reported as a failure, nothing saved
+                    return;
+                }
+                proceed(['set motor_output_reordering = ' + newOrder.join(',')]);
+            });
+        }, true);
+    });
+
+    // ---- Motor direction ----
+    const directionDialog = $('.motorDirectionDialog');
+    let toFlip = [];
+
+    function directionDraw() {
+        const count = self.assistantMotorCount();
+        self.drawAssistantDiagram(directionDialog, {
+            showDirection: true,
+            label: function (i) { return String(i + 1); },
+            click: function (i) {
+                if (propsRemoved(directionDialog)) {
+                    $('.motorAssistantStatus', directionDialog).text(i18n.getMessage('motorsDirectionAssistantSpinning', [i + 1]));
+                    self.spinMotor(i, function () {
+                        $('.motorAssistantStatus', directionDialog).text(i18n.getMessage('motorsDirectionAssistantHelp'));
+                    });
+                }
+            },
+        });
+        const list = $('.motorDirectionList', directionDialog).empty();
+        for (let i = 0; i < count; i++) {
+            const dir = MotorLayout.direction(self.savedMixer, i, self.savedReverseMotorDir);
+            const row = $('<tr></tr>');
+            row.append($('<td></td>').text(i18n.getMessage('motorsDirectionAssistantMotor', [i + 1])));
+            row.append($('<td></td>').text(dir ? i18n.getMessage(dir === 'cw' ? 'motorsAssistantCw' : 'motorsAssistantCcw') : '-'));
+            const spin = $('<a href="#" class="assistantSpin"></a>').text(i18n.getMessage('motorsDirectionAssistantSpin'));
+            spin.click(function (e) {
+                e.preventDefault();
+                directionDialog.find('.assistantMotor[data-index="' + i + '"]').click();
+            });
+            row.append($('<td class="default_btn"></td>').append(spin));
+            const flip = $('<input type="checkbox" class="togglesmall"/>').prop('checked', toFlip[i] === true);
+            flip.change(function () {
+                toFlip[i] = $(this).is(':checked');
+                $('.assistantApply', directionDialog).toggleClass('disabled', toFlip.indexOf(true) < 0);
+            });
+            row.append($('<td></td>').append($('<label></label>').append(flip).append($('<span></span>').text(' ' + i18n.getMessage('motorsDirectionAssistantWrong')))));
+            list.append(row);
+        }
+    }
+
+    $('#motorDirectionAssistant').click(function (e) {
+        e.preventDefault();
+        if ($(this).hasClass('disabled')) {
+            return;
+        }
+        toFlip = [];
+        openDialog(directionDialog);
+        $('a', directionDialog).removeClass('disabled');
+        $('.assistantApply', directionDialog).addClass('disabled');
+        $('.motorAssistantStatus', directionDialog).text(i18n.getMessage('motorsDirectionAssistantHelp'));
+        directionDraw();
+    });
+
+    $('.assistantCancel', directionDialog).click(function (e) {
+        e.preventDefault();
+        closeDialog(directionDialog);
+    });
+
+    $('.assistantApply', directionDialog).click(function (e) {
+        e.preventDefault();
+        if ($(this).hasClass('disabled')) {
+            return;
+        }
+        const motors = [];
+        toFlip.forEach(function (flip, i) {
+            if (flip) {
+                motors.push(i);
+            }
+        });
+        const storageKey = 'motors_esc_direction_' + (CONFIG.name || CONFIG.boardIdentifier || 'fc');
+
+        ConfigStorage.get(storageKey, function (result) {
+            const remembered = (result && result[storageKey]) || {};
+            const targets = {};
+            runCli(directionDialog, function (session, proceed) {
+                const commands = [];
+                // Read each ESC's stored direction when ESC telemetry can answer (BLHeli_32,
+                // KISS); otherwise fall back to the direction this assistant last set, and
+                // assume 'normal' the first time. A wrong guess leaves the motor unchanged, and
+                // a second pass flips it.
+                function readNext(k) {
+                    if (k >= motors.length) {
+                        proceed(commands);
+                        return;
+                    }
+                    const motor = motors[k];
+                    const useInfo = FEATURE_CONFIG.features.isEnabled('ESC_SENSOR');
+                    const decide = function (known) {
+                        const currentDir = known || remembered[motor] || 'normal';
+                        const target = currentDir === 'reversed' ? 'normal' : 'reversed';
+                        targets[motor] = target;
+                        commands.push('dshotprog ' + motor + ' ' + (target === 'reversed' ? 8 : 7));
+                        commands.push('dshotprog ' + motor + ' 12');
+                        readNext(k + 1);
+                    };
+                    if (useInfo) {
+                        session.command('dshotprog ' + motor + ' 6', 3000, function (ok, reply) {
+                            decide(ok ? MotorLayout.parseEscDirection(reply) : null);
+                        });
+                    } else {
+                        decide(null);
+                    }
+                }
+                readNext(0);
+            }, false, function () {
+                // remember what each ESC was set to, only once the FC accepted the commands
+                const update = {};
+                update[storageKey] = Object.assign({}, remembered, targets);
+                ConfigStorage.set(update);
+            });
+        });
+    });
 };

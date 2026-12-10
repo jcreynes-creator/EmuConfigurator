@@ -534,3 +534,27 @@ button {
     height: calc(100% - 30px);
   }
 }
+
+/* HD canvas over MSP DisplayPort (DJI O3/O4) */
+.tab-osd .canvas-container .canvas-row {
+    display: block;
+    margin: 4px 0;
+}
+
+.tab-osd .canvas-container select.canvas-device {
+    width: 150px;
+}
+
+.tab-osd .canvas-container input.canvas-cols,
+.tab-osd .canvas-container input.canvas-rows {
+    width: 60px;
+}
+
+.tab-osd .canvas-container .canvas-preset {
+    float: none;
+    margin: 6px 0;
+}
+
+.tab-osd .canvas-container .canvas-reboot {
+    font-style: italic;
+}

@@ -129,6 +129,12 @@ TABS.onboard_logging.initialize = function (callback) {
             populateDevices(deviceSelect);
             populateDebugModes(debugModeSelect);
 
+            // which field groups are logged (API 1.55.5)
+            $('.blackboxFields').toggle(BLACKBOX.supported && BLACKBOX.fieldsSupported);
+            if (BLACKBOX.fieldsSupported) {
+                BlackboxFields.render($('.blackboxFieldsList'), BLACKBOX);
+            }
+
             deviceSelect.change(function() {
                 if ($(this).val() === "0") {
                     $("div.blackboxRate").hide();

@@ -307,6 +307,8 @@ OSD.getCurrentPreviewProfile = function() {
 // parsed fc output and output to fc, used by to OSD.msp.encode
 OSD.initData = function () {
     OSD.data = {
+        // MSP_OSD_CANVAS, API 1.55.2
+        canvas: { supported: false, cols: 53, rows: 20, device: 0, dirty: false },
         video_system: null,
         unit_mode: null,
         alarms: [],
@@ -444,6 +446,16 @@ OSD.constants = {
         NTSC: 390,
         HD: 900
     },
+    // HD grid without the MSP DisplayPort canvas (HDZero)
+    HDZERO_COLS: 50,
+    HDZERO_LINES: 18,
+    // osd_displayport_device
+    DISPLAYPORT_DEVICES: ['AUTO', 'MAX7456', 'MSP'],
+    DISPLAYPORT_DEVICE_MSP: 2,
+    CANVAS_COLS_MIN: 30,
+    CANVAS_COLS_MAX: 63,
+    CANVAS_ROWS_MIN: 13,
+    CANVAS_ROWS_MAX: 31,
     UNIT_TYPES: [
         'IMPERIAL',
         'METRIC'
@@ -1704,7 +1716,24 @@ OSD.chooseFields = function () {
     ];
 };
 
+// The HD grid is the MSP DisplayPort canvas (DJI O3/O4: 53x20) when the FC sends the OSD to
+// MSP DisplayPort, and the HDZero grid (50x18) otherwise. Every user of VIDEO_COLS.HD and
+// VIDEO_LINES.HD follows it.
+OSD.canvasActive = function () {
+    const canvas = OSD.data.canvas;
+    return !!canvas && canvas.supported && canvas.device === OSD.constants.DISPLAYPORT_DEVICE_MSP;
+};
+
+OSD.applyHdGrid = function () {
+    const cols = OSD.canvasActive() ? OSD.data.canvas.cols : OSD.constants.HDZERO_COLS;
+    const rows = OSD.canvasActive() ? OSD.data.canvas.rows : OSD.constants.HDZERO_LINES;
+    OSD.constants.VIDEO_COLS.HD = cols;
+    OSD.constants.VIDEO_LINES.HD = rows;
+    OSD.constants.VIDEO_BUFFER_CHARS.HD = cols * rows;
+};
+
 OSD.updateDisplaySize = function () {
+    OSD.applyHdGrid();
     var video_type = OSD.constants.VIDEO_TYPES[OSD.data.video_system];
     if (video_type === 'AUTO') {
         video_type = 'PAL';
@@ -1714,6 +1743,14 @@ OSD.updateDisplaySize = function () {
     $('.third_center').toggleClass('preview_hd', video_type === 'HD');
     $('.preview').toggleClass('preview_hd', video_type === 'HD');
     $('.third_right').toggleClass('preview_hd_side', video_type === 'HD');
+    // 12 px per character: 50 columns = 600 px (the .preview_hd width)
+    $('.tab-osd .third_center, .tab-osd .preview').each(function () {
+        if (video_type === 'HD') {
+            this.style.setProperty('width', (OSD.constants.VIDEO_COLS.HD * 12) + 'px', 'important');
+        } else {
+            this.style.removeProperty('width');
+        }
+    });
 
     // compute the size
     OSD.data.display_size = {
@@ -1743,6 +1780,26 @@ OSD.drawByOrder = function (selectedPosition, field, charCode, x, y) {
 }
 
 OSD.msp = {
+    // MSP_OSD_CANVAS: u8 cols, u8 rows, u8 osd_displayport_device
+    decodeCanvas: function (payload) {
+        const view = payload.data;
+        const canvas = OSD.data.canvas;
+        canvas.supported = false;
+        if (!view || view.byteLength < 3) {
+            return;
+        }
+        canvas.cols = view.readU8();
+        canvas.rows = view.readU8();
+        canvas.device = view.readU8();
+        canvas.supported = true;
+    },
+
+    // MSP_SET_OSD_CANVAS with the device byte: the FC stores it without rebooting
+    encodeCanvas: function () {
+        const canvas = OSD.data.canvas;
+        return [canvas.cols, canvas.rows, canvas.device];
+    },
+
     /**
     * Note, unsigned 16 bit int for position ispacked:
     * 0: unused
@@ -2256,9 +2313,75 @@ TABS.osd.initialize = function (callback) {
         }
 
         // 2 way binding... sorta
+        // Canvas first, so that the HD grid size is known before the layout is drawn.
+        // Firmware without it, or an "unsupported" reply, keeps the HDZero grid.
+        function loadCanvas() {
+            if (!semver.gte(CONFIG.apiVersion, OSD_CANVAS_API_VERSION)) {
+                OSD.data.canvas.supported = false;
+                return Promise.resolve();
+            }
+            return MSP.promise(MSPCodes.MSP_OSD_CANVAS)
+                .then(function (info) {
+                    OSD.msp.decodeCanvas(info);
+                })
+                .catch(function () {
+                    OSD.data.canvas.supported = false;
+                });
+        }
+
+        function updateCanvasView() {
+            const canvas = OSD.data.canvas;
+            $('.canvas-container').toggle(canvas.supported);
+            if (!canvas.supported) {
+                return;
+            }
+            $('select.canvas-device').val(canvas.device);
+            $('input.canvas-cols').val(canvas.cols);
+            $('input.canvas-rows').val(canvas.rows);
+            const hd = OSD.constants.VIDEO_TYPES[OSD.data.video_system] === 'HD';
+            $('.canvas-needs-hd').toggle(canvas.device === OSD.constants.DISPLAYPORT_DEVICE_MSP && !hd);
+            $('.canvas-reboot').toggle(canvas.dirty);
+        }
+
+        function sendCanvas() {
+            const canvas = OSD.data.canvas;
+            const clamp = function (value, min, max, fallback) {
+                return isNaN(value) ? fallback : Math.min(max, Math.max(min, value));
+            };
+            canvas.device = parseInt($('select.canvas-device').val());
+            canvas.cols = clamp(parseInt($('input.canvas-cols').val()), OSD.constants.CANVAS_COLS_MIN, OSD.constants.CANVAS_COLS_MAX, canvas.cols);
+            canvas.rows = clamp(parseInt($('input.canvas-rows').val()), OSD.constants.CANVAS_ROWS_MIN, OSD.constants.CANVAS_ROWS_MAX, canvas.rows);
+            canvas.dirty = true;
+            MSP.promise(MSPCodes.MSP_SET_OSD_CANVAS, OSD.msp.encodeCanvas())
+                .then(function () {
+                    updateOsdView();
+                });
+        }
+
+        $('select.canvas-device, input.canvas-cols, input.canvas-rows').change(sendCanvas);
+        $('a.canvas-preset-dji').click(function (e) {
+            e.preventDefault();
+            $('select.canvas-device').val(OSD.constants.DISPLAYPORT_DEVICE_MSP);
+            $('input.canvas-cols').val(53);
+            $('input.canvas-rows').val(20);
+            sendCanvas();
+            // the canvas only applies with the HD video format
+            const hdIndex = OSD.constants.VIDEO_TYPES.indexOf('HD');
+            if (OSD.data.video_system !== hdIndex) {
+                OSD.data.video_system = hdIndex;
+                MSP.promise(MSPCodes.MSP_SET_OSD_CONFIG, OSD.msp.encodeOther())
+                    .then(function () {
+                        updateOsdView();
+                    });
+            }
+        });
+
         function updateOsdView() {
             // ask for the OSD config data
-            MSP.promise(MSPCodes.MSP_OSD_CONFIG)
+            loadCanvas()
+                .then(function () {
+                    return MSP.promise(MSPCodes.MSP_OSD_CONFIG);
+                })
                 .then(function (info) {
 
                     OSD.chooseFields();
@@ -2270,6 +2393,8 @@ TABS.osd.initialize = function (callback) {
                         return;
                     }
                     $('.supported').fadeIn();
+
+                    updateCanvasView();
 
                     // video mode
                     var $videoTypes = $('.video-types').empty();
@@ -2491,6 +2616,10 @@ TABS.osd.initialize = function (callback) {
 
                     if (!OSD.data.state.haveMax7456Video) {
                         $('.requires-max7456').hide();
+                        // digital-only boards (no analog chip) still pick the video format for the canvas
+                        if (OSD.data.canvas.supported) {
+                            $('.videomode-container').show();
+                        }
                     }
 
                     if (!OSD.data.state.haveOsdFeature) {
@@ -2821,6 +2950,13 @@ TABS.osd.initialize = function (callback) {
             MSP.promise(MSPCodes.MSP_EEPROM_WRITE)
                 .then(function () {
                     MSP.endProtectedSave(protectedSaveToken);
+                    // the OSD device and canvas size are read at boot
+                    if (OSD.data.canvas.dirty) {
+                        OSD.data.canvas.dirty = false;
+                        GUI.log(i18n.getMessage('deviceRebooting'));
+                        MSP.send_message(MSPCodes.MSP_SET_REBOOT, false, false);
+                        reinitialiseConnection(TABS.osd);
+                    }
                 })
                 .catch(function (error) {
                     MSP.endProtectedSave(protectedSaveToken);

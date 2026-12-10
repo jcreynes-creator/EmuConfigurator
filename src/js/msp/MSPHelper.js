@@ -356,6 +356,83 @@ MspHelper.prototype.process_data = function(dataHandler) {
                 COMPASS_CONFIG.mag_declination = data.read16() / 100; // -18000-18000
                 break;
 
+            // MSP API 1.55.1: DShot bidirectional telemetry and RPM filter
+            case MSPCodes.MSP_RPM_FILTER_CONFIG:
+                if (data.byteLength < 10) {
+                    RPM_FILTER_CONFIG.supported = false;
+                    break;
+                }
+                RPM_FILTER_CONFIG.supported = true;
+                RPM_FILTER_CONFIG.dshot_bidir = data.readU8();
+                RPM_FILTER_CONFIG.motor_poles = data.readU8();
+                RPM_FILTER_CONFIG.harmonics = data.readU8();
+                RPM_FILTER_CONFIG.notch_min_hz = data.readU8();
+                RPM_FILTER_CONFIG.notch_q = data.readU16();
+                RPM_FILTER_CONFIG.lpf_hz = data.readU16();
+                RPM_FILTER_CONFIG.bidir_active = data.readU8();
+                RPM_FILTER_CONFIG.filter_active = data.readU8();
+                break;
+
+            case MSPCodes.MSP_SET_RPM_FILTER_CONFIG:
+                console.log('RPM filter config set');
+                break;
+
+            // MSP API 1.55.4: 19 bytes, see FeedforwardIdle.FIELDS (u16 x3, u8 x15, u8 flags)
+            case MSPCodes.MSP_FEEDFORWARD_IDLE:
+                if (data.byteLength < 19) {
+                    FEEDFORWARD_IDLE.supported = false;
+                    break;
+                }
+                FEEDFORWARD_IDLE.f_roll = data.readU16();
+                FEEDFORWARD_IDLE.f_pitch = data.readU16();
+                FEEDFORWARD_IDLE.f_yaw = data.readU16();
+                FEEDFORWARD_IDLE.transition = data.readU8();
+                FEEDFORWARD_IDLE.averaging = data.readU8();
+                FEEDFORWARD_IDLE.smooth_factor = data.readU8();
+                FEEDFORWARD_IDLE.jitter_factor = data.readU8();
+                FEEDFORWARD_IDLE.boost = data.readU8();
+                FEEDFORWARD_IDLE.max_rate_limit = data.readU8();
+                FEEDFORWARD_IDLE.dyn_idle_min_rpm = data.readU8();
+                FEEDFORWARD_IDLE.dyn_idle_p_gain = data.readU8();
+                FEEDFORWARD_IDLE.dyn_idle_i_gain = data.readU8();
+                FEEDFORWARD_IDLE.dyn_idle_d_gain = data.readU8();
+                FEEDFORWARD_IDLE.dyn_idle_max_increase = data.readU8();
+                FEEDFORWARD_IDLE.dyn_idle_start_increase = data.readU8();
+                FEEDFORWARD_IDLE.flags = data.readU8();
+                FEEDFORWARD_IDLE.supported = true;
+                break;
+
+            case MSPCodes.MSP_SET_FEEDFORWARD_IDLE:
+                console.log('Feedforward and dynamic idle set');
+                break;
+
+            // MSP API 1.55.3: u8 count, then count x u8 gyroSensor_e, gyro 1 first
+            case MSPCodes.MSP_GYRO_HARDWARE: {
+                GYRO_HARDWARE = [];
+                const gyroCount = data.byteLength > 0 ? data.readU8() : 0;
+                for (let i = 0; i < gyroCount && data.offset < data.byteLength; i++) {
+                    GYRO_HARDWARE.push(data.readU8());
+                }
+                break;
+            }
+
+            case MSPCodes.MSP_MOTOR_TELEMETRY: {
+                // Betaflight layout: count, then per motor u32 rpm, u16 invalid (1/100 %),
+                // u8 temperature, u16 voltage, u16 current, u16 consumption
+                const motorCount = data.readU8();
+                MOTOR_TELEMETRY_DATA.rpm = [];
+                MOTOR_TELEMETRY_DATA.invalidPercent = [];
+                for (let i = 0; i < motorCount; i++) {
+                    MOTOR_TELEMETRY_DATA.rpm.push(data.readU32());
+                    MOTOR_TELEMETRY_DATA.invalidPercent.push(data.readU16() / 100);
+                    data.readU8();
+                    data.readU16();
+                    data.readU16();
+                    data.readU16();
+                }
+                break;
+            }
+
             case MSPCodes.MSP_GPS_CONFIG:
                 GPS_CONFIG.provider = data.readU8();
                 GPS_CONFIG.ublox_sbas = data.readU8();
@@ -790,6 +867,14 @@ MspHelper.prototype.process_data = function(dataHandler) {
                     RX_CONFIG.sbus_baud_fast = data.readU8();
                 }
                 //end MSP 1.51
+                if (semver.gte(CONFIG.apiVersion, RC_SMOOTHING_BF_API_VERSION) && data.byteLength - data.offset >= 6) {
+                    RX_CONFIG.usbType = data.readU8();
+                    RX_CONFIG.rcSmoothingAutoFactor = data.readU8();
+                    RX_CONFIG.rcSmoothingAutoFactorThrottle = data.readU8();
+                    RX_CONFIG.rcSmoothingSetpointCutoff = data.readU8();
+                    RX_CONFIG.rcSmoothingThrottleCutoff = data.readU8();
+                    RX_CONFIG.rcSmoothingFeedforwardCutoff = data.readU8();
+                }
                 break;
 
             case MSPCodes.MSP_FAILSAFE_CONFIG:
@@ -828,6 +913,19 @@ MspHelper.prototype.process_data = function(dataHandler) {
                     PID_ADVANCED_CONFIG.motorPoleCount = data.readU8();
                 }
                 //End MSP 1.54
+                // EmuFlight appends motor PWM inversion and the gyro block (gyro_to_use ...).
+                // Detected by payload length, since the API version does not tell.
+                PID_ADVANCED_CONFIG.gyroToUseSupported = false;
+                if (semver.gte(CONFIG.apiVersion, "1.54.0") && data.byteLength - data.offset >= 9) {
+                    PID_ADVANCED_CONFIG.motorPwmInversion = data.readU8();
+                    PID_ADVANCED_CONFIG.gyroToUse = data.readU8();
+                    PID_ADVANCED_CONFIG.gyroHighFsr = data.readU8();
+                    PID_ADVANCED_CONFIG.gyroMovementCalibThreshold = data.readU8();
+                    PID_ADVANCED_CONFIG.gyroCalibDuration = data.readU16();
+                    PID_ADVANCED_CONFIG.gyroOffsetYaw = data.readU16();
+                    PID_ADVANCED_CONFIG.gyroCheckOverflow = data.readU8();
+                    PID_ADVANCED_CONFIG.gyroToUseSupported = true;
+                }
                 break;
             }
 
@@ -1197,6 +1295,12 @@ MspHelper.prototype.process_data = function(dataHandler) {
                 BLACKBOX.blackboxRateNum = data.readU8();
                 BLACKBOX.blackboxRateDenom = data.readU8();
                 BLACKBOX.blackboxPDenom = data.readU16();
+                BLACKBOX.fieldsSupported = false;
+                if (semver.gte(CONFIG.apiVersion, BLACKBOX_FIELDS_API_VERSION) && data.byteLength - data.offset >= 5) {
+                    BLACKBOX.sampleRate = data.readU8();
+                    BLACKBOX.fieldsDisabledMask = data.readU32();
+                    BLACKBOX.fieldsSupported = true;
+                }
                 break;
 
             case MSPCodes.MSP_SET_BLACKBOX_CONFIG:
@@ -1369,6 +1473,16 @@ MspHelper.prototype.process_data = function(dataHandler) {
             case MSPCodes.MSP_SET_REBOOT:
                 TABS.onboard_logging.mscRebootFailedCallback();
                 break;
+            case MSPCodes.MSP_RPM_FILTER_CONFIG:
+                // firmware without DShot telemetry support (non-H7 targets)
+                RPM_FILTER_CONFIG.supported = false;
+                break;
+            case MSPCodes.MSP_GYRO_HARDWARE:
+                GYRO_HARDWARE = [];
+                break;
+            case MSPCodes.MSP_FEEDFORWARD_IDLE:
+                FEEDFORWARD_IDLE.supported = false;
+                break;
             }
         }
     }
@@ -1407,6 +1521,33 @@ MspHelper.prototype.crunch = function(code) {
     console.log("Writing MSP...")
 
     switch (code) {
+
+        case MSPCodes.MSP_SET_FEEDFORWARD_IDLE:
+            buffer.push16(FEEDFORWARD_IDLE.f_roll)
+                .push16(FEEDFORWARD_IDLE.f_pitch)
+                .push16(FEEDFORWARD_IDLE.f_yaw)
+                .push8(FEEDFORWARD_IDLE.transition)
+                .push8(FEEDFORWARD_IDLE.averaging)
+                .push8(FEEDFORWARD_IDLE.smooth_factor)
+                .push8(FEEDFORWARD_IDLE.jitter_factor)
+                .push8(FEEDFORWARD_IDLE.boost)
+                .push8(FEEDFORWARD_IDLE.max_rate_limit)
+                .push8(FEEDFORWARD_IDLE.dyn_idle_min_rpm)
+                .push8(FEEDFORWARD_IDLE.dyn_idle_p_gain)
+                .push8(FEEDFORWARD_IDLE.dyn_idle_i_gain)
+                .push8(FEEDFORWARD_IDLE.dyn_idle_d_gain)
+                .push8(FEEDFORWARD_IDLE.dyn_idle_max_increase)
+                .push8(FEEDFORWARD_IDLE.dyn_idle_start_increase);
+            break;
+
+        case MSPCodes.MSP_SET_RPM_FILTER_CONFIG:
+            buffer.push8(RPM_FILTER_CONFIG.dshot_bidir)
+                .push8(RPM_FILTER_CONFIG.motor_poles)
+                .push8(RPM_FILTER_CONFIG.harmonics)
+                .push8(RPM_FILTER_CONFIG.notch_min_hz)
+                .push16(RPM_FILTER_CONFIG.notch_q)
+                .push16(RPM_FILTER_CONFIG.lpf_hz);
+            break;
 
         case MSPCodes.MSP_SET_FEATURE_CONFIG:
             var featureMask = FEATURE_CONFIG.features.getMask();
@@ -1614,6 +1755,15 @@ MspHelper.prototype.crunch = function(code) {
                 buffer.push8(RX_CONFIG.sbus_baud_fast);
             }
             //end MSP 1.51
+            if (semver.gte(CONFIG.apiVersion, RC_SMOOTHING_BF_API_VERSION)) {
+                // usb type is sent back unchanged: the Betaflight smoothing bytes follow it
+                buffer.push8(RX_CONFIG.usbType)
+                      .push8(RX_CONFIG.rcSmoothingAutoFactor)
+                      .push8(RX_CONFIG.rcSmoothingAutoFactorThrottle)
+                      .push8(RX_CONFIG.rcSmoothingSetpointCutoff)
+                      .push8(RX_CONFIG.rcSmoothingThrottleCutoff)
+                      .push8(RX_CONFIG.rcSmoothingFeedforwardCutoff);
+            }
             break;
 
         case MSPCodes.MSP_SET_FAILSAFE_CONFIG:
@@ -1682,6 +1832,16 @@ MspHelper.prototype.crunch = function(code) {
                 buffer.push8(PID_ADVANCED_CONFIG.motorPoleCount);
             }
             //End MSP 1.54
+            // Sent back only if the FC sent it: the other fields of the block are echoed unchanged
+            if (semver.gte(CONFIG.apiVersion, "1.54.0") && PID_ADVANCED_CONFIG.gyroToUseSupported) {
+                buffer.push8(PID_ADVANCED_CONFIG.motorPwmInversion)
+                      .push8(PID_ADVANCED_CONFIG.gyroToUse)
+                      .push8(PID_ADVANCED_CONFIG.gyroHighFsr)
+                      .push8(PID_ADVANCED_CONFIG.gyroMovementCalibThreshold)
+                      .push16(PID_ADVANCED_CONFIG.gyroCalibDuration)
+                      .push16(PID_ADVANCED_CONFIG.gyroOffsetYaw)
+                      .push8(PID_ADVANCED_CONFIG.gyroCheckOverflow);
+            }
             break;
         }
 
@@ -1948,6 +2108,10 @@ MspHelper.prototype.crunch = function(code) {
                   .push8(BLACKBOX.blackboxRateNum)
                   .push8(BLACKBOX.blackboxRateDenom);
             buffer.push16(BLACKBOX.blackboxPDenom);
+            if (BLACKBOX.fieldsSupported) {
+                buffer.push8(BLACKBOX.sampleRate)
+                      .push32(BLACKBOX.fieldsDisabledMask);
+            }
             break;
 
         case MSPCodes.MSP_COPY_PROFILE:

@@ -20,6 +20,10 @@ const WIRE = {
         deadband: [...U8, 1], yaw_deadband: [...U8, 1], '3ddeadbandthrottle': [...U16, 1],
         'rcSmoothingInputHz-number': [...U8, 1], 'rcSmoothingDerivativeCutoff-number': [...U8, 1],
         'rcInterpolationInterval-number': [...U8, 1],
+        // Betaflight RC smoothing, API 1.55.5
+        'rcSmoothingAutoFactor-number': [...U8, 1], 'rcSmoothingAutoFactorThrottle-number': [...U8, 1],
+        'rcSmoothingSetpointCutoff-number': [...U8, 1], 'rcSmoothingThrottleCutoff-number': [...U8, 1],
+        'rcSmoothingFeedforwardCutoff-number': [...U8, 1],
     },
     power: {
         mincellvoltage: [...U8, 10], maxcellvoltage: [...U8, 10], warningcellvoltage: [...U8, 10],

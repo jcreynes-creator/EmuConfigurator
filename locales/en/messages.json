@@ -1281,7 +1281,7 @@
         "message": "MSP Display Port"
     },
     "osdSetupVideoFormatOptionHd": {
-        "message": "HD"
+        "message": "HD (HDZero, DJI O3/O4)"
     },
     "pidTuningProfileOption": {
         "message": "Profile $1"
@@ -2160,7 +2160,7 @@
         "message": "<strong>I understand the risks</strong>, the propellers are removed - enable motor control and arming, and disable Runaway Takeoff Prevention."
     },
     "motorConfigNotice": {
-        "message": "ESC/Motor Features are on the Configuration tab."
+        "message": "Mixer, ESC/Motor Features and 3D are set on this tab. Save them with the button at the bottom."
     },
     "motorPoleCount": {
         "message": "Motor Poles"
@@ -4407,21 +4407,21 @@
         "message": "Value in dBm of the RSSI signal if available"
     },
     "osdTextElementCrsfSnrValue": {
-        "message": "CRSF SNR",
+        "message": "SNR",
         "description": "One of the elements of the OSD"
     },
     "osdDescElementCrsfSnrValue": {
         "message": "Signal-to-noise ratio as reported by CRSF telemetry"
     },
     "osdTextElementCrsfTxPower": {
-        "message": "CRSF TX Power",
+        "message": "TX Power",
         "description": "One of the elements of the OSD"
     },
     "osdDescElementCrsfTxPower": {
         "message": "TX power as reported by CRSF telemetry"
     },
     "osdTextElementCrsfRssiValue": {
-        "message": "CRSF RSSI dBm",
+        "message": "RSSI dBm",
         "description": "One of the elements of the OSD"
     },
     "osdDescElementCrsfRssiValue": {
@@ -5394,5 +5394,500 @@
     },
     "vtxTableBandCol": {
         "message": "Bands"
+    },
+    "motorsButtonSave": {
+        "message": "Save and Reboot"
+    },
+    "motorsAssistantsNote": {
+        "message": "Assistants to match the motor order and spin direction to the mixer, without the CLI."
+    },
+    "motorsAssistantsSaveFirst": {
+        "message": "Save the mixer change first, then use the assistants."
+    },
+    "motorsAssistantsUnsupportedMixer": {
+        "message": "The assistants need a multirotor mixer with a fixed motor layout."
+    },
+    "motorsAssistantsDirectionNeedsDshot": {
+        "message": "The motor direction assistant needs a DShot ESC protocol."
+    },
+    "motorsOrderAssistantButton": {
+        "message": "Motor order"
+    },
+    "motorsDirectionAssistantButton": {
+        "message": "Motor direction"
+    },
+    "motorsOrderAssistantTitle": {
+        "message": "Motor order assistant"
+    },
+    "motorsDirectionAssistantTitle": {
+        "message": "Motor direction assistant"
+    },
+    "motorsAssistantSafety": {
+        "message": "<strong>Remove all propellers</strong> and connect the battery. The motors will spin one at a time, slowly, for two seconds."
+    },
+    "motorsAssistantPropsRemoved": {
+        "message": "The propellers are removed"
+    },
+    "motorsAssistantConfirmProps": {
+        "message": "Confirm first that the propellers are removed."
+    },
+    "motorsAssistantFront": {
+        "message": "FRONT"
+    },
+    "motorsAssistantStart": {
+        "message": "Start"
+    },
+    "motorsAssistantSpinAgain": {
+        "message": "Spin again"
+    },
+    "motorsAssistantRestart": {
+        "message": "Restart"
+    },
+    "motorsAssistantCancel": {
+        "message": "Cancel"
+    },
+    "motorsOrderAssistantApply": {
+        "message": "Apply and reboot"
+    },
+    "motorsOrderAssistantHelp": {
+        "message": "Press Start. Each output spins in turn: click the motor that spins on the drawing."
+    },
+    "motorsOrderAssistantStep": {
+        "message": "Output $1 of $2 is spinning: click the motor that spins."
+    },
+    "motorsOrderAssistantDone": {
+        "message": "All motors are placed. Apply to save the new motor order."
+    },
+    "motorsDirectionAssistantHelp": {
+        "message": "Click a motor or Spin to test it. Tick the motors that spin the wrong way, then apply."
+    },
+    "motorsDirectionAssistantSpinning": {
+        "message": "Motor $1 is spinning: compare with the arrow."
+    },
+    "motorsDirectionAssistantMotor": {
+        "message": "Motor $1"
+    },
+    "motorsDirectionAssistantSpin": {
+        "message": "Spin"
+    },
+    "motorsDirectionAssistantWrong": {
+        "message": "Wrong way"
+    },
+    "motorsDirectionAssistantApply": {
+        "message": "Reverse and reboot"
+    },
+    "motorsAssistantCw": {
+        "message": "clockwise"
+    },
+    "motorsAssistantCcw": {
+        "message": "counter-clockwise"
+    },
+    "motorsAssistantApplying": {
+        "message": "Applying, the flight controller will reboot..."
+    },
+    "motorsAssistantApplied": {
+        "message": "Motor assistant: the change was sent to the flight controller."
+    },
+    "motorsAssistantCliFailed": {
+        "message": "Motor assistant: the flight controller did not accept the change. Nothing was saved."
+    },
+    "tuningSlidersPidTitle": {
+        "message": "PID sliders"
+    },
+    "tuningSlidersPidTitleNote": {
+        "message": "The sliders scale the P, I and D values shown when they were turned on. 1.00 keeps them unchanged. Save with the Save button."
+    },
+    "tuningSlidersFilterTitle": {
+        "message": "Filter sliders"
+    },
+    "tuningSlidersFilterTitleNote": {
+        "message": "The sliders move the gyro and D-term lowpass cutoffs. Higher means less filtering and less delay, lower means more filtering. Save with the Save button."
+    },
+    "tuningSlidersEnable": {
+        "message": "Use the sliders (the values they drive become read-only)"
+    },
+    "tuningSlidersReset": {
+        "message": "Reset sliders to 1.00"
+    },
+    "tuningSlidersWarning": {
+        "message": "Some sliders are far from 1.00: check motor temperatures and the craft's behaviour carefully after each change."
+    },
+    "tuningSlider_master": {
+        "message": "Master multiplier"
+    },
+    "tuningSlider_masterHelp": {
+        "message": "Scales P, I and D on all axes together."
+    },
+    "tuningSlider_tracking": {
+        "message": "Tracking (P and I)"
+    },
+    "tuningSlider_trackingHelp": {
+        "message": "Raises P and I: the craft follows the sticks more tightly. Too high gives fast oscillations."
+    },
+    "tuningSlider_damping": {
+        "message": "Damping (D)"
+    },
+    "tuningSlider_dampingHelp": {
+        "message": "Raises D: less overshoot and bounce-back. Too high makes the motors hot and noisy."
+    },
+    "tuningSlider_driftWobble": {
+        "message": "Drift - Wobble (I)"
+    },
+    "tuningSlider_driftWobbleHelp": {
+        "message": "Raises I alone: holds the attitude better against wind and drift. Too high gives slow wobbles."
+    },
+    "tuningSlider_pitchTracking": {
+        "message": "Pitch tracking"
+    },
+    "tuningSlider_pitchTrackingHelp": {
+        "message": "P and I on pitch compared with roll."
+    },
+    "tuningSlider_pitchDamping": {
+        "message": "Pitch damping"
+    },
+    "tuningSlider_pitchDampingHelp": {
+        "message": "D on pitch compared with roll."
+    },
+    "tuningSlider_gyro": {
+        "message": "Gyro filter multiplier"
+    },
+    "tuningSlider_gyroHelp": {
+        "message": "Scales the gyro lowpass 1 and 2 cutoffs. A filter set to 0 (off) stays off."
+    },
+    "tuningSlider_dterm": {
+        "message": "D-term filter multiplier"
+    },
+    "tuningSlider_dtermHelp": {
+        "message": "Scales the D-term lowpass 1 and 2 cutoffs. A filter set to 0 (off) stays off."
+    },
+    "motorsRpmFilterTitle": {
+        "message": "Bidirectional DShot and RPM filter"
+    },
+    "motorsDshotBidir": {
+        "message": "Bidirectional DShot (RPM telemetry)"
+    },
+    "motorsDshotBidirHelp": {
+        "message": "The ESCs send the motor RPM back on the signal wire. The RPM filter uses it to place narrow notches on the motor noise. Needs ESC firmware with bidirectional DShot (BLHeli_32, Bluejay, AM32). Takes effect after the reboot."
+    },
+    "motorsDshotBidirProtocolWarning": {
+        "message": "Bidirectional DShot needs DSHOT150, DSHOT300 or DSHOT600."
+    },
+    "motorsRpmHarmonics": {
+        "message": "RPM filter harmonics"
+    },
+    "motorsRpmHarmonicsHelp": {
+        "message": "Number of motor harmonics filtered, from 0 to 3. 0 keeps the telemetry but turns the notches off. Each harmonic costs CPU time on the FC."
+    },
+    "motorsRpmNotchMin": {
+        "message": "RPM notch minimum frequency [Hz]"
+    },
+    "motorsRpmNotchMinHelp": {
+        "message": "The notches never go below this frequency, so that they stay away from the frequencies the PID controller works on."
+    },
+    "motorsRpmNotchQ": {
+        "message": "RPM notch Q"
+    },
+    "motorsRpmNotchQHelp": {
+        "message": "Width of each notch. A higher Q gives a narrower notch and less delay."
+    },
+    "motorsRpmLpf": {
+        "message": "RPM signal lowpass [Hz]"
+    },
+    "motorsRpmLpfHelp": {
+        "message": "Smooths the RPM readings before they move the notches."
+    },
+    "motorsRpmFilterStatusOff": {
+        "message": "Bidirectional DShot is off."
+    },
+    "motorsRpmFilterStatusBidirInactive": {
+        "message": "Bidirectional DShot is on in the settings but not running. Save and reboot, and check the ESC protocol."
+    },
+    "motorsRpmFilterStatusFilterInactive": {
+        "message": "Bidirectional DShot runs, but the RPM filter is off (harmonics at 0, or no valid telemetry)."
+    },
+    "motorsRpmFilterStatusActive": {
+        "message": "Bidirectional DShot and the RPM filter are running."
+    },
+    "motorsRpmTelemetryMotor": {
+        "message": "M$1: $2 rpm ($3 % errors)"
+    },
+    "configurationGyroSelectionTitle": {
+        "message": "Gyro"
+    },
+    "configurationGyroSelectionNote": {
+        "message": "For flight controllers with two gyros. On a board with one gyro, this setting has no effect."
+    },
+    "configurationGyroSelectionLabel": {
+        "message": "Gyro to use"
+    },
+    "configurationGyroSelectionFirst": {
+        "message": "First gyro"
+    },
+    "configurationGyroSelectionSecond": {
+        "message": "Second gyro"
+    },
+    "configurationGyroSelectionBoth": {
+        "message": "Both gyros"
+    },
+    "configurationGyroSelectionHelp": {
+        "message": "Takes effect after the reboot. Both gyros needs two gyros of the same model; otherwise the flight controller uses the first one. If the chosen gyro is missing, the flight controller has no gyro and cannot arm: select another one."
+    },
+    "firmwareFlasherOptionLabelBuildTypeCustom": {
+        "message": "Personal builds (bidirectional DShot)"
+    },
+    "osdSetupCanvasTitle": {
+        "message": "Digital OSD (DJI O3/O4)"
+    },
+    "osdSetupCanvasNote": {
+        "message": "For DJI O3/O4 and other MSP DisplayPort goggles: send the OSD to MSP DisplayPort and pick the HD video format. The grid size then follows the canvas below."
+    },
+    "osdSetupCanvasDevice": {
+        "message": "OSD output"
+    },
+    "osdSetupCanvasDeviceAuto": {
+        "message": "Auto"
+    },
+    "osdSetupCanvasDeviceMax7456": {
+        "message": "Analog OSD chip"
+    },
+    "osdSetupCanvasDeviceMsp": {
+        "message": "MSP DisplayPort"
+    },
+    "osdSetupCanvasCols": {
+        "message": "Columns (30-63)"
+    },
+    "osdSetupCanvasRows": {
+        "message": "Rows (13-31)"
+    },
+    "osdSetupCanvasPresetDji": {
+        "message": "DJI O3/O4 (53x20, HD)"
+    },
+    "osdSetupCanvasNeedsHd": {
+        "message": "Pick the HD video format, or the goggles get the 30x13 grid."
+    },
+    "osdSetupCanvasReboot": {
+        "message": "Save to apply: the flight controller reboots."
+    },
+    "ffiTitle": {
+        "message": "Feedforward and dynamic idle"
+    },
+    "ffiFeedforwardTitle": {
+        "message": "Feedforward"
+    },
+    "ffiFeedforwardNote": {
+        "message": "Pushes the motors from the stick movement, before an error builds up. 0 turns it off on that axis. Same settings as Betaflight 4.5."
+    },
+    "ffi_f_roll": {
+        "message": "Feedforward Roll"
+    },
+    "ffi_f_rollHelp": {
+        "message": "Feedforward gain on roll, 0 to 2000. 0 is off."
+    },
+    "ffi_f_pitch": {
+        "message": "Feedforward Pitch"
+    },
+    "ffi_f_pitchHelp": {
+        "message": "Feedforward gain on pitch, 0 to 2000. 0 is off."
+    },
+    "ffi_f_yaw": {
+        "message": "Feedforward Yaw"
+    },
+    "ffi_f_yawHelp": {
+        "message": "Feedforward gain on yaw, 0 to 2000. 0 is off."
+    },
+    "ffi_transition": {
+        "message": "Transition"
+    },
+    "ffi_transitionHelp": {
+        "message": "Lowers feedforward near the stick centre for smoother flight around centre. 0 keeps full feedforward everywhere, 1.00 ramps it up over the whole stick travel."
+    },
+    "ffi_averaging": {
+        "message": "Averaging"
+    },
+    "ffi_averagingOff": {
+        "message": "OFF"
+    },
+    "ffi_averagingHelp": {
+        "message": "Averages the stick steps over 2 to 4 RC frames. Helps with high RC rates or jittery links, at the cost of a little delay."
+    },
+    "ffi_smooth_factor": {
+        "message": "Smoothing"
+    },
+    "ffi_smooth_factorHelp": {
+        "message": "Smooths the feedforward signal (0 to 95). Higher is smoother and slower."
+    },
+    "ffi_jitter_factor": {
+        "message": "Jitter reduction"
+    },
+    "ffi_jitter_factorHelp": {
+        "message": "Lowers feedforward for small, slow stick movements, so that RC noise does not twitch the motors (0 to 20)."
+    },
+    "ffi_boost": {
+        "message": "Boost"
+    },
+    "ffi_boostHelp": {
+        "message": "Adds a share of the stick acceleration, to help the motors start moving faster (0 to 50)."
+    },
+    "ffi_max_rate_limit": {
+        "message": "Max rate limit"
+    },
+    "ffi_max_rate_limitHelp": {
+        "message": "Cuts feedforward as the stick nears full deflection, so that it does not overshoot the maximum rate (0 to 200 %)."
+    },
+    "ffiDynIdleTitle": {
+        "message": "Dynamic idle"
+    },
+    "ffiDynIdleNote": {
+        "message": "Keeps the motors above a minimum RPM, which helps prop wash and desyncs. Needs bidirectional DShot (Motors tab)."
+    },
+    "ffi_dyn_idle_min_rpm": {
+        "message": "Minimum RPM [x100]"
+    },
+    "ffi_dyn_idle_min_rpmHelp": {
+        "message": "Lowest motor speed in hundreds of RPM, 0 to 200. 0 turns dynamic idle off. Betaflight suggests around 20 to 40 for 5 inch quads."
+    },
+    "ffi_dyn_idle_p_gain": {
+        "message": "Dynamic idle P"
+    },
+    "ffi_dyn_idle_p_gainHelp": {
+        "message": "How hard the idle controller reacts to a motor below the minimum RPM (1 to 250)."
+    },
+    "ffi_dyn_idle_i_gain": {
+        "message": "Dynamic idle I"
+    },
+    "ffi_dyn_idle_i_gainHelp": {
+        "message": "Corrects a lasting gap to the minimum RPM (1 to 250)."
+    },
+    "ffi_dyn_idle_d_gain": {
+        "message": "Dynamic idle D"
+    },
+    "ffi_dyn_idle_d_gainHelp": {
+        "message": "Damps the idle controller (0 to 250)."
+    },
+    "ffi_dyn_idle_max_increase": {
+        "message": "Max throttle increase"
+    },
+    "ffi_dyn_idle_max_increaseHelp": {
+        "message": "Largest throttle the idle controller may add once airmode is active, in tenths of a percent (10 to 255: 1 % to 25.5 %)."
+    },
+    "ffi_dyn_idle_start_increase": {
+        "message": "Increase before airmode"
+    },
+    "ffi_dyn_idle_start_increaseHelp": {
+        "message": "Largest throttle the idle controller may add before airmode activates, in tenths of a percent (10 to 255)."
+    },
+    "ffi_dyn_idle_gain_mode": {
+        "message": "Dynamic idle gains"
+    },
+    "ffi_dyn_idle_gain_modeGlobal": {
+        "message": "Global"
+    },
+    "ffi_dyn_idle_gain_modeDetailed": {
+        "message": "Detailed (P, I, D)"
+    },
+    "ffi_dyn_idle_gain_modeHelp": {
+        "message": "Global sets P, I and D to one value. Detailed shows the three gains. The choice is kept by the configurator."
+    },
+    "ffi_dyn_idle_gain": {
+        "message": "Dynamic idle gain"
+    },
+    "ffi_dyn_idle_gainHelp": {
+        "message": "Written to P, I and D together (1 to 250). Betaflight's default is 50."
+    },
+    "ffi_dyn_idle_gainsDiffer": {
+        "message": "P, I and D differ on this profile. The value shown is P; changing it sets all three."
+    },
+    "motorsDigitalIdleReplacedByDynIdle": {
+        "message": "Replaced by dynamic idle (minimum $1 RPM): the flight controller ignores this value while bidirectional DShot and dynamic idle run."
+    },
+    "receiverRcSmoothingBetaflight": {
+        "message": "Betaflight"
+    },
+    "receiverRcSmoothingAutoFactor": {
+        "message": "Auto factor, roll/pitch/yaw"
+    },
+    "receiverRcSmoothingAutoFactorHelp": {
+        "message": "Betaflight smoothing: a higher value smooths more and adds delay. Default 30, range 0 to 250. It also sets the feedforward smoothing, whatever the smoothing type."
+    },
+    "receiverRcSmoothingAutoFactorThrottle": {
+        "message": "Auto factor, throttle"
+    },
+    "receiverRcSmoothingAutoFactorThrottleHelp": {
+        "message": "Betaflight smoothing of the throttle: a higher value smooths more. Default 30, range 0 to 250."
+    },
+    "receiverRcSmoothingSetpointCutoff": {
+        "message": "Setpoint cutoff [Hz]"
+    },
+    "receiverRcSmoothingSetpointCutoffHelp": {
+        "message": "Betaflight smoothing: fixed cutoff for roll, pitch and yaw. 0 means automatic, from the receiver rate and the auto factor."
+    },
+    "receiverRcSmoothingThrottleCutoff": {
+        "message": "Throttle cutoff [Hz]"
+    },
+    "receiverRcSmoothingThrottleCutoffHelp": {
+        "message": "Betaflight smoothing: fixed throttle cutoff. 0 means automatic, from the receiver rate and the throttle auto factor."
+    },
+    "receiverRcSmoothingFeedforwardCutoff": {
+        "message": "Feedforward cutoff [Hz]"
+    },
+    "receiverRcSmoothingFeedforwardCutoffHelp": {
+        "message": "Cutoff of the feedforward smoothing, whatever the smoothing type. 0 means automatic, from the receiver rate and the auto factor."
+    },
+    "blackboxFieldsTitle": {
+        "message": "Logged fields"
+    },
+    "blackboxFieldsHelp": {
+        "message": "Uncheck a group to leave it out of the log. Fewer fields make smaller logs and let you log at a higher rate. Changes are saved with the button below."
+    },
+    "blackboxField_PID": {
+        "message": "PID"
+    },
+    "blackboxField_RC_COMMANDS": {
+        "message": "RC commands"
+    },
+    "blackboxField_SETPOINT": {
+        "message": "Setpoint"
+    },
+    "blackboxField_BATTERY": {
+        "message": "Battery"
+    },
+    "blackboxField_MAG": {
+        "message": "Magnetometer"
+    },
+    "blackboxField_ALTITUDE": {
+        "message": "Altitude (baro, rangefinder)"
+    },
+    "blackboxField_RSSI": {
+        "message": "RSSI"
+    },
+    "blackboxField_GYRO": {
+        "message": "Gyro"
+    },
+    "blackboxField_ACC": {
+        "message": "Accelerometer"
+    },
+    "blackboxField_DEBUG": {
+        "message": "Debug"
+    },
+    "blackboxField_MOTOR": {
+        "message": "Motors"
+    },
+    "blackboxField_GPS": {
+        "message": "GPS"
+    },
+    "blackboxField_GYROUNFILT": {
+        "message": "Unfiltered gyro"
+    },
+    "blackboxField_RPM": {
+        "message": "Motor RPM (bidirectional DShot)"
+    },
+    "configurationGyroDetected": {
+        "message": "Detected gyro: $1"
+    },
+    "configurationGyroDetectedNumbered": {
+        "message": "Gyro $2: $1"
+    },
+    "configurationGyroDetectedUnknown": {
+        "message": "not detected"
     }
 }

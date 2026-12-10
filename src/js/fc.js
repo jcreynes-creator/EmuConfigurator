@@ -52,6 +52,19 @@ var GPS_CONFIG;
 var COMPASS_CONFIG;
 var RSSI_CONFIG;
 var MOTOR_3D_CONFIG;
+// MSP API version that adds DShot bidirectional telemetry and the RPM filter
+var RPM_FILTER_API_VERSION = '1.55.1';
+var OSD_CANVAS_API_VERSION = '1.55.2'; // HD OSD canvas over MSP DisplayPort (DJI O3/O4)
+var GYRO_HARDWARE_API_VERSION = '1.55.3'; // MSP_GYRO_HARDWARE: model of each gyro
+var GYRO_HARDWARE;
+var FEEDFORWARD_IDLE_API_VERSION = '1.55.4'; // feedforward and dynamic idle (Betaflight 4.5 port)
+var FEEDFORWARD_IDLE;
+// API 1.55.5: Betaflight RC smoothing (rc_smoothing_type 2), blackbox field selection, df_yaw removed
+var RC_SMOOTHING_BF_API_VERSION = '1.55.5';
+var BLACKBOX_FIELDS_API_VERSION = '1.55.5';
+var DIRECT_FEED_YAW_REMOVED_API_VERSION = '1.55.5';
+var RPM_FILTER_CONFIG;
+var MOTOR_TELEMETRY_DATA;
 var DATAFLASH;
 var SDCARD;
 var BLACKBOX;
@@ -309,6 +322,24 @@ var FC = {
             channel:                    0,
         };
 
+        // DShot bidirectional telemetry and RPM filter (MSP API 1.55.1, H7 firmware only)
+        RPM_FILTER_CONFIG = {
+            supported:                  false,
+            dshot_bidir:                0,
+            motor_poles:                14,
+            harmonics:                  3,
+            notch_min_hz:               100,
+            notch_q:                    500,
+            lpf_hz:                     150,
+            bidir_active:               0,
+            filter_active:              0,
+        };
+
+        MOTOR_TELEMETRY_DATA = {
+            rpm:                        [],
+            invalidPercent:             [],
+        };
+
         MOTOR_3D_CONFIG = {
             deadband3d_low:             0,
             deadband3d_high:            0,
@@ -337,6 +368,9 @@ var FC = {
             blackboxRateNum:            1,
             blackboxRateDenom:          1,
             blackboxPDenom:             0,
+            fieldsSupported:            false,
+            sampleRate:                 0,
+            fieldsDisabledMask:         0,
         };
 
         TRANSPONDER = {
@@ -351,6 +385,18 @@ var FC = {
             yaw_deadband:               0,
             alt_hold_deadband:          0,
             deadband3d_throttle:        0,
+        };
+
+        GYRO_HARDWARE = []; // gyroSensor_e per gyro, gyro 1 first (MSP_GYRO_HARDWARE)
+
+        // MSP_FEEDFORWARD_IDLE, current PID profile; defaults are Betaflight 4.5 with F at 0
+        FEEDFORWARD_IDLE = {
+            supported: false,
+            f_roll: 0, f_pitch: 0, f_yaw: 0,
+            transition: 0, averaging: 0, smooth_factor: 25, jitter_factor: 7, boost: 15, max_rate_limit: 90,
+            dyn_idle_min_rpm: 0, dyn_idle_p_gain: 50, dyn_idle_i_gain: 50, dyn_idle_d_gain: 50,
+            dyn_idle_max_increase: 150, dyn_idle_start_increase: 50,
+            flags: 0,
         };
 
         SENSOR_ALIGNMENT = {
@@ -378,6 +424,7 @@ var FC = {
             gyroCalibDuration:          0,
             gyroOffsetYaw:              0,
             gyroCheckOverflow:          0,
+            gyroToUseSupported:         false,
             debugMode:                  0,
             debugModeCount:             0,
         };
@@ -505,6 +552,12 @@ var FC = {
             rcSmoothingDerivativeCutoff:0,
             rcSmoothingInputType:       0,
             rcSmoothingDerivativeType:  0,
+            usbType:                    0,
+            rcSmoothingAutoFactor:      30,
+            rcSmoothingAutoFactorThrottle: 30,
+            rcSmoothingSetpointCutoff:  0,
+            rcSmoothingThrottleCutoff:  0,
+            rcSmoothingFeedforwardCutoff: 0,
         };
 
         FAILSAFE_CONFIG = {

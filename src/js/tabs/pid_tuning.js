@@ -63,6 +63,12 @@ TABS.pid_tuning.initialize = function(callback) {
     }).then(function() {
         return MSP.promise(MSPCodes.MSP_RC_DEADBAND);
     }).then(function() {
+        // feedforward and dynamic idle of the current PID profile ("unsupported" hides the section)
+        FEEDFORWARD_IDLE.supported = false;
+        if (semver.gte(CONFIG.apiVersion, FEEDFORWARD_IDLE_API_VERSION)) {
+            return MSP.promise(MSPCodes.MSP_FEEDFORWARD_IDLE);
+        }
+    }).then(function() {
         MSP.send_message(MSPCodes.MSP_MIXER_CONFIG, false, false, load_html);
     });
 
@@ -547,6 +553,10 @@ TABS.pid_tuning.initialize = function(callback) {
                 $('#axisLockHz').hide();
             }
             //end MSP 1.51
+            // the firmware dropped df_yaw: the MSP byte stays but is ignored
+            if (semver.gte(CONFIG.apiVersion, DIRECT_FEED_YAW_REMOVED_API_VERSION)) {
+                $('#pid_main .DFyaw').hide();
+            }
 
             // nfe racer mode
             if (semver.gte(CONFIG.apiVersion, "1.43.0") && semver.lt(CONFIG.flightControllerVersion, "0.3.3") ) {
@@ -2589,6 +2599,11 @@ TABS.pid_tuning.initialize = function(callback) {
                 }).then(function() {
                     return MSP.promise(MSPCodes.MSP_SET_EMUF, mspHelper.crunch(MSPCodes.MSP_SET_EMUF));
                 }).then(function() {
+                    if (FEEDFORWARD_IDLE.supported) {
+                        FeedforwardIdle.readInputs($('.tab-pid_tuning'));
+                        return MSP.promise(MSPCodes.MSP_SET_FEEDFORWARD_IDLE, mspHelper.crunch(MSPCodes.MSP_SET_FEEDFORWARD_IDLE));
+                    }
+                }).then(function() {
                     if (save_and_reboot === true) {
                         return MSP.promise(MSPCodes.MSP_SET_ADVANCED_CONFIG, mspHelper.crunch(MSPCodes.MSP_SET_ADVANCED_CONFIG));
                     }
@@ -2651,6 +2666,13 @@ TABS.pid_tuning.initialize = function(callback) {
         GUI.interval_add('status_pull', function status_pull() {
             MSP.send_message(MSPCodes.MSP_STATUS);
         }, 250, true);
+
+        // optional PID and filter sliders, over the inputs filled above
+        TuningSliders.attach();
+
+        FeedforwardIdle.attach($('.tab-pid_tuning'), function () {
+            self.setDirty(true);
+        });
 
         GUI.content_ready(callback);
     }
